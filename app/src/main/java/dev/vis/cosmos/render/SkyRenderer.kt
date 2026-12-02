@@ -259,6 +259,8 @@ class SkyRenderer(
         val worldToGal = (Coordinates.EQUATORIAL_TO_GALACTIC * j2000ToWorld.transposed()).toGl()
         skyShader.mat3("uWorldToGal", worldToGal)
         skyShader.set1("uMilkyAmt", if (layers.milkyWay && !ar) (0.7f * (1f - dayAmount)) else 0f)
+        // Hide what is below the horizon only with an opaque ground; otherwise it is dimmed by a second ground pass.
+        val cull = layers.horizon && !ar && !layers.seeBelow
         skyShader.set1("uGround", if (layers.horizon) (if (ar) 0.32f else 0.97f) else 0f)
         skyShader.set1("uAr", if (ar) 1f else 0f)
         val g = 0.25f + 0.75f * dayAmount
@@ -269,13 +271,13 @@ class SkyRenderer(
         val identity = Mat3.IDENTITY.toGl()
         val lineA = if (ar) 1f else 0.85f
         if (layers.altAzGrid) altAzGrid.draw(vp, identity, viewport, 1.2f * density / 2.5f, 0xFF7FA6D9.toInt(), 0.22f * lineA, refract = false, horizon = false)
-        if (layers.equatorialGrid) eqGrid.draw(vp, j2000Gl, viewport, 1.2f * density / 2.5f, 0xFF6FD3DC.toInt(), 0.22f * lineA, horizon = layers.horizon && !ar)
-        if (layers.ecliptic) eclipticLine.draw(vp, j2000Gl, viewport, 1.6f * density / 2.5f, 0xFFFFC34D.toInt(), 0.5f * lineA, horizon = layers.horizon && !ar)
+        if (layers.equatorialGrid) eqGrid.draw(vp, j2000Gl, viewport, 1.2f * density / 2.5f, 0xFF6FD3DC.toInt(), 0.22f * lineA, horizon = cull)
+        if (layers.ecliptic) eclipticLine.draw(vp, j2000Gl, viewport, 1.6f * density / 2.5f, 0xFFFFC34D.toInt(), 0.5f * lineA, horizon = cull)
         if (layers.horizon) horizonLine.draw(vp, identity, viewport, 2f * density / 2.5f, 0xFF9FC3FF.toInt(), 0.55f, horizon = false)
         if (layers.constellationLines) {
             constellationLines.draw(
                 vp, j2000Gl, viewport, 1.5f * density / 2.5f, 0xFF8FB4FF.toInt(), (if (ar) 0.75f else 0.5f) * (1f - 0.6f * dayAmount),
-                gap = 6f * density / 2.5f, refract = true, horizon = layers.horizon && !ar,
+                gap = 6f * density / 2.5f, refract = true, horizon = cull,
             )
         }
 
@@ -305,7 +307,7 @@ class SkyRenderer(
         // Stars (additive).
         GLES30.glBlendFunc(GLES30.GL_ONE, GLES30.GL_ONE)
         val elapsed = (SystemClock.elapsedRealtime() - startTime) / 1000f
-        stars.draw(vp, j2000Gl, magLimit, pointScale, refract = true, horizon = layers.horizon && !ar, time = elapsed, twinkle = if (ar) 0f else 0.5f, brightness = starBrightness)
+        stars.draw(vp, j2000Gl, magLimit, pointScale, refract = true, horizon = cull, time = elapsed, twinkle = if (ar) 0f else 0.5f, brightness = starBrightness)
         GLES30.glBlendFunc(GLES30.GL_ONE, GLES30.GL_ONE_MINUS_SRC_ALPHA)
 
         // Satellites.
@@ -316,7 +318,7 @@ class SkyRenderer(
                 val dt = ((t - snap.time) / 1000.0).toFloat()
                 satPoints.draw(
                     vp, temeToEnu.toGl(), floatArrayOf(obsEnu.x.toFloat(), obsEnu.y.toFloat(), obsEnu.z.toFloat()), 1f, dt,
-                    layers.satelliteMask, dirMode = true, pointSize = 4.2f * density / 2.5f, horizon = layers.horizon && !ar,
+                    layers.satelliteMask, dirMode = true, pointSize = 4.2f * density / 2.5f, horizon = cull,
                     brightOnly = layers.brightSatellitesOnly, refract = true, nightVision = night,
                 )
             }
@@ -333,7 +335,7 @@ class SkyRenderer(
                 val b = pb.position.body
                 if (b == Body.SUN) continue
                 val w = pb.world
-                val below = w.z < -0.01 && layers.horizon && !ar
+                val below = w.z < -0.01 && cull
                 if (below) continue
                 val angRadiusPx = (pb.position.angularDiameter / 2 * pxPerDeg).toFloat()
                 if (b == Body.MOON) {
@@ -351,11 +353,19 @@ class SkyRenderer(
             }
         }
         val sw = sun.world
-        val sunVisible = !(layers.horizon && !ar && sw.z < -0.02)
+        val sunVisible = !(cull && sw.z < -0.02)
         if (sunVisible) {
             val r = max((sun.position.angularDiameter / 2 * pxPerDeg).toFloat(), 9f * density / 2.5f)
             billboards.drawGlow(vp, viewport, sw.x.toFloat(), sw.y.toFloat(), sw.z.toFloat(), r * 9f, 0xFFFFD27A.toInt(), 0.85f)
             billboards.drawDisc(vp, viewport, sw.x.toFloat(), sw.y.toFloat(), sw.z.toFloat(), r, 0, 0xFFFFF4DA.toInt(), lightView, bodyFrame(camRotM, northWorld), 0f, 1f, selfLit = true)
+        }
+
+        // Translucent ground over everything below the horizon, so it reads as underground.
+        if (layers.horizon && !ar && layers.seeBelow) {
+            skyShader.use()
+            skyShader.set1("uAr", 1f)
+            skyShader.set1("uGround", 0.6f)
+            quad.draw(skyShader)
         }
 
         // Lens flare when the Sun is in or near the frame.

@@ -135,7 +135,7 @@ fun SkyOverlay(
         val frame = scene.frame
         val layers = controller.layers
         val ar = controller.arCamera
-        val hideBelow = layers.horizon && !ar
+        val hideBelow = layers.horizon && !ar && !layers.seeBelow
         val p = FloatArray(3)
         val occupied = ArrayList<FloatArray>()
         fun free(x: Float, y: Float, w: Float, h: Float): Boolean {
@@ -401,7 +401,7 @@ private fun pick(
 ): Target? {
     val frame: CameraFrame = scene.frame
     val layers = controller.layers
-    val hideBelow = layers.horizon && !controller.arCamera
+    val hideBelow = layers.horizon && !controller.arCamera && !layers.seeBelow
     val p = FloatArray(3)
     var best: Target? = null
     var bestD = radius

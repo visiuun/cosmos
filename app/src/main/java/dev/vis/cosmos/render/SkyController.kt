@@ -21,6 +21,8 @@ data class SkyLayers(
     val equatorialGrid: Boolean = false,
     val ecliptic: Boolean = false,
     val horizon: Boolean = true,
+    /** With the ground on, draw it translucent so what is below the horizon still shows, dimmed. */
+    val seeBelow: Boolean = true,
     val milkyWay: Boolean = true,
     val realisticSky: Boolean = true,
     val magnitudeLimit: Float = 6.0f,

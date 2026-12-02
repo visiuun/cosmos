@@ -473,7 +473,10 @@ private fun LayersSheet(layers: SkyLayers, onChange: (SkyLayers) -> Unit, onDism
                 }
             }
             TileCard(title = "Guides", icon = Symbols.GridOn) {
-                SwitchTile("Horizon and ground", "Hides what is below the horizon", layers.horizon, { onChange(layers.copy(horizon = it)) }, icon = Symbols.Waves)
+                SwitchTile("Horizon and ground", "Shades the sky below the horizon, like real ground", layers.horizon, { onChange(layers.copy(horizon = it)) }, icon = Symbols.Waves)
+                if (layers.horizon) {
+                    SwitchTile("See below the horizon", "Shows stars, planets and satellites through the ground, dimmed", layers.seeBelow, { onChange(layers.copy(seeBelow = it)) }, icon = Symbols.Visibility)
+                }
                 SwitchTile("Realistic sky", "Daylight and twilight wash out the stars", layers.realisticSky, { onChange(layers.copy(realisticSky = it)) }, icon = Symbols.WbTwilight)
                 SwitchTile("Altitude–azimuth grid", "Lines every 15° from the horizon", layers.altAzGrid, { onChange(layers.copy(altAzGrid = it)) }, icon = Symbols.GridOn)
                 SwitchTile("Equatorial grid", "Right ascension and declination", layers.equatorialGrid, { onChange(layers.copy(equatorialGrid = it)) }, icon = Symbols.Public)

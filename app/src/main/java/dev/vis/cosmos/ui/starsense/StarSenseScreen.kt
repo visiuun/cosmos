@@ -330,9 +330,16 @@ fun StarSenseScreen(vm: AppViewModel, catalog: SkyCatalog, resolver: TargetResol
                     if (inView && !lockState[0]) { haptics.lock(); lockState[0] = true }
                     if (ang > 1.0) lockState[0] = false
                     val name = resolver?.title(t) ?: ""
-                    val text = if (inView) "$name is in your telescope's view" else "$name · ${if (ang < 10) "%.1f".format(ang) else ang.roundToInt().toString()}° to go · ${moveHint(cc)}"
-                    val w = paints.status.measureText(text)
-                    canvas.drawText(text, (size.width - w) / 2, by + 80 * density, paints.status)
+                    val lines = if (inView) listOf(name, "is in your telescope's view")
+                    else listOf(name, "${if (ang < 10) "%.1f".format(ang) else ang.roundToInt().toString()}° to go · ${moveHint(cc)}")
+                    // Centred under the bullseye, two lines, each shortened to fit the screen.
+                    val maxW = size.width - 32 * density
+                    lines.forEachIndexed { i, line ->
+                        val fitted = android.text.TextUtils.ellipsize(line, android.text.TextPaint(paints.status), maxW, android.text.TextUtils.TruncateAt.END).toString()
+                        val w = paints.status.measureText(fitted)
+                        val x = ((size.width - w) / 2).coerceIn(16 * density, size.width - 16 * density - w)
+                        canvas.drawText(fitted, x, by + 80 * density + i * paints.status.textSize * 1.3f, paints.status)
+                    }
                 }
             }
         }
@@ -375,14 +382,26 @@ fun StarSenseScreen(vm: AppViewModel, catalog: SkyCatalog, resolver: TargetResol
         }
 
         Row(
-            Modifier.align(Alignment.BottomCenter).windowInsetsPadding(WindowInsets.safeDrawing).padding(bottom = 24.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            Modifier.align(Alignment.BottomCenter).fillMaxWidth()
+                .padding(start = 16.dp, end = 16.dp, bottom = dev.vis.cosmos.ui.components.LocalBottomInset.current + 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Button(onClick = { showSearch = true }) {
+            Button(onClick = { showSearch = true }, modifier = Modifier.weight(1f, fill = false)) {
                 Symbol(Symbols.Search, contentDescription = null, size = 20.dp)
-                Text(if (target != null) "  ${resolver?.title(target!!) ?: "Target"}" else "  Choose a target")
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    if (target != null) resolver?.title(target!!) ?: "Target" else "Choose a target",
+                    maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                )
             }
-            FilledTonalButton(onClick = { aligning = true }) { Text("Align") }
+            FilledTonalButton(
+                onClick = { aligning = true },
+                colors = androidx.compose.material3.ButtonDefaults.filledTonalButtonColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                ),
+            ) { Text("Align", maxLines = 1, softWrap = false) }
             if (axisX != 0f || axisY != 0f) {
                 IconButton(onClick = { axisX = 0f; axisY = 0f; prefs.edit { putFloat("axis_x", 0f); putFloat("axis_y", 0f) } }) {
                     Symbol(Symbols.RestartAlt, contentDescription = "Reset alignment", tint = MaterialTheme.colorScheme.onSurface)
