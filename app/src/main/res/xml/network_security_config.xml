@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    HTTPS only, system certificate authorities only. The hosts the app may contact are listed in
+    data/net/OpenEndpoint.kt and enforced in code by NetworkPolicy; this file makes sure nothing can
+    ever fall back to plain HTTP or trust a user-installed (interception) certificate.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

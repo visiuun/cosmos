@@ -1,0 +1,42 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:pivotX="54"
+        android:pivotY="56"
+        android:rotation="-22">
+        <!-- far side of the ring -->
+        <path
+            android:pathData="M27,56a27,8.5 0 0,1 54,0"
+            android:strokeColor="#FFB9A26A"
+            android:strokeWidth="4.5"
+            android:strokeLineCap="round" />
+        <!-- planet -->
+        <path android:pathData="M37,56a17,17 0 1,0 34,0a17,17 0 1,0 -34,0z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="42"
+                    android:startY="40"
+                    android:endX="66"
+                    android:endY="72">
+                    <item android:offset="0" android:color="#FFFFE2A3" />
+                    <item android:offset="1" android:color="#FFE0A03C" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <!-- near side of the ring, in front of the planet -->
+        <path
+            android:pathData="M27,56a27,8.5 0 0,0 54,0"
+            android:strokeColor="#FFFFF0CC"
+            android:strokeWidth="4.5"
+            android:strokeLineCap="round" />
+    </group>
+    <!-- four-point sparkle -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M74,26c0.9,4.6 2.4,6.1 7,7c-4.6,0.9 -6.1,2.4 -7,7c-0.9,-4.6 -2.4,-6.1 -7,-7c4.6,-0.9 6.1,-2.4 7,-7z" />
+</vector>

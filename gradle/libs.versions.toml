@@ -1,0 +1,75 @@
+# Every dependency of Expressive Cosmos, in one place.
+#
+# Rules for this file:
+#  - Google Maven + Maven Central only.
+#  - Nothing from com.google.android.gms, com.google.firebase, com.google.ar or com.android.billingclient.
+#    The `verifyNoProprietaryDependencies` task in app/build.gradle.kts fails the build if one sneaks in
+#    transitively.
+#  - No networking, JSON, image-loading or DI libraries: the platform's HttpURLConnection, org.json and a
+#    hand-written container cover the app's needs with zero third-party runtime code.
+#
+# The "phase" comments say when a library is first wired into app/build.gradle.kts.
+
+[versions]
+agp = "9.5.0"
+kotlin = "2.4.21"
+
+composeBom = "2026.11.01"          # material3 1.5.0, ui/foundation/animation 1.13.0, adaptive 1.3.0
+graphicsShapes = "1.1.0"
+activity = "1.13.0"
+core = "1.19.1"
+lifecycle = "2.11.1"
+materialColorUtilities = "5.0.1"
+coroutines = "1.11.0"
+
+camera = "1.7.0"                   # phase 4
+glance = "1.2.0"                   # phase 3
+work = "2.12.0"                    # phase 3
+room = "2.8.5"                     # phase 3
+ksp = "2.3.14"                     # phase 3 (Room's compiler)
+
+junit = "4.13.2"
+
+[libraries]
+# ---- Phase 1: theme system and app shell
+compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
+compose-material3 = { module = "androidx.compose.material3:material3" }
+compose-ui = { module = "androidx.compose.ui:ui" }
+compose-ui-graphics = { module = "androidx.compose.ui:ui-graphics" }
+compose-foundation = { module = "androidx.compose.foundation:foundation" }
+compose-animation = { module = "androidx.compose.animation:animation" }
+graphics-shapes = { module = "androidx.graphics:graphics-shapes", version.ref = "graphicsShapes" }
+activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activity" }
+core-ktx = { module = "androidx.core:core-ktx", version.ref = "core" }
+lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "lifecycle" }
+lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
+# HCT colour space, tonal palettes and the 2025 dynamic-scheme spec (Kotlin port of material-color-utilities)
+material-color-utilities = { module = "com.materialkolor:material-color-utilities", version.ref = "materialColorUtilities" }
+coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
+
+# ---- Phase 3: offline catalogs, background sync, widgets
+room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
+room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
+work-runtime = { module = "androidx.work:work-runtime", version.ref = "work" }
+glance-appwidget = { module = "androidx.glance:glance-appwidget", version.ref = "glance" }
+glance-material3 = { module = "androidx.glance:glance-material3", version.ref = "glance" }
+
+# ---- Phase 4: camera feed behind the GL sky (CameraX's camera2 backend; no ML Kit, no ARCore)
+camera-core = { module = "androidx.camera:camera-core", version.ref = "camera" }
+camera-camera2 = { module = "androidx.camera:camera-camera2", version.ref = "camera" }
+camera-lifecycle = { module = "androidx.camera:camera-lifecycle", version.ref = "camera" }
+camera-view = { module = "androidx.camera:camera-view", version.ref = "camera" }
+
+# ---- Phase 5: navigation rail / wide rail switching and list-detail panes on large screens
+compose-material3-adaptive = { module = "androidx.compose.material3.adaptive:adaptive" }
+compose-material3-adaptive-layout = { module = "androidx.compose.material3.adaptive:adaptive-layout" }
+compose-material3-navigation-suite = { module = "androidx.compose.material3:material3-adaptive-navigation-suite" }
+
+# ---- Tests (JVM only)
+junit = { module = "junit:junit", version.ref = "junit" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
