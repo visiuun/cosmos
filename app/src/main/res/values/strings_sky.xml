@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Bottom navigation -->
+    <string name="nav_sky">Sky</string>
+    <string name="nav_earth">Earth</string>
+    <string name="nav_planets">Planets</string>
+    <string name="nav_tonight">Tonight</string>
+
+    <!-- Sky view -->
+    <string name="sky_loading_catalog">Opening the star catalog</string>
+    <string name="sky_search_hint">Search the sky</string>
+    <string name="sky_details">Details</string>
+    <string name="sky_clear_selection">Clear selection</string>
+    <string name="sky_compass_needs_calibrating">Compass needs calibrating</string>
+    <string name="sky_follow_phone">Follow phone</string>
+    <string name="sky_camera_ar">Camera (AR)</string>
+    <string name="sky_starsense_desc">StarSense: find where you are pointing from the stars</string>
+    <string name="sky_follow_phone_movement">Follow phone movement</string>
+    <string name="sky_layers">Layers</string>
+    <string name="sky_night_vision">Night vision</string>
+    <string name="sky_ok">OK</string>
+    <string name="sky_done">Done</string>
+    <string name="sky_camera_denied_title">Camera not allowed</string>
+    <string name="sky_camera_denied_text">The sky still follows your phone without the camera. To see the stars over the live view, allow camera access in Settings.</string>
+    <!-- Heading readout: compass point, azimuth, ↑/↓ arrow, altitude, field of view -->
+    <string name="sky_heading_readout">%1$s %2$d°  ·  %3$s %4$d°  ·  %5$d° view</string>
+    <string name="sky_calibrate_title">Calibrate the compass</string>
+    <string name="sky_calibrate_text">Move your phone in a figure-8 a few times, tilting it as you go. Keep away from metal and magnets.</string>
+    <!-- Horizon labels: N, NE, E, SE, S, SW, W, NW -->
+    <string-array name="sky_cardinal_points">
+        <item>N</item><item>NE</item><item>E</item><item>SE</item>
+        <item>S</item><item>SW</item><item>W</item><item>NW</item>
+    </string-array>
+
+    <!-- Layers sheet -->
+    <string name="sky_group_stars">Stars and constellations</string>
+    <string name="sky_constellation_lines">Constellation lines</string>
+    <string name="sky_constellation_lines_desc">Stick figures of the 88 constellations</string>
+    <string name="sky_constellation_names">Constellation names</string>
+    <string name="sky_constellation_names_desc">Names at the centre of each figure</string>
+    <string name="sky_star_names">Star names</string>
+    <string name="sky_star_names_desc">More appear as you zoom in</string>
+    <string name="sky_faintest_stars">Faintest stars: magnitude %1$s</string>
+    <string name="sky_group_solar">Solar System and deep sky</string>
+    <string name="sky_planets">Sun, Moon and planets</string>
+    <string name="sky_planets_desc">With true phases and brightness</string>
+    <string name="sky_deep_sky">Galaxies, nebulae, clusters</string>
+    <string name="sky_deep_sky_desc">All 110 Messier objects and the brightest NGC</string>
+    <string name="sky_milky_way">Milky Way</string>
+    <string name="sky_milky_way_desc">ESO panorama of our galaxy</string>
+    <string name="sky_group_satellites">Satellites</string>
+    <string name="sky_show_satellites">Show satellites</string>
+    <string name="sky_show_satellites_desc">Every tracked active satellite, live</string>
+    <string name="sky_bright_only">Bright ones only</string>
+    <string name="sky_bright_only_desc">The ~150 you can see with the naked eye</string>
+    <string name="sky_satellite_names">Satellite names</string>
+    <string name="sky_satellite_names_desc">Space stations and bright satellites</string>
+    <string name="sky_group_guides">Guides</string>
+    <string name="sky_horizon">Horizon and ground</string>
+    <string name="sky_horizon_desc">Shades the sky below the horizon, like real ground</string>
+    <string name="sky_see_below">See below the horizon</string>
+    <string name="sky_see_below_desc">Shows stars, planets and satellites through the ground, dimmed</string>
+    <string name="sky_realistic">Realistic sky</string>
+    <string name="sky_realistic_desc">Daylight and twilight wash out the stars</string>
+    <string name="sky_altaz_grid">Altitude–azimuth grid</string>
+    <string name="sky_altaz_grid_desc">Lines every 15° from the horizon</string>
+    <string name="sky_equatorial_grid">Equatorial grid</string>
+    <string name="sky_equatorial_grid_desc">Right ascension and declination</string>
+    <string name="sky_ecliptic">Ecliptic</string>
+    <string name="sky_ecliptic_desc">The Sun\'s yearly path, where planets wander</string>
+
+    <!-- StarSense -->
+    <string name="starsense_too_bright">Too bright: point at a dark, clear sky</string>
+    <plurals name="starsense_locked">
+        <item quantity="one">Locked on %1$d star · ±%2$s°</item>
+        <item quantity="other">Locked on %1$d stars · ±%2$s°</item>
+    </plurals>
+    <string name="starsense_holding">Holding the last fix · looking for stars</string>
+    <plurals name="starsense_looking">
+        <item quantity="one">Looking for stars (%1$d seen)</item>
+        <item quantity="other">Looking for stars (%1$d seen)</item>
+    </plurals>
+    <string name="starsense_in_view">In your telescope\'s view</string>
+    <!-- Angle left to turn, then a direction hint such as "move up and left" -->
+    <string name="starsense_to_go">%1$s° to go · %2$s</string>
+    <string name="starsense_move_up">move up</string>
+    <string name="starsense_move_down">move down</string>
+    <string name="starsense_move_left">move left</string>
+    <string name="starsense_move_right">move right</string>
+    <string name="starsense_move_up_left">move up and left</string>
+    <string name="starsense_move_up_right">move up and right</string>
+    <string name="starsense_move_down_left">move down and left</string>
+    <string name="starsense_move_down_right">move down and right</string>
+    <string name="starsense_nearly_there">nearly there</string>
+    <string name="starsense_close">Close StarSense</string>
+    <string name="starsense_align_title">Align with your telescope</string>
+    <string name="starsense_align_text">Centre a bright star in the telescope\'s eyepiece, then tap that star on this screen. Cosmos remembers where the telescope points relative to the phone camera.</string>
+    <string name="starsense_cancel">Cancel</string>
+    <string name="starsense_target">Target</string>
+    <string name="starsense_choose_target">Choose a target</string>
+    <string name="starsense_align">Align</string>
+    <string name="starsense_reset_alignment">Reset alignment</string>
+
+    <!-- Location and data (Settings) -->
+    <string name="loc_title">Location and data</string>
+    <string name="loc_observing_from">Observing from</string>
+    <string name="loc_source_device">From this device</string>
+    <string name="loc_source_saved">Last known position</string>
+    <string name="loc_source_default">Default: allow location to use yours</string>
+    <string name="loc_provider_network">network</string>
+    <string name="loc_provider_fused">fused</string>
+    <string name="loc_getting_fix">Getting a GPS fix</string>
+    <string name="loc_locate_gps">Locate me with GPS</string>
+    <string name="loc_locate">Locate me</string>
+    <string name="loc_gps_off">Location is off in Android settings, so only a rough position is available.</string>
+    <string name="perm_use_location">Use my location</string>
+    <string name="loc_satellites">Satellites</string>
+    <string name="loc_elements_from">Elements from %1$s</string>
+    <string name="loc_catalog">Catalog</string>
+    <string name="loc_catalog_stars">%1$s stars</string>
+    <string name="loc_catalog_contents">88 constellations, 360 deep-sky objects</string>
+    <string name="loc_downloading_orbits">Downloading orbits from CelesTrak</string>
+    <string name="loc_orbits_updated">Orbits updated.</string>
+    <string name="loc_orbits_failed">Could not reach CelesTrak. Try again later; the saved orbits still work.</string>
+    <string name="loc_update_orbits">Update satellite orbits</string>
+    <string name="loc_default_place">Greenwich, London</string>
+
+    <!-- Updates -->
+    <string name="update_title">Updates</string>
+    <string name="update_auto">Check for updates</string>
+    <string name="update_auto_desc">Looks at this app\'s GitHub releases when it starts, at most every 6 hours</string>
+    <string name="update_version">Version %1$s</string>
+    <string name="update_checking">Checking GitHub</string>
+    <string name="update_check_now">Check now</string>
+    <string name="update_latest">You have the latest version (%1$s).</string>
+    <string name="update_check_failed">Could not check for updates: %1$s</string>
+    <string name="update_allow_install">Allow Cosmos to install apps, then tap Update again.</string>
+    <string name="update_failed">Update failed: %1$s</string>
+    <string name="update_available">Update available</string>
+    <string name="update_ready">Cosmos %1$s is ready. You have %2$s.</string>
+    <string name="update_downloading">Downloading %1$d%%</string>
+    <string name="update_update">Update</string>
+    <string name="update_later">Later</string>
+    <string name="update_github_status">GitHub answered %1$d</string>
+    <string name="update_download_failed">Download failed (%1$d)</string>
+</resources>

@@ -23,6 +23,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
@@ -30,6 +31,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import dev.vis.cosmos.R
 import dev.vis.cosmos.ui.theme.CosmosTheme
 import dev.vis.cosmos.ui.theme.StatefulSymbol
 import dev.vis.cosmos.ui.theme.SymbolGlyph
@@ -129,7 +131,7 @@ fun SettingsButton(modifier: Modifier = Modifier) {
         modifier = modifier.padding(start = 8.dp).size(52.dp),
     ) {
         androidx.compose.foundation.layout.Box(contentAlignment = Alignment.Center) {
-            dev.vis.cosmos.ui.theme.Symbol(dev.vis.cosmos.ui.theme.Symbols.Settings, contentDescription = "Settings")
+            dev.vis.cosmos.ui.theme.Symbol(dev.vis.cosmos.ui.theme.Symbols.Settings, contentDescription = stringResource(R.string.comp_settings))
         }
     }
 }

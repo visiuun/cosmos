@@ -90,6 +90,7 @@ Tap the time bar to open the time machine. Scrub ±2 days, jump to tonight, suns
 
 - **GPS or network location**, or let it use your last fix. The place name comes from OpenStreetMap
 - **Light, dark, OLED black and night vision** themes with celestial accent colours, and **Lexend** or **OpenDyslexic** for readability
+- **English and Spanish**, following your phone's language (or pick one per app in Android 13+ settings)
 - **Widgets** for the Moon (3×1) and Tonight (4×2)
 - **Automatic updates** straight from this repository's releases
 - **Works offline**: the star catalogue, deep-sky objects, textures and a recent satellite set are inside the app
@@ -219,6 +220,8 @@ Built with Kotlin, Jetpack Compose, Material 3 Expressive, OpenGL ES 3.0, Camera
 ## Contributing
 
 Bug reports, ideas and pull requests are welcome. Please [open an issue](https://github.com/visiuun/cosmos/issues) first for larger changes.
+
+Translations are welcome too: copy the `strings*.xml` files from `app/src/main/res/values/` into `values-<language>/`, translate them, and optionally add `app/src/main/assets/catalog/i18n/<language>.json` for constellation, star and deep-sky names (see `es.json`). Then add the language code to `localeFilters` in `app/build.gradle.kts`.
 
 ## Credits
 

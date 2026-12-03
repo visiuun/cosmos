@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Target subtitles (ui/target/Targets.kt). %1$s etc. are names, already localised. -->
+    <string name="target_kind_star">Star</string>
+    <string name="target_kind_constellation">Constellation</string>
+    <string name="target_kind_satellite">Satellite</string>
+    <!-- Separator between parts of a subtitle: "Star · α CMa · Canis Major" -->
+    <string name="target_subtitle_separator">" · "</string>
+    <!-- "Constellation · The hunter" -->
+    <string name="target_constellation_subtitle">Constellation · %1$s</string>
+    <!-- Title of a star with no proper name: "HIP 32349" -->
+    <string name="target_hip">HIP %1$d</string>
+    <!-- Title of a satellite whose data is missing -->
+    <string name="target_satellite_fallback">Satellite %1$d</string>
+    <!-- "Space stations · NORAD 25544" -->
+    <string name="target_satellite_subtitle">%1$s · NORAD %2$d</string>
+
+    <!-- Visibility line (ui/common/TargetSheet.kt). %1$d is degrees, %2$s a compass point (NE). -->
+    <string name="target_up_now">Up now, %1$d° high in the %2$s</string>
+    <!-- %3$s is a clock time -->
+    <string name="target_up_now_sets">Up now, %1$d° high in the %2$s · sets %3$s</string>
+    <string name="target_below_horizon">Below the horizon</string>
+    <!-- %1$s is a clock time, %2$s a relative time ("in 3 h") -->
+    <string name="target_below_horizon_rises">Below the horizon · rises %1$s (%2$s)</string>
+    <string name="target_always_up">Never sets from here: it circles the pole.</string>
+    <string name="target_always_down">Never rises from your latitude.</string>
+
+    <!-- Telemetry tile titles -->
+    <string name="target_altitude">Altitude</string>
+    <string name="target_direction">Direction</string>
+    <string name="target_from_you">From you</string>
+    <string name="target_light_takes">Light takes %1$s</string>
+    <string name="target_magnitude">Magnitude</string>
+    <string name="target_brighter_than_stars">Brighter than any star but Sirius</string>
+    <string name="target_lit">Lit</string>
+    <string name="target_percent">%1$d%%</string>
+    <string name="target_apparent_size">Apparent size</string>
+    <string name="target_full_moon">Full moon</string>
+    <string name="target_new_moon">New moon</string>
+    <string name="target_facts">Facts</string>
+    <string name="target_diameter">Diameter</string>
+    <string name="target_gravity">Gravity</string>
+    <string name="target_day">Day</string>
+    <string name="target_spins_backwards">Spins backwards</string>
+    <string name="target_orbit">Orbit</string>
+    <string name="target_year">Year</string>
+    <!-- %1$s is a decimal number of years -->
+    <string name="target_years_value">%1$s years</string>
+    <string name="target_mass">Mass</string>
+    <!-- %1$s is a number: mass in Earth masses -->
+    <string name="target_earths_value">%1$s Earths</string>
+    <string name="target_moons">Moons</string>
+    <string name="target_surface">Surface</string>
+    <string name="target_mean_temp">Mean temp</string>
+
+    <!-- Satellites -->
+    <string name="target_speed">Speed</string>
+    <string name="target_over">Over</string>
+    <!-- Latitude/longitude with hemisphere letters; %1$s is a number -->
+    <string name="target_lat_north">%1$s°N</string>
+    <string name="target_lat_south">%1$s°S</string>
+    <string name="target_lon_east">%1$s°E</string>
+    <string name="target_lon_west">%1$s°W</string>
+    <string name="target_range">Range</string>
+    <string name="target_in_sunlight">In sunlight</string>
+    <string name="target_yes">Yes</string>
+    <string name="target_no">No</string>
+    <string name="target_elevation">Elevation</string>
+    <string name="target_period">Period</string>
+    <!-- %1$s is a decimal number -->
+    <string name="target_orbits_a_day">%1$s orbits a day</string>
+    <string name="target_inclination">Inclination</string>
+    <string name="target_launch_id">Launch ID</string>
+    <string name="target_elements">Elements</string>
+    <string name="target_next_passes">Next passes over you</string>
+    <string name="target_predicting_passes">Predicting passes</string>
+    <string name="target_no_passes">No passes above 10° in the next two days.</string>
+    <string name="target_pass_visible">Visible</string>
+    <string name="target_pass_not_lit">Not lit</string>
+
+    <!-- Stars, deep sky, constellations -->
+    <string name="target_highest">Highest</string>
+    <!-- %1$d is degrees above the horizon -->
+    <string name="target_degrees_high">%1$d° high</string>
+    <string name="target_naked_eye">Naked eye in a dark sky</string>
+    <string name="target_binoculars">Binoculars</string>
+    <string name="target_telescope">Telescope</string>
+    <string name="target_size">Size</string>
+    <string name="target_full_moon_size">Full Moon is 31′</string>
+    <string name="target_figure">Figure</string>
+    <plurals name="target_lines">
+        <item quantity="one">%d line</item>
+        <item quantity="other">%d lines</item>
+    </plurals>
+
+    <!-- Sheet actions -->
+    <string name="target_find_in_sky">Find in sky</string>
+    <string name="target_show_on_globe">Show on globe</string>
+    <string name="target_fly_there">Fly there</string>
+
+    <!-- Time bar (ui/common/TimeBar.kt) -->
+    <string name="time_slower">Slower or backwards</string>
+    <string name="time_faster">Faster</string>
+    <string name="time_live">Live</string>
+    <string name="time_now">Now</string>
+    <!-- Accessibility: %1$s is the date and time, %2$s the playback rate -->
+    <string name="time_bar_description">Simulated time %1$s, %2$s. Tap to travel in time.</string>
+
+    <!-- Time machine sheet (ui/common/TimeMachineSheet.kt) -->
+    <string name="time_machine">Time machine</string>
+    <!-- %1$s is a duration -->
+    <string name="time_in_future">%1$s in the future</string>
+    <string name="time_in_past">%1$s in the past</string>
+    <string name="time_drag_hint">Drag to travel up to two days</string>
+    <string name="time_minus_two_days">−2 days</string>
+    <string name="time_plus_two_days">+2 days</string>
+    <string name="time_jump_to">Jump to</string>
+    <!-- %1$s is a clock time (22:00) -->
+    <string name="time_tonight">Tonight %1$s</string>
+    <string name="time_sunset">Sunset</string>
+    <string name="time_sunrise">Sunrise</string>
+    <string name="time_full_moon">Full moon</string>
+    <string name="time_new_moon">New moon</string>
+    <string name="time_minus_hour">−1 h</string>
+    <string name="time_plus_hour">+1 h</string>
+    <string name="time_minus_day">−1 day</string>
+    <string name="time_plus_day">+1 day</string>
+    <string name="time_minus_year">−1 year</string>
+    <string name="time_plus_year">+1 year</string>
+    <string name="time_pick_date">Pick a date</string>
+    <string name="time_pick_time">Pick a time</string>
+    <string name="time_speed">Speed</string>
+    <string name="time_speed_pause">Pause</string>
+    <string name="time_speed_real">Real</string>
+    <string name="time_speed_minute">1 min/s</string>
+    <string name="time_speed_hour">1 h/s</string>
+    <string name="time_speed_day">1 day/s</string>
+    <string name="time_go">Go</string>
+    <string name="time_cancel">Cancel</string>
+
+    <!-- Search (ui/common/SearchOverlay.kt) -->
+    <string name="search_close">Close search</string>
+    <string name="search_placeholder">Stars, planets, satellites…</string>
+    <string name="search_clear">Clear</string>
+    <string name="search_try">Try</string>
+    <string name="search_loading">Loading catalogs…</string>
+    <!-- %1$s is what the user typed -->
+    <string name="search_no_results">Nothing matches “%1$s”</string>
+    <!-- Example searches; each must match a name in this language. -->
+    <string-array name="search_suggestions">
+        <item>Moon</item>
+        <item>Jupiter</item>
+        <item>Saturn</item>
+        <item>Mars</item>
+        <item>Venus</item>
+        <item>ISS</item>
+        <item>Orion</item>
+        <item>Sirius</item>
+        <item>Andromeda</item>
+        <item>Pleiades</item>
+        <item>Polaris</item>
+        <item>Hubble</item>
+    </string-array>
+</resources>

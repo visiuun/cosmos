@@ -1,0 +1,57 @@
+{
+  "constellations": {
+    "Aql": "Águila", "And": "Andrómeda", "Scl": "Escultor", "Ara": "Altar", "Lib": "Balanza", "Cet": "Ballena",
+    "Ari": "Carnero", "Sct": "Escudo", "Pyx": "Brújula", "Boo": "Boyero", "Cae": "Buril", "Cha": "Camaleón",
+    "Cnc": "Cangrejo", "Cap": "Capricornio", "Car": "Quilla", "Cas": "Casiopea", "Cen": "Centauro", "Cep": "Cefeo",
+    "Com": "Cabellera de Berenice", "CVn": "Perros de Caza", "Aur": "Cochero", "Col": "Paloma", "Cir": "Compás",
+    "Crt": "Copa", "CrA": "Corona Austral", "CrB": "Corona Boreal", "Crv": "Cuervo", "Cru": "Cruz del Sur",
+    "Cyg": "Cisne", "Del": "Delfín", "Dor": "Dorado", "Dra": "Dragón", "Nor": "Escuadra", "Eri": "Erídano",
+    "Sge": "Flecha", "For": "Horno", "Gem": "Gemelos", "Cam": "Jirafa", "CMa": "Can Mayor", "UMa": "Osa Mayor",
+    "Gru": "Grulla", "Her": "Hércules", "Hor": "Reloj", "Hya": "Hidra", "Hyi": "Hidra Macho", "Ind": "Indio",
+    "Lac": "Lagarto", "Mon": "Unicornio", "Lep": "Liebre", "Leo": "León", "Lup": "Lobo", "Lyn": "Lince",
+    "Lyr": "Lira", "Ant": "Máquina Neumática", "Mic": "Microscopio", "Mus": "Mosca", "Oct": "Octante",
+    "Aps": "Ave del Paraíso", "Oph": "Serpentario", "Ori": "Orión", "Pav": "Pavo Real", "Peg": "Pegaso",
+    "Pic": "Caballete del Pintor", "Per": "Perseo", "Equ": "Caballito", "CMi": "Can Menor", "LMi": "León Menor",
+    "Vul": "Zorra", "UMi": "Osa Menor", "Phe": "Fénix", "Psc": "Peces", "PsA": "Pez Austral", "Vol": "Pez Volador",
+    "Pup": "Popa", "Ret": "Retículo", "Sgr": "Arquero", "Sco": "Escorpión", "Ser": "Serpiente", "Sex": "Sextante",
+    "Men": "Mesa", "Tau": "Toro", "Tel": "Telescopio", "Tuc": "Tucán", "Tri": "Triángulo", "TrA": "Triángulo Austral",
+    "Aqr": "Aguador", "Vir": "Virgen", "Vel": "Velas"
+  },
+  "dso": {
+    "Large Magellanic Cloud": "Gran Nube de Magallanes", "M45": "Pléyades", "NGC 292": "Pequeña Nube de Magallanes",
+    "IC2391": "Cúmulo de ο Velorum", "NGC 1980": "Espada inferior", "NGC 3372": "Nebulosa de Carina",
+    "NGC 3532": "Cúmulo del Pozo de los Deseos", "M44": "El Pesebre", "M7": "Cúmulo de Ptolomeo",
+    "M31": "Galaxia de Andrómeda", "NGC 869": "Cúmulo h Persei", "NGC 884": "Cúmulo χ Persei",
+    "NGC 2264": "Cúmulo del Árbol de Navidad", "M42": "Gran Nebulosa de Orión", "NGC 7000": "Nebulosa Norteamérica",
+    "NGC 104": "47 Tucanae", "NGC 1981": "Espada superior", "M6": "Cúmulo de la Mariposa",
+    "IC2944": "Nebulosa de λ Centauri", "M24": "Pequeña Nube Estelar de Sagitario", "NGC 1499": "Nebulosa California",
+    "IC4604": "Nebulosa de ρ Ophiuchi", "NGC 3766": "Cúmulo de la Perla", "NGC 5139": "Omega Centauri",
+    "NGC 6087": "Cúmulo de S Normae", "M33": "Galaxia del Triángulo", "M13": "Cúmulo globular de Hércules",
+    "M8": "Nebulosa de la Laguna", "M11": "Cúmulo del Pato Salvaje", "IC4703": "Nebulosa del Águila",
+    "NGC 2238": "Nebulosa Roseta", "NGC 2301": "Cúmulo del Gran Pájaro", "M16": "Nebulosa del Águila",
+    "NGC 457": "Cúmulo de la Lechuza", "NGC 4609": "Cúmulo del Saco de Carbón", "M81": "Galaxia de Bode",
+    "M17": "Nebulosa Omega", "NGC 6960": "Nebulosa del Velo", "NGC 6992": "Velo oriental", "NGC 6995": "Velo oriental",
+    "IC5146": "Nebulosa del Capullo", "NGC 2360": "Cúmulo de Caroline", "NGC 7023": "Nebulosa del Iris",
+    "M83": "Galaxia del Molinillo Austral", "NGC 5128": "Centaurus A", "NGC 2070": "Cúmulo de 30 Doradus",
+    "NGC 6819": "Cúmulo Cabeza de Zorro", "NGC 7293": "Nebulosa de la Hélice", "M27": "Nebulosa Dumbbell",
+    "Fornax Dwarf Spheroidal": "Galaxia Enana de Fornax", "NGC 6888": "Nebulosa Creciente",
+    "NGC 3242": "Fantasma de Júpiter", "IC5070": "Nebulosa del Pelícano", "NGC 7009": "Nebulosa de Saturno",
+    "NGC 3918": "Planetaria Azul", "M82": "Galaxia del Cigarro", "NGC 7662": "Bola de Nieve Azul",
+    "M51": "Galaxia del Remolino", "M1": "Nebulosa del Cangrejo", "NGC 1316": "Fornax A", "M20": "Nebulosa Trífida",
+    "M64": "Galaxia del Ojo Negro", "M104": "Galaxia del Sombrero", "M63": "Galaxia del Girasol",
+    "M57": "Nebulosa del Anillo", "M43": "Nebulosa de De Mairan", "M87": "Virgo A", "M99": "Molinillo de Coma",
+    "M97": "Nebulosa del Búho", "M76": "Pequeña Dumbbell"
+  },
+  "types": {
+    "Cluster with nebula": "Cúmulo con nebulosa", "Double star": "Estrella doble", "Emission nebula": "Nebulosa de emisión",
+    "Galaxy": "Galaxia", "Globular cluster": "Cúmulo globular", "Nebula": "Nebulosa", "Object": "Objeto",
+    "Open cluster": "Cúmulo abierto", "Planetary nebula": "Nebulosa planetaria", "Reflection nebula": "Nebulosa de reflexión",
+    "Star cloud": "Nube estelar", "Supernova remnant": "Remanente de supernova"
+  },
+  "stars": {
+    "32349": "Sirio", "11767": "Polar", "30438": "Canopo", "37279": "Proción", "37826": "Pólux", "36850": "Cástor",
+    "65474": "Espiga", "69673": "Arturo", "49669": "Régulo", "21421": "Aldebarán", "17573": "Maya",
+    "17531": "Táigeta", "17702": "Alcíone", "17608": "Mérope", "17489": "Celeno", "17579": "Astérope",
+    "17851": "Pléyone", "14576": "Algol", "100453": "Sadr", "68756": "Thuban", "80763": "Antares"
+  }
+}

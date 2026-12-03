@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Bodies (astro/SolarSystem.kt) -->
+    <string name="body_sun">Sun</string>
+    <string name="body_mercury">Mercury</string>
+    <string name="body_venus">Venus</string>
+    <string name="body_earth">Earth</string>
+    <string name="body_moon">Moon</string>
+    <string name="body_mars">Mars</string>
+    <string name="body_jupiter">Jupiter</string>
+    <string name="body_saturn">Saturn</string>
+    <string name="body_uranus">Uranus</string>
+    <string name="body_neptune">Neptune</string>
+    <string name="body_pluto">Pluto</string>
+
+    <string name="body_kind_star">Star</string>
+    <string name="body_kind_planet">Planet</string>
+    <string name="body_kind_moon">Moon</string>
+    <string name="body_kind_dwarf_planet">Dwarf planet</string>
+
+    <string name="body_blurb_sun" formatted="false">A G-type main-sequence star holding 99.86% of the Solar System\'s mass. Its light takes 8 minutes 20 seconds to reach Earth.</string>
+    <string name="body_blurb_mercury">The smallest planet and the closest to the Sun. Three of its days last two of its years.</string>
+    <string name="body_blurb_venus">The hottest planet, wrapped in sulphuric-acid clouds. It spins backwards, so the Sun rises in the west.</string>
+    <string name="body_blurb_earth">Home. The only world known to have liquid water on its surface and life.</string>
+    <string name="body_blurb_moon">Earth\'s only natural satellite. It always shows us the same face and drifts 3.8 cm farther away each year.</string>
+    <string name="body_blurb_mars">The red planet, home to Olympus Mons, the tallest volcano in the Solar System at about 22 km.</string>
+    <string name="body_blurb_jupiter">The largest planet. Its Great Red Spot is a storm wider than Earth that has raged for centuries.</string>
+    <string name="body_blurb_saturn">Its rings are mostly water ice, hundreds of thousands of kilometres wide yet often only tens of metres thick.</string>
+    <string name="body_blurb_uranus">An ice giant that rolls around the Sun on its side, tilted almost 98 degrees.</string>
+    <string name="body_blurb_neptune">The windiest world: storms here reach 2,000 km/h. It was found by mathematics before anyone saw it.</string>
+    <string name="body_blurb_pluto">A dwarf planet in the Kuiper belt with a heart-shaped nitrogen glacier, Tombaugh Regio.</string>
+
+    <string name="body_phase_new">New moon</string>
+    <string name="body_phase_waxing_crescent">Waxing crescent</string>
+    <string name="body_phase_first_quarter">First quarter</string>
+    <string name="body_phase_waxing_gibbous">Waxing gibbous</string>
+    <string name="body_phase_full">Full moon</string>
+    <string name="body_phase_waning_gibbous">Waning gibbous</string>
+    <string name="body_phase_last_quarter">Last quarter</string>
+    <string name="body_phase_waning_crescent">Waning crescent</string>
+
+    <string name="body_io">Io</string>
+    <string name="body_europa">Europa</string>
+    <string name="body_ganymede">Ganymede</string>
+    <string name="body_callisto">Callisto</string>
+
+    <!-- Satellites (data/satellites/Satellites.kt) -->
+    <string name="sat_cat_station">Space stations</string>
+    <string name="sat_cat_starlink">Starlink</string>
+    <string name="sat_cat_oneweb">OneWeb</string>
+    <string name="sat_cat_navigation">Navigation</string>
+    <string name="sat_cat_weather">Weather</string>
+    <string name="sat_cat_science">Science</string>
+    <string name="sat_cat_comms">Communications</string>
+    <string name="sat_cat_other">Other</string>
+    <string name="sat_name_iss">International Space Station</string>
+    <string name="sat_name_hubble">Hubble Space Telescope</string>
+
+    <!-- Planets screen -->
+    <string name="planets_overview">Overview</string>
+    <string name="planets_from_earth">%s from Earth</string>
+    <string name="planets_you_are_here">You are here</string>
+    <string name="planets_details">Details</string>
+
+    <!-- Earth screen -->
+    <string name="earth_search">Search</string>
+    <string name="earth_tracked">%s tracked</string>
+    <string name="earth_all">All</string>
+    <!-- Filter chip: category name · count -->
+    <string name="earth_category_count">%1$s · %2$s</string>
+    <string name="earth_center_on_me">Center on my location</string>
+    <!-- "408 km up · 27,600 km/h · 51.6°N 12.3°E" -->
+    <string name="earth_sat_line">%1$s km up · %2$s km/h · %3$s %4$s</string>
+    <string name="earth_lat_n">%s°N</string>
+    <string name="earth_lat_s">%s°S</string>
+    <string name="earth_lon_e">%s°E</string>
+    <string name="earth_lon_w">%s°W</string>
+    <string name="earth_stop_following">Stop following</string>
+    <string name="earth_follow">Follow</string>
+    <string name="earth_find_in_sky">Find in sky</string>
+    <!-- Label on the globe at the user's location -->
+    <string name="earth_you">You</string>
+
+    <!-- Shared components -->
+    <string name="comp_settings">Settings</string>
+</resources>

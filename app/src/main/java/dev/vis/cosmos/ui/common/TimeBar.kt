@@ -26,10 +26,12 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import dev.vis.cosmos.R
 import dev.vis.cosmos.data.SimClock
 import dev.vis.cosmos.ui.format.Fmt
 import dev.vis.cosmos.ui.theme.CosmosTheme
@@ -75,6 +77,8 @@ fun TimeBar(clock: SimClock, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val haptics = CosmosTheme.haptics
     val scheme = MaterialTheme.colorScheme
+    val timeText = Fmt.dayAndTime(context, now)
+    val description = stringResource(R.string.time_bar_description, timeText, Fmt.rate(state.rate))
     Surface(
         modifier = modifier,
         shape = CircleShape,
@@ -86,7 +90,7 @@ fun TimeBar(clock: SimClock, modifier: Modifier = Modifier) {
             IconButton(onClick = {
                 haptics.tick()
                 clock.setRate(RATES[(rateIndex(state.rate) - 1).coerceAtLeast(0)])
-            }) { Symbol(Symbols.FastRewind, contentDescription = "Slower or backwards") }
+            }) { Symbol(Symbols.FastRewind, contentDescription = stringResource(R.string.time_slower)) }
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier
@@ -95,17 +99,17 @@ fun TimeBar(clock: SimClock, modifier: Modifier = Modifier) {
                         haptics.tick()
                         sheet = true
                     }
-                    .semantics { contentDescription = "Simulated time ${Fmt.dayAndTime(context, now)}, ${Fmt.rate(state.rate)}. Tap to travel in time." }
+                    .semantics { contentDescription = description }
                     .padding(horizontal = 4.dp, vertical = 2.dp),
             ) {
                 Text(
-                    Fmt.dayAndTime(context, now),
+                    timeText,
                     style = MaterialTheme.typography.labelLargeEmphasized.copy(fontFeatureSettings = "tnum"),
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                 )
                 Text(
-                    if (state.live) "Live" else Fmt.rate(state.rate),
+                    if (state.live) stringResource(R.string.time_live) else Fmt.rate(state.rate),
                     style = MaterialTheme.typography.labelSmall,
                     color = if (state.live) scheme.primary else scheme.tertiary,
                     maxLines = 1,
@@ -114,7 +118,7 @@ fun TimeBar(clock: SimClock, modifier: Modifier = Modifier) {
             IconButton(onClick = {
                 haptics.tick()
                 clock.setRate(RATES[(rateIndex(state.rate) + 1).coerceAtMost(RATES.lastIndex)])
-            }) { Symbol(Symbols.FastForward, contentDescription = "Faster") }
+            }) { Symbol(Symbols.FastForward, contentDescription = stringResource(R.string.time_faster)) }
             AnimatedVisibility(
                 visible = !state.live,
                 enter = expandHorizontally() + fadeIn(),
@@ -125,7 +129,7 @@ fun TimeBar(clock: SimClock, modifier: Modifier = Modifier) {
                     FilledTonalButton(onClick = {
                         haptics.confirm()
                         clock.resetToNow()
-                    }) { Text("Now") }
+                    }) { Text(stringResource(R.string.time_now)) }
                 }
             }
         }

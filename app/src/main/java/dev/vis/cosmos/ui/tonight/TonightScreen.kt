@@ -44,8 +44,10 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import dev.vis.cosmos.R
 import dev.vis.cosmos.astro.Body
 import dev.vis.cosmos.astro.Coordinates
 import dev.vis.cosmos.data.conditions.SkyConditions
@@ -106,11 +108,11 @@ fun TonightScreen(vm: AppViewModel, onOpenSettings: () -> Unit, modifier: Modifi
         containerColor = MaterialTheme.colorScheme.surface,
         topBar = {
             LargeFlexibleTopAppBar(
-                title = { Text("Tonight") },
+                title = { Text(stringResource(R.string.tonight_title)) },
                 subtitle = { Text(listOfNotNull(location.placeName, Fmt.date(now)).joinToString(" · ")) },
                 actions = {
-                    IconButton(onClick = { haptics.tick(); vm.refreshConditions() }) { Symbol(Symbols.Refresh, contentDescription = "Refresh conditions") }
-                    IconButton(onClick = onOpenSettings) { Symbol(Symbols.Settings, contentDescription = "Settings") }
+                    IconButton(onClick = { haptics.tick(); vm.refreshConditions() }) { Symbol(Symbols.Refresh, contentDescription = stringResource(R.string.tonight_refresh_conditions)) }
+                    IconButton(onClick = onOpenSettings) { Symbol(Symbols.Settings, contentDescription = stringResource(R.string.tonight_settings)) }
                 },
                 scrollBehavior = scroll,
             )
@@ -125,23 +127,23 @@ fun TonightScreen(vm: AppViewModel, onOpenSettings: () -> Unit, modifier: Modifi
             val column = Modifier.fillMaxWidth().widthIn(max = 640.dp)
             if (location.source == LocationSource.DEFAULT) {
                 item("location") {
-                    TileCard(column, title = "Where are you?", icon = Symbols.LocationOn) {
+                    TileCard(column, title = stringResource(R.string.tonight_location_title), icon = Symbols.LocationOn) {
                         Text(
-                            "Showing the sky over Greenwich, London. Share your location to see your own sky. It stays on this phone; weather lookups use it rounded to about 1 km.",
+                            stringResource(R.string.tonight_location_body),
                             style = MaterialTheme.typography.bodyMedium,
                             modifier = Modifier.padding(8.dp),
                         )
                         Button(
                             onClick = { permission.launch(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION)) },
                             modifier = Modifier.padding(8.dp),
-                        ) { Text("Use my location") }
+                        ) { Text(stringResource(R.string.tonight_location_action)) }
                     }
                 }
             }
             val r = report
             item("conditions") { ConditionsCard(column, conditions, r?.sun, location.observer.latitude) }
             if (r == null) {
-                item("loading") { CosmicLoading("Working out tonight's sky") }
+                item("loading") { CosmicLoading(stringResource(R.string.tonight_loading)) }
                 return@LazyColumn
             }
             item("sun") { SunCard(column, r.sun) }
@@ -149,27 +151,29 @@ fun TonightScreen(vm: AppViewModel, onOpenSettings: () -> Unit, modifier: Modifi
             item("exposure") { ExposureCard(column) }
             item("moon") { MoonCard(column, r.moon, onClick = { sheet = Target.Planet(Body.MOON) }) }
             item("planets") {
-                TileCard(column, title = "Planets tonight", icon = Symbols.Planet) {
-                    if (r.planets.isEmpty()) Text("No planets are well placed tonight.", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(8.dp))
+                TileCard(column, title = stringResource(R.string.tonight_planets_title), icon = Symbols.Planet) {
+                    if (r.planets.isEmpty()) Text(stringResource(R.string.tonight_planets_none), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(8.dp))
                     r.planets.forEach { p ->
                         ListTile(
                             icon = Symbols.Planet,
                             iconColor = p.body.color,
                             title = p.body.displayName,
-                            supporting = "Best ${Fmt.clock(context, p.bestTime)} · ${p.bestAltitude.roundToInt()}° high in the ${Coordinates.compassPoint(p.bestAzimuth)}" +
-                                if (!p.nakedEye) " · binoculars" else "",
-                            trailing = "mag ${Fmt.signed(p.magnitude)}",
+                            supporting = stringResource(
+                                if (p.nakedEye) R.string.tonight_planet_best else R.string.tonight_planet_best_binoculars,
+                                Fmt.clock(context, p.bestTime), p.bestAltitude.roundToInt(), Coordinates.compassPoint(p.bestAzimuth),
+                            ),
+                            trailing = stringResource(R.string.tonight_mag, Fmt.signed(p.magnitude)),
                             onClick = { sheet = Target.Planet(p.body) },
                         )
                     }
                 }
             }
             item("passes") {
-                TileCard(column, title = "Satellites to spot", icon = Symbols.SatelliteAlt) {
+                TileCard(column, title = stringResource(R.string.tonight_passes_title), icon = Symbols.SatelliteAlt) {
                     val list = passes
                     when {
-                        list == null -> CosmicLoading("Predicting passes")
-                        list.isEmpty() -> Text("No bright passes in the next 24 hours.", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(8.dp))
+                        list == null -> CosmicLoading(stringResource(R.string.tonight_passes_loading))
+                        list.isEmpty() -> Text(stringResource(R.string.tonight_passes_none), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(8.dp))
                         else -> list.forEach { p ->
                             ListTile(
                                 icon = Symbols.SatelliteAlt,
@@ -185,15 +189,15 @@ fun TonightScreen(vm: AppViewModel, onOpenSettings: () -> Unit, modifier: Modifi
             }
             if (r.deepSky.isNotEmpty() && catalog != null) {
                 item("dso") {
-                    TileCard(column, title = "Deep-sky highlights", icon = Symbols.BlurOn) {
+                    TileCard(column, title = stringResource(R.string.tonight_dso_title), icon = Symbols.BlurOn) {
                         r.deepSky.forEach { d ->
                             val o = catalog!!.deepSky[d.index]
                             ListTile(
                                 icon = Symbols.BlurOn,
                                 iconColor = 0xFFE3B5FF.toInt(),
                                 title = if (o.name.isNotEmpty()) "${o.name} (${o.id})" else o.id,
-                                supporting = "${o.type} · best ${Fmt.clock(context, d.bestTime)}, ${d.bestAltitude.roundToInt()}° in the ${Coordinates.compassPoint(d.bestAzimuth)}",
-                                trailing = "mag ${Fmt.decimal(o.magnitude, 1)}",
+                                supporting = stringResource(R.string.tonight_dso_supporting, o.type, Fmt.clock(context, d.bestTime), d.bestAltitude.roundToInt(), Coordinates.compassPoint(d.bestAzimuth)),
+                                trailing = stringResource(R.string.tonight_mag, Fmt.decimal(o.magnitude, 1)),
                                 onClick = { sheet = Target.DeepSky(d.index) },
                             )
                         }
@@ -202,7 +206,7 @@ fun TonightScreen(vm: AppViewModel, onOpenSettings: () -> Unit, modifier: Modifi
             }
             item("credits") {
                 Text(
-                    "Weather by Open-Meteo (CC BY 4.0). Aurora index by NOAA SWPC. Orbits from CelesTrak. Place names © OpenStreetMap contributors.",
+                    stringResource(R.string.tonight_credits),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = column.padding(horizontal = 8.dp),
@@ -250,19 +254,19 @@ private fun ListTile(icon: SymbolGlyph, iconColor: Int, title: String, supportin
 private fun SunCard(modifier: Modifier, s: SunTimes) {
     val context = LocalContext.current
     fun t(v: Long?) = v?.let { Fmt.clock(context, it) } ?: "—"
-    TileCard(modifier, title = "Darkness", icon = Symbols.WbTwilight) {
+    TileCard(modifier, title = stringResource(R.string.tonight_darkness), icon = Symbols.WbTwilight) {
         TileRow {
-            TelemetryTile("Sunset", t(s.sunset), Modifier.weight(1f), icon = Symbols.WbTwilight, size = TelemetrySize.SMALL, tone = TileTone.TERTIARY)
-            TelemetryTile("Sunrise", t(s.sunrise), Modifier.weight(1f), icon = Symbols.Sunny, size = TelemetrySize.SMALL)
+            TelemetryTile(stringResource(R.string.tonight_sunset), t(s.sunset), Modifier.weight(1f), icon = Symbols.WbTwilight, size = TelemetrySize.SMALL, tone = TileTone.TERTIARY)
+            TelemetryTile(stringResource(R.string.tonight_sunrise), t(s.sunrise), Modifier.weight(1f), icon = Symbols.Sunny, size = TelemetrySize.SMALL)
         }
         TileRow {
-            val dark = if (s.astroDusk != null && s.astroDawn != null) "${t(s.astroDusk)}–${t(s.astroDawn)}" else "No full darkness"
-            TelemetryTile("Truly dark", dark, Modifier.weight(1f), icon = Symbols.DarkMode, size = TelemetrySize.SMALL, tone = TileTone.PRIMARY,
-                supporting = if (s.astroDusk != null && s.astroDawn != null) Fmt.duration(s.astroDawn - s.astroDusk) + " of astronomical night" else "The Sun stays within 18° of the horizon")
+            val dark = if (s.astroDusk != null && s.astroDawn != null) "${t(s.astroDusk)}–${t(s.astroDawn)}" else stringResource(R.string.tonight_no_full_dark)
+            TelemetryTile(stringResource(R.string.tonight_truly_dark), dark, Modifier.weight(1f), icon = Symbols.DarkMode, size = TelemetrySize.SMALL, tone = TileTone.PRIMARY,
+                supporting = if (s.astroDusk != null && s.astroDawn != null) stringResource(R.string.tonight_astro_night, Fmt.duration(s.astroDawn - s.astroDusk)) else stringResource(R.string.tonight_sun_within_18))
         }
         TileRow {
-            TelemetryTile("Civil dusk", t(s.civilDusk), Modifier.weight(1f), size = TelemetrySize.SMALL)
-            TelemetryTile("Nautical dusk", t(s.nauticalDusk), Modifier.weight(1f), size = TelemetrySize.SMALL)
+            TelemetryTile(stringResource(R.string.tonight_civil_dusk), t(s.civilDusk), Modifier.weight(1f), size = TelemetrySize.SMALL)
+            TelemetryTile(stringResource(R.string.tonight_nautical_dusk), t(s.nauticalDusk), Modifier.weight(1f), size = TelemetrySize.SMALL)
         }
     }
 }
@@ -270,23 +274,23 @@ private fun SunCard(modifier: Modifier, s: SunTimes) {
 @Composable
 private fun MoonCard(modifier: Modifier, m: MoonTonight, onClick: () -> Unit) {
     val context = LocalContext.current
-    TileCard(modifier.clickable(onClick = onClick), title = "Moon", icon = Symbols.Brightness2) {
+    TileCard(modifier.clickable(onClick = onClick), title = stringResource(R.string.tonight_moon), icon = Symbols.Brightness2) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(8.dp)) {
-            MoonPhaseBadge(m.illumination.toFloat(), m.phase < 0.5, contentDescription = "${m.phaseName}, ${(m.illumination * 100).roundToInt()} percent lit", size = 84.dp)
+            MoonPhaseBadge(m.illumination.toFloat(), m.phase < 0.5, contentDescription = stringResource(R.string.tonight_moon_spoken, m.phaseName, (m.illumination * 100).roundToInt()), size = 84.dp)
             Spacer(Modifier.width(16.dp))
             Column {
                 Text(m.phaseName, style = MaterialTheme.typography.headlineSmallEmphasized)
-                Text("${(m.illumination * 100).roundToInt()}% lit", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                Text(stringResource(R.string.tonight_moon_lit, (m.illumination * 100).roundToInt()), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
             }
         }
         TileRow {
-            TelemetryTile("Moonrise", m.rise?.let { Fmt.clock(context, it) } ?: "—", Modifier.weight(1f), size = TelemetrySize.SMALL)
-            TelemetryTile("Moonset", m.set?.let { Fmt.clock(context, it) } ?: "—", Modifier.weight(1f), size = TelemetrySize.SMALL)
+            TelemetryTile(stringResource(R.string.tonight_moonrise), m.rise?.let { Fmt.clock(context, it) } ?: "—", Modifier.weight(1f), size = TelemetrySize.SMALL)
+            TelemetryTile(stringResource(R.string.tonight_moonset), m.set?.let { Fmt.clock(context, it) } ?: "—", Modifier.weight(1f), size = TelemetrySize.SMALL)
         }
         TileRow {
             // Whichever comes first sits first.
-            for ((label, at) in listOf("Full moon" to m.nextFull, "New moon" to m.nextNew).sortedBy { it.second }) {
-                TelemetryTile(label, Fmt.date(at), Modifier.weight(1f), size = TelemetrySize.SMALL, tone = TileTone.SECONDARY)
+            for ((label, at) in listOf(R.string.phase_full to m.nextFull, R.string.phase_new to m.nextNew).sortedBy { it.second }) {
+                TelemetryTile(stringResource(label), Fmt.date(at), Modifier.weight(1f), size = TelemetrySize.SMALL, tone = TileTone.SECONDARY)
             }
         }
     }
@@ -295,9 +299,9 @@ private fun MoonCard(modifier: Modifier, m: MoonTonight, onClick: () -> Unit) {
 @Composable
 private fun ConditionsCard(modifier: Modifier, c: SkyConditions?, sun: SunTimes?, latitude: Double) {
     val context = LocalContext.current
-    TileCard(modifier, title = "Observing conditions", icon = Symbols.PartlyCloudyNight) {
+    TileCard(modifier, title = stringResource(R.string.cond_title), icon = Symbols.PartlyCloudyNight) {
         if (c == null || c.hours.isEmpty()) {
-            Text("Weather is fetched from Open-Meteo when you are online.", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(8.dp))
+            Text(stringResource(R.string.cond_offline), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(8.dp))
             return@TileCard
         }
         val start = sun?.darkStart ?: System.currentTimeMillis()
@@ -305,13 +309,13 @@ private fun ConditionsCard(modifier: Modifier, c: SkyConditions?, sun: SunTimes?
         val night = c.hours.filter { it.epochMillis in (start - 3600_000L)..end }.ifEmpty { c.hours.take(12) }
         val cloud = night.map { it.cloudCover }.average()
         val verdict = when {
-            cloud < 15 -> "Clear: an excellent night"
-            cloud < 35 -> "Mostly clear"
-            cloud < 65 -> "Partly cloudy: gaps to look through"
-            cloud < 85 -> "Mostly cloudy"
-            else -> "Overcast"
+            cloud < 15 -> R.string.cond_clear
+            cloud < 35 -> R.string.cond_mostly_clear
+            cloud < 65 -> R.string.cond_partly_cloudy
+            cloud < 85 -> R.string.cond_mostly_cloudy
+            else -> R.string.cond_overcast
         }
-        Text(verdict, style = MaterialTheme.typography.titleLargeEmphasized, modifier = Modifier.padding(horizontal = 8.dp))
+        Text(stringResource(verdict), style = MaterialTheme.typography.titleLargeEmphasized, modifier = Modifier.padding(horizontal = 8.dp))
         // Hourly cloud cover through the night.
         val bar = MaterialTheme.colorScheme.primary
         val clear = MaterialTheme.colorScheme.surfaceContainerHighest
@@ -326,20 +330,20 @@ private fun ConditionsCard(modifier: Modifier, c: SkyConditions?, sun: SunTimes?
         }
         Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
             Text(night.firstOrNull()?.let { Fmt.clock(context, it.epochMillis) } ?: "", style = MaterialTheme.typography.labelSmall)
-            Text("Cloud cover by hour", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(stringResource(R.string.cond_cloud_by_hour), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(night.lastOrNull()?.let { Fmt.clock(context, it.epochMillis) } ?: "", style = MaterialTheme.typography.labelSmall)
         }
         TileRow {
-            TelemetryTile("Clouds", "${cloud.roundToInt()}%", Modifier.weight(1f), icon = Symbols.Cloud, size = TelemetrySize.SMALL, tone = TileTone.PRIMARY)
+            TelemetryTile(stringResource(R.string.cond_clouds), stringResource(R.string.tonight_percent, cloud.roundToInt()), Modifier.weight(1f), icon = Symbols.Cloud, size = TelemetrySize.SMALL, tone = TileTone.PRIMARY)
             val hum = night.map { it.humidity }.average()
-            TelemetryTile("Humidity", "${hum.roundToInt()}%", Modifier.weight(1f), icon = Symbols.WaterDrop, size = TelemetrySize.SMALL,
-                supporting = if (hum > 85) "Dew likely on optics" else null)
+            TelemetryTile(stringResource(R.string.cond_humidity), stringResource(R.string.tonight_percent, hum.roundToInt()), Modifier.weight(1f), icon = Symbols.WaterDrop, size = TelemetrySize.SMALL,
+                supporting = if (hum > 85) stringResource(R.string.cond_dew) else null)
         }
         TileRow {
             val wind = night.map { it.windKmh }.average()
-            TelemetryTile("Wind", "${wind.roundToInt()} km/h", Modifier.weight(1f), icon = Symbols.Air, size = TelemetrySize.SMALL)
+            TelemetryTile(stringResource(R.string.cond_wind), stringResource(R.string.cond_wind_value, wind.roundToInt()), Modifier.weight(1f), icon = Symbols.Air, size = TelemetrySize.SMALL)
             val temp = night.minOfOrNull { it.temperatureC } ?: 0.0
-            TelemetryTile("Low", "${temp.roundToInt()}°C", Modifier.weight(1f), icon = Symbols.Thermostat, size = TelemetrySize.SMALL)
+            TelemetryTile(stringResource(R.string.cond_low), stringResource(R.string.cond_temp_value, temp.roundToInt()), Modifier.weight(1f), icon = Symbols.Thermostat, size = TelemetrySize.SMALL)
         }
         val kp = c.kp
         if (kp != null) {
@@ -347,13 +351,13 @@ private fun ConditionsCard(modifier: Modifier, c: SkyConditions?, sun: SunTimes?
             // Rough equatorward edge of the auroral oval for a given Kp, in geographic latitude.
             val edge = 66.5 - 2.0 * kp
             val chance = when {
-                absLat >= edge + 3 -> "Likely overhead if dark and clear"
-                absLat >= edge -> "Possible low on the poleward horizon"
-                else -> "Unlikely at your latitude"
+                absLat >= edge + 3 -> R.string.cond_aurora_likely
+                absLat >= edge -> R.string.cond_aurora_possible
+                else -> R.string.cond_aurora_unlikely
             }
             TileRow {
-                TelemetryTile("Aurora Kp", Fmt.decimal(kp, 1), Modifier.weight(1f), icon = Symbols.Bolt, size = TelemetrySize.SMALL, tone = if (kp >= 5) TileTone.TERTIARY else TileTone.NEUTRAL,
-                    supporting = chance)
+                TelemetryTile(stringResource(R.string.cond_aurora_kp), Fmt.decimal(kp, 1), Modifier.weight(1f), icon = Symbols.Bolt, size = TelemetrySize.SMALL, tone = if (kp >= 5) TileTone.TERTIARY else TileTone.NEUTRAL,
+                    supporting = stringResource(chance))
             }
         }
     }

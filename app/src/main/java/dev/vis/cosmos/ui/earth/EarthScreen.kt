@@ -49,7 +49,9 @@ import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.res.ResourcesCompat
@@ -144,7 +146,7 @@ fun EarthScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
                     Symbol(Symbols.Search, contentDescription = null)
                     Spacer(Modifier.width(12.dp))
                     Text(
-                        "Search",
+                        stringResource(R.string.earth_search),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
@@ -152,7 +154,7 @@ fun EarthScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
                         modifier = Modifier.weight(1f),
                     )
                     Text(
-                        "${Fmt.integer(satellites.size)} tracked",
+                        stringResource(R.string.earth_tracked, Fmt.integer(satellites.size)),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.primary,
                     )
@@ -168,7 +170,7 @@ fun EarthScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
                 FilterChip(
                     selected = mask == all,
                     onClick = { haptics.tick(); mask = all },
-                    label = { Text("All") },
+                    label = { Text(stringResource(R.string.earth_all)) },
                     colors = FilterChipDefaults.filterChipColors(
                         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.92f),
                         labelColor = MaterialTheme.colorScheme.onSurface,
@@ -183,7 +185,7 @@ fun EarthScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
                     FilterChip(
                         selected = only,
                         onClick = { haptics.tick(); mask = if (only) all else (1 shl c.ordinal) },
-                        label = { Text("${c.label} · ${Fmt.integer(count)}") },
+                        label = { Text(stringResource(R.string.earth_category_count, c.label, Fmt.integer(count))) },
                         leadingIcon = { Canvas(Modifier.size(10.dp)) { drawCircle(Color(c.color)) } },
                         colors = FilterChipDefaults.filterChipColors(
                         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.92f),
@@ -218,7 +220,7 @@ fun EarthScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
                     globe.followSelected = false
                     globe.lookAt(location.observer.latitude, location.observer.longitude, 3.0)
                     vm.container.location.requestFix()
-                }) { Symbol(Symbols.MyLocation, contentDescription = "Center on my location") }
+                }) { Symbol(Symbols.MyLocation, contentDescription = stringResource(R.string.earth_center_on_me)) }
                 TimeBar(vm.clock)
             }
         }
@@ -254,12 +256,15 @@ private fun SelectedSatelliteCard(vm: AppViewModel, sat: Satellite, follow: Bool
     val time = rememberSimTime(vm.clock)
     val buf = remember { DoubleArray(6) }
     var line by remember { mutableStateOf("") }
+    val res = LocalResources.current
     if (sat.sgp4.propagateAt(time, buf)) {
         val r = Vec3(buf[0], buf[1], buf[2])
         val ecef = Mat3.rotZ(-dev.vis.cosmos.astro.AstroTime.gmst(time)) * r
         val (lat, lon, alt) = Coordinates.ecefToGeodetic(ecef)
         val v = sqrt(buf[3] * buf[3] + buf[4] * buf[4] + buf[5] * buf[5])
-        line = "${Fmt.integer(alt.roundToInt())} km up · ${Fmt.integer((v * 3600).roundToInt())} km/h · ${Fmt.decimal(kotlin.math.abs(lat), 1)}°${if (lat >= 0) "N" else "S"} ${Fmt.decimal(kotlin.math.abs(lon), 1)}°${if (lon >= 0) "E" else "W"}"
+        val latText = res.getString(if (lat >= 0) R.string.earth_lat_n else R.string.earth_lat_s, Fmt.decimal(kotlin.math.abs(lat), 1))
+        val lonText = res.getString(if (lon >= 0) R.string.earth_lon_e else R.string.earth_lon_w, Fmt.decimal(kotlin.math.abs(lon), 1))
+        line = res.getString(R.string.earth_sat_line, Fmt.integer(alt.roundToInt()), Fmt.integer((v * 3600).roundToInt()), latText, lonText)
     }
     Surface(
         onClick = onOpen,
@@ -277,9 +282,9 @@ private fun SelectedSatelliteCard(vm: AppViewModel, sat: Satellite, follow: Bool
                 Text(line, style = MaterialTheme.typography.bodySmall.copy(fontFeatureSettings = "tnum"), color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
             }
             IconButton(onClick = { onFollow(!follow) }) {
-                StatefulSymbol(Symbols.GpsFixed, active = follow, contentDescription = if (follow) "Stop following" else "Follow")
+                StatefulSymbol(Symbols.GpsFixed, active = follow, contentDescription = stringResource(if (follow) R.string.earth_stop_following else R.string.earth_follow))
             }
-            IconButton(onClick = { vm.findInSky(Target.Sat(sat.id)) }) { Symbol(Symbols.ViewInAr, contentDescription = "Find in sky") }
+            IconButton(onClick = { vm.findInSky(Target.Sat(sat.id)) }) { Symbol(Symbols.ViewInAr, contentDescription = stringResource(R.string.earth_find_in_sky)) }
         }
     }
 }
@@ -303,6 +308,7 @@ private fun GlobeOverlay(globe: GlobeController, tracker: dev.vis.cosmos.data.sa
             setShadowLayer(3f * density, 0f, 0f, 0xCC000000.toInt())
         }
     }
+    val youLabel = stringResource(R.string.earth_you)
     val you = remember(density) { Paint(paint).apply { color = 0xFF6FD3DC.toInt(); textSize = 13f * density } }
     Canvas(
         Modifier
@@ -328,7 +334,7 @@ private fun GlobeOverlay(globe: GlobeController, tracker: dev.vis.cosmos.data.sa
             val canvas = c.nativeCanvas
             val obs = Coordinates.observerEcef(globe.observer) * (1 / 6378.137)
             if (!occluded(scene.camera, obs * 1.01) && scene.frame.project(obs.x.toFloat(), obs.y.toFloat(), obs.z.toFloat(), p)) {
-                canvas.drawText("You", p[0] + 12 * density, p[1] - 8 * density, you)
+                canvas.drawText(youLabel, p[0] + 12 * density, p[1] - 8 * density, you)
             }
             val snap = tracker.snapshot ?: return@drawIntoCanvas
             if (snap.count != sats.size) return@drawIntoCanvas

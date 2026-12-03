@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Target subtitles (ui/target/Targets.kt) -->
+    <string name="target_kind_star">Estrella</string>
+    <string name="target_kind_constellation">Constelación</string>
+    <string name="target_kind_satellite">Satélite</string>
+    <string name="target_subtitle_separator">" · "</string>
+    <string name="target_constellation_subtitle">Constelación · %1$s</string>
+    <string name="target_hip">HIP %1$d</string>
+    <string name="target_satellite_fallback">Satélite %1$d</string>
+    <string name="target_satellite_subtitle">%1$s · NORAD %2$d</string>
+
+    <!-- Visibility line (ui/common/TargetSheet.kt) -->
+    <string name="target_up_now">Visible ahora, a %1$d° de altura hacia el %2$s</string>
+    <string name="target_up_now_sets">Visible ahora, a %1$d° de altura hacia el %2$s · se pone a las %3$s</string>
+    <string name="target_below_horizon">Bajo el horizonte</string>
+    <string name="target_below_horizon_rises">Bajo el horizonte · sale a las %1$s (%2$s)</string>
+    <string name="target_always_up">Nunca se pone desde aquí: gira alrededor del polo.</string>
+    <string name="target_always_down">Nunca sale desde tu latitud.</string>
+
+    <!-- Telemetry tile titles -->
+    <string name="target_altitude">Altitud</string>
+    <string name="target_direction">Dirección</string>
+    <string name="target_from_you">Distancia</string>
+    <string name="target_light_takes">La luz tarda %1$s</string>
+    <string name="target_magnitude">Magnitud</string>
+    <string name="target_brighter_than_stars">Más brillante que cualquier estrella salvo Sirio</string>
+    <string name="target_lit">Iluminación</string>
+    <string name="target_percent">%1$d %%</string>
+    <string name="target_apparent_size">Tamaño aparente</string>
+    <string name="target_full_moon">Luna llena</string>
+    <string name="target_new_moon">Luna nueva</string>
+    <string name="target_facts">Datos</string>
+    <string name="target_diameter">Diámetro</string>
+    <string name="target_gravity">Gravedad</string>
+    <string name="target_day">Día</string>
+    <string name="target_spins_backwards">Gira al revés</string>
+    <string name="target_orbit">Órbita</string>
+    <string name="target_year">Año</string>
+    <string name="target_years_value">%1$s años</string>
+    <string name="target_mass">Masa</string>
+    <string name="target_earths_value">%1$s Tierras</string>
+    <string name="target_moons">Lunas</string>
+    <string name="target_surface">Superficie</string>
+    <string name="target_mean_temp">Temp. media</string>
+
+    <!-- Satellites -->
+    <string name="target_speed">Velocidad</string>
+    <string name="target_over">Sobre</string>
+    <string name="target_lat_north">%1$s°N</string>
+    <string name="target_lat_south">%1$s°S</string>
+    <string name="target_lon_east">%1$s°E</string>
+    <string name="target_lon_west">%1$s°O</string>
+    <string name="target_range">Distancia</string>
+    <string name="target_in_sunlight">Al sol</string>
+    <string name="target_yes">Sí</string>
+    <string name="target_no">No</string>
+    <string name="target_elevation">Elevación</string>
+    <string name="target_period">Período</string>
+    <string name="target_orbits_a_day">%1$s órbitas al día</string>
+    <string name="target_inclination">Inclinación</string>
+    <string name="target_launch_id">ID de lanzamiento</string>
+    <string name="target_elements">Elementos</string>
+    <string name="target_next_passes">Próximos pasos sobre ti</string>
+    <string name="target_predicting_passes">Calculando pasos</string>
+    <string name="target_no_passes">No hay pasos por encima de 10° en los próximos dos días.</string>
+    <string name="target_pass_visible">Visible</string>
+    <string name="target_pass_not_lit">A oscuras</string>
+
+    <!-- Stars, deep sky, constellations -->
+    <string name="target_highest">Culmina</string>
+    <string name="target_degrees_high">a %1$d° de altura</string>
+    <string name="target_naked_eye">A simple vista en cielo oscuro</string>
+    <string name="target_binoculars">Prismáticos</string>
+    <string name="target_telescope">Telescopio</string>
+    <string name="target_size">Tamaño</string>
+    <string name="target_full_moon_size">La Luna llena mide 31′</string>
+    <string name="target_figure">Figura</string>
+    <plurals name="target_lines">
+        <item quantity="one">%d línea</item>
+        <item quantity="many">%d líneas</item>
+        <item quantity="other">%d líneas</item>
+    </plurals>
+
+    <!-- Sheet actions -->
+    <string name="target_find_in_sky">Apuntar en el cielo</string>
+    <string name="target_show_on_globe">Ver en el globo</string>
+    <string name="target_fly_there">Volar allí</string>
+
+    <!-- Time bar (ui/common/TimeBar.kt) -->
+    <string name="time_slower">Más lento o hacia atrás</string>
+    <string name="time_faster">Más rápido</string>
+    <string name="time_live">En directo</string>
+    <string name="time_now">Ahora</string>
+    <string name="time_bar_description">Hora simulada %1$s, %2$s. Toca para viajar en el tiempo.</string>
+
+    <!-- Time machine sheet (ui/common/TimeMachineSheet.kt) -->
+    <string name="time_machine">Máquina del tiempo</string>
+    <string name="time_in_future">%1$s en el futuro</string>
+    <string name="time_in_past">%1$s en el pasado</string>
+    <string name="time_drag_hint">Arrastra para viajar hasta dos días</string>
+    <string name="time_minus_two_days">−2 días</string>
+    <string name="time_plus_two_days">+2 días</string>
+    <string name="time_jump_to">Saltar a</string>
+    <string name="time_tonight">Esta noche, %1$s</string>
+    <string name="time_sunset">Puesta de sol</string>
+    <string name="time_sunrise">Salida del sol</string>
+    <string name="time_full_moon">Luna llena</string>
+    <string name="time_new_moon">Luna nueva</string>
+    <string name="time_minus_hour">−1 h</string>
+    <string name="time_plus_hour">+1 h</string>
+    <string name="time_minus_day">−1 día</string>
+    <string name="time_plus_day">+1 día</string>
+    <string name="time_minus_year">−1 año</string>
+    <string name="time_plus_year">+1 año</string>
+    <string name="time_pick_date">Elegir fecha</string>
+    <string name="time_pick_time">Elegir hora</string>
+    <string name="time_speed">Velocidad</string>
+    <string name="time_speed_pause">Pausa</string>
+    <string name="time_speed_real">Real</string>
+    <string name="time_speed_minute">1 min/s</string>
+    <string name="time_speed_hour">1 h/s</string>
+    <string name="time_speed_day">1 día/s</string>
+    <string name="time_go">Ir</string>
+    <string name="time_cancel">Cancelar</string>
+
+    <!-- Search (ui/common/SearchOverlay.kt) -->
+    <string name="search_close">Cerrar búsqueda</string>
+    <string name="search_placeholder">Estrellas, planetas, satélites…</string>
+    <string name="search_clear">Borrar</string>
+    <string name="search_try">Prueba</string>
+    <string name="search_loading">Cargando catálogos…</string>
+    <string name="search_no_results">Nada coincide con «%1$s»</string>
+    <string-array name="search_suggestions">
+        <item>Luna</item>
+        <item>Júpiter</item>
+        <item>Saturno</item>
+        <item>Marte</item>
+        <item>Venus</item>
+        <item>ISS</item>
+        <item>Orión</item>
+        <item>Sirio</item>
+        <item>Andrómeda</item>
+        <item>Pléyades</item>
+        <item>Polar</item>
+        <item>Hubble</item>
+    </string-array>
+</resources>

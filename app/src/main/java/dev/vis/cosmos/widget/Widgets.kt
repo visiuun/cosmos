@@ -39,6 +39,7 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import dev.vis.cosmos.MainActivity
+import dev.vis.cosmos.R
 import dev.vis.cosmos.astro.Body
 import dev.vis.cosmos.astro.Coordinates
 import dev.vis.cosmos.astro.Ephemeris
@@ -146,10 +147,12 @@ class MoonWidget : GlanceAppWidget() {
         val name = Ephemeris.moonPhaseName(p.phase)
         val pct = (p.illumination * 100).roundToInt()
         val next = when {
-            rs.rise != null && (rs.set == null || rs.rise < rs.set) -> "Rises ${WidgetData.clock(context, rs.rise)}"
-            rs.set != null -> "Sets ${WidgetData.clock(context, rs.set)}"
+            rs.rise != null && (rs.set == null || rs.rise < rs.set) -> context.getString(R.string.widget_moon_rises, WidgetData.clock(context, rs.rise))
+            rs.set != null -> context.getString(R.string.widget_moon_sets, WidgetData.clock(context, rs.set))
             else -> ""
         }
+        val spoken = context.getString(R.string.tonight_moon_spoken, name, pct)
+        val pctText = context.getString(R.string.tonight_percent, pct)
         provideContent {
             GlanceTheme {
                 val colors = GlanceTheme.colors
@@ -158,10 +161,10 @@ class MoonWidget : GlanceAppWidget() {
                         .clickable(actionStartActivity<MainActivity>()),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Image(ImageProvider(bmp), contentDescription = "$name, $pct percent lit", modifier = GlanceModifier.size(72.dp))
+                    Image(ImageProvider(bmp), contentDescription = spoken, modifier = GlanceModifier.size(72.dp))
                     Spacer(GlanceModifier.width(12.dp))
                     Column {
-                        Text("$pct%", style = TextStyle(fontSize = 32.sp, fontWeight = FontWeight.Bold, color = colors.onSurface))
+                        Text(pctText, style = TextStyle(fontSize = 32.sp, fontWeight = FontWeight.Bold, color = colors.onSurface))
                         Text(name, style = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Medium, color = colors.primary), maxLines = 1)
                         if (next.isNotEmpty()) Text(next, style = TextStyle(fontSize = 12.sp, color = colors.onSurfaceVariant), maxLines = 1)
                     }
@@ -187,7 +190,19 @@ class TonightWidget : GlanceAppWidget() {
             .filter { it.second.horizontal.altitude > 5 }
         val conditions = ConditionsRepository(context).cached()
         val cloud = conditions?.hours?.filter { it.epochMillis in now..(now + 8 * 3600_000L) }?.map { it.cloudCover }?.average()
-        val place = WidgetData.place(context) ?: "Your sky"
+        val place = WidgetData.place(context) ?: context.getString(R.string.widget_your_sky)
+        val passText = nextPass?.let { "${WidgetData.day(it.rise)} ${WidgetData.clock(context, it.rise)}" } ?: context.getString(R.string.widget_none_soon)
+        val passSub = nextPass?.let {
+            context.getString(
+                if (it.visible) R.string.widget_pass_sub_visible else R.string.widget_pass_sub,
+                it.maxElevation.roundToInt(), Coordinates.compassPoint(it.riseAzimuth), Coordinates.compassPoint(it.setAzimuth),
+            )
+        }
+        val issLabel = context.getString(R.string.widget_next_iss)
+        val planetsLabel = context.getString(R.string.widget_planets_up)
+        val planetsText = if (planets.isEmpty()) context.getString(R.string.widget_none) else planets.joinToString(" ") { it.first.displayName.take(3) }
+        val cloudsLabel = context.getString(R.string.cond_clouds)
+        val cloudText = cloud?.let { context.getString(R.string.tonight_percent, it.roundToInt()) } ?: "—"
         provideContent {
             GlanceTheme {
                 val colors = GlanceTheme.colors
@@ -198,17 +213,14 @@ class TonightWidget : GlanceAppWidget() {
                     Text(place, style = TextStyle(fontSize = 13.sp, fontWeight = FontWeight.Medium, color = colors.onSurfaceVariant), maxLines = 1,
                         modifier = GlanceModifier.padding(start = 4.dp, bottom = 6.dp))
                     Row(GlanceModifier.fillMaxWidth().defaultWeight()) {
-                        val passText = nextPass?.let { "${WidgetData.day(it.rise)} ${WidgetData.clock(context, it.rise)}" } ?: "None soon"
-                        val passSub = nextPass?.let { "${it.maxElevation.roundToInt()}° high · ${Coordinates.compassPoint(it.riseAzimuth)} → ${Coordinates.compassPoint(it.setAzimuth)}" + if (it.visible) " · visible" else "" }
-                        Tile(GlanceModifier.defaultWeight().fillMaxHeight(), "Next ISS pass", passText, passSub, accent = true)
+                        Tile(GlanceModifier.defaultWeight().fillMaxHeight(), issLabel, passText, passSub, accent = true)
                         Spacer(GlanceModifier.width(6.dp))
                         Column(GlanceModifier.defaultWeight().fillMaxHeight()) {
                             Tile(
-                                GlanceModifier.fillMaxWidth().defaultWeight(), "Planets up",
-                                if (planets.isEmpty()) "None" else planets.joinToString(" ") { it.first.displayName.take(3) },
+                                GlanceModifier.fillMaxWidth().defaultWeight(), planetsLabel, planetsText,
                             )
                             Spacer(GlanceModifier.height(6.dp))
-                            Tile(GlanceModifier.fillMaxWidth().defaultWeight(), "Clouds", cloud?.let { "${it.roundToInt()}%" } ?: "—")
+                            Tile(GlanceModifier.fillMaxWidth().defaultWeight(), cloudsLabel, cloudText)
                         }
                     }
                 }

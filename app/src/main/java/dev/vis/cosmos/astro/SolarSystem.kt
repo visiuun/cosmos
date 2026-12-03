@@ -1,5 +1,8 @@
 package dev.vis.cosmos.astro
 
+import androidx.annotation.StringRes
+import dev.vis.cosmos.R
+import dev.vis.cosmos.ui.format.Str
 import kotlin.math.abs
 import kotlin.math.acos
 import kotlin.math.atan
@@ -19,7 +22,7 @@ import kotlin.math.sqrt
  * @param color a representative colour (sRGB), used for markers and for the scheme accent.
  */
 enum class Body(
-    val displayName: String,
+    private val englishName: String,
     val radiusKm: Double,
     val massEarths: Double,
     val gravity: Double,
@@ -33,31 +36,50 @@ enum class Body(
     val wDot: Double,
     val axialTilt: Double,
     val color: Int,
-    val kind: String,
-    val blurb: String,
+    private val englishKind: String,
+    private val englishBlurb: String,
+    @StringRes val nameRes: Int,
+    @StringRes val kindRes: Int,
+    @StringRes val blurbRes: Int,
 ) {
     SUN("Sun", 695_700.0, 332_946.0, 274.0, 609.12, 0.0, 0, 5505, 286.13, 63.87, 84.176, 14.1844000, 7.25, 0xFFFFC34D.toInt(),
-        "Star", "A G-type main-sequence star holding 99.86% of the Solar System's mass. Its light takes 8 minutes 20 seconds to reach Earth."),
+        "Star", "A G-type main-sequence star holding 99.86% of the Solar System's mass. Its light takes 8 minutes 20 seconds to reach Earth.",
+        R.string.body_sun, R.string.body_kind_star, R.string.body_blurb_sun),
     MERCURY("Mercury", 2_439.7, 0.0553, 3.7, 1407.6, 87.969, 0, 167, 281.0103, 61.4155, 329.5988, 6.1385108, 0.03, 0xFFB1A79B.toInt(),
-        "Planet", "The smallest planet and the closest to the Sun. Three of its days last two of its years."),
+        "Planet", "The smallest planet and the closest to the Sun. Three of its days last two of its years.",
+        R.string.body_mercury, R.string.body_kind_planet, R.string.body_blurb_mercury),
     VENUS("Venus", 6_051.8, 0.815, 8.87, -5832.5, 224.701, 0, 464, 272.76, 67.16, 160.20, -1.4813688, 177.4, 0xFFE8CF9A.toInt(),
-        "Planet", "The hottest planet, wrapped in sulphuric-acid clouds. It spins backwards, so the Sun rises in the west."),
+        "Planet", "The hottest planet, wrapped in sulphuric-acid clouds. It spins backwards, so the Sun rises in the west.",
+        R.string.body_venus, R.string.body_kind_planet, R.string.body_blurb_venus),
     EARTH("Earth", 6_378.1, 1.0, 9.81, 23.9345, 365.256, 1, 15, 0.0, 90.0, 190.147, 360.9856235, 23.44, 0xFF3E7BD6.toInt(),
-        "Planet", "Home. The only world known to have liquid water on its surface and life."),
+        "Planet", "Home. The only world known to have liquid water on its surface and life.",
+        R.string.body_earth, R.string.body_kind_planet, R.string.body_blurb_earth),
     MOON("Moon", 1_737.4, 0.0123, 1.62, 655.72, 27.3217, 0, -20, 269.9949, 66.5392, 38.3213, 13.17635815, 6.68, 0xFFC9CCD3.toInt(),
-        "Moon", "Earth's only natural satellite. It always shows us the same face and drifts 3.8 cm farther away each year."),
+        "Moon", "Earth's only natural satellite. It always shows us the same face and drifts 3.8 cm farther away each year.",
+        R.string.body_moon, R.string.body_kind_moon, R.string.body_blurb_moon),
     MARS("Mars", 3_396.2, 0.107, 3.71, 24.6229, 686.980, 2, -65, 317.269, 54.432, 176.049, 350.891982443, 25.19, 0xFFD2693C.toInt(),
-        "Planet", "The red planet, home to Olympus Mons, the tallest volcano in the Solar System at about 22 km."),
+        "Planet", "The red planet, home to Olympus Mons, the tallest volcano in the Solar System at about 22 km.",
+        R.string.body_mars, R.string.body_kind_planet, R.string.body_blurb_mars),
     JUPITER("Jupiter", 71_492.0, 317.8, 24.79, 9.925, 4332.59, 95, -110, 268.056595, 64.495303, 284.95, 870.536, 3.13, 0xFFD9B48A.toInt(),
-        "Planet", "The largest planet. Its Great Red Spot is a storm wider than Earth that has raged for centuries."),
+        "Planet", "The largest planet. Its Great Red Spot is a storm wider than Earth that has raged for centuries.",
+        R.string.body_jupiter, R.string.body_kind_planet, R.string.body_blurb_jupiter),
     SATURN("Saturn", 60_268.0, 95.16, 10.44, 10.656, 10759.22, 146, -140, 40.589, 83.537, 38.90, 810.7939024, 26.73, 0xFFE6CC8F.toInt(),
-        "Planet", "Its rings are mostly water ice, hundreds of thousands of kilometres wide yet often only tens of metres thick."),
+        "Planet", "Its rings are mostly water ice, hundreds of thousands of kilometres wide yet often only tens of metres thick.",
+        R.string.body_saturn, R.string.body_kind_planet, R.string.body_blurb_saturn),
     URANUS("Uranus", 25_559.0, 14.54, 8.69, -17.24, 30688.5, 28, -195, 257.311, -15.175, 203.81, -501.1600928, 97.77, 0xFF9ADDE6.toInt(),
-        "Planet", "An ice giant that rolls around the Sun on its side, tilted almost 98 degrees."),
+        "Planet", "An ice giant that rolls around the Sun on its side, tilted almost 98 degrees.",
+        R.string.body_uranus, R.string.body_kind_planet, R.string.body_blurb_uranus),
     NEPTUNE("Neptune", 24_764.0, 17.15, 11.15, 16.11, 60182.0, 16, -200, 299.36, 43.46, 249.978, 541.1397757, 28.32, 0xFF4F6FE0.toInt(),
-        "Planet", "The windiest world: storms here reach 2,000 km/h. It was found by mathematics before anyone saw it."),
+        "Planet", "The windiest world: storms here reach 2,000 km/h. It was found by mathematics before anyone saw it.",
+        R.string.body_neptune, R.string.body_kind_planet, R.string.body_blurb_neptune),
     PLUTO("Pluto", 1_188.3, 0.0022, 0.62, -153.29, 90560.0, 5, -225, 132.993, -6.163, 302.695, 56.3625225, 122.53, 0xFFC9A98B.toInt(),
-        "Dwarf planet", "A dwarf planet in the Kuiper belt with a heart-shaped nitrogen glacier, Tombaugh Regio.");
+        "Dwarf planet", "A dwarf planet in the Kuiper belt with a heart-shaped nitrogen glacier, Tombaugh Regio.",
+        R.string.body_pluto, R.string.body_kind_dwarf_planet, R.string.body_blurb_pluto);
+
+    /** Localised name; English when resources are unavailable (plain JVM tests). */
+    val displayName: String get() = Str.or(nameRes, englishName)
+    val kind: String get() = Str.or(kindRes, englishKind)
+    val blurb: String get() = Str.or(blurbRes, englishBlurb)
 
     val isPlanetLike: Boolean get() = this != SUN && this != MOON
 
@@ -300,14 +322,14 @@ object Ephemeris {
 
     /** Lunar phase name for a phase fraction (0 new, 0.5 full). */
     fun moonPhaseName(phase: Double): String = when {
-        phase < 0.0339 || phase > 0.9661 -> "New moon"
-        phase < 0.2161 -> "Waxing crescent"
-        phase < 0.2839 -> "First quarter"
-        phase < 0.4661 -> "Waxing gibbous"
-        phase < 0.5339 -> "Full moon"
-        phase < 0.7161 -> "Waning gibbous"
-        phase < 0.7839 -> "Last quarter"
-        else -> "Waning crescent"
+        phase < 0.0339 || phase > 0.9661 -> Str.or(R.string.body_phase_new, "New moon")
+        phase < 0.2161 -> Str.or(R.string.body_phase_waxing_crescent, "Waxing crescent")
+        phase < 0.2839 -> Str.or(R.string.body_phase_first_quarter, "First quarter")
+        phase < 0.4661 -> Str.or(R.string.body_phase_waxing_gibbous, "Waxing gibbous")
+        phase < 0.5339 -> Str.or(R.string.body_phase_full, "Full moon")
+        phase < 0.7161 -> Str.or(R.string.body_phase_waning_gibbous, "Waning gibbous")
+        phase < 0.7839 -> Str.or(R.string.body_phase_last_quarter, "Last quarter")
+        else -> Str.or(R.string.body_phase_waning_crescent, "Waning crescent")
     }
 
     /** Next instant after [fromMillis] at which the Moon reaches lunar-month position [target] (0 new, 0.25, 0.5 full, 0.75). */
@@ -348,11 +370,13 @@ object Ephemeris {
 }
 
 /** The four Galilean moons, on circular orbits in Jupiter's equatorial plane (for the 3D explorer). */
-enum class GalileanMoon(val displayName: String, val radiusKm: Double, val orbitKm: Double, val l0: Double, val rate: Double, val color: Int) {
-    IO("Io", 1821.6, 421_700.0, 106.07719, 203.48895579, 0xFFE8D36A.toInt()),
-    EUROPA("Europa", 1560.8, 671_034.0, 175.73161, 101.37472473, 0xFFD9C9B0.toInt()),
-    GANYMEDE("Ganymede", 2634.1, 1_070_412.0, 120.55883, 50.31760920, 0xFFA89C8C.toInt()),
-    CALLISTO("Callisto", 2410.3, 1_882_709.0, 84.44459, 21.57107117, 0xFF7D7268.toInt());
+enum class GalileanMoon(private val englishName: String, val radiusKm: Double, val orbitKm: Double, val l0: Double, val rate: Double, val color: Int, @StringRes val nameRes: Int) {
+    IO("Io", 1821.6, 421_700.0, 106.07719, 203.48895579, 0xFFE8D36A.toInt(), R.string.body_io),
+    EUROPA("Europa", 1560.8, 671_034.0, 175.73161, 101.37472473, 0xFFD9C9B0.toInt(), R.string.body_europa),
+    GANYMEDE("Ganymede", 2634.1, 1_070_412.0, 120.55883, 50.31760920, 0xFFA89C8C.toInt(), R.string.body_ganymede),
+    CALLISTO("Callisto", 2410.3, 1_882_709.0, 84.44459, 21.57107117, 0xFF7D7268.toInt(), R.string.body_callisto);
+
+    val displayName: String get() = Str.or(nameRes, englishName)
 
     /** Mean longitude in radians at [daysTT] since J2000. */
     fun longitude(daysTT: Double): Double = norm360(l0 + rate * daysTT) * DEG

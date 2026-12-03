@@ -10,6 +10,8 @@ import android.os.Build
 import android.provider.Settings
 import androidx.core.content.edit
 import dev.vis.cosmos.BuildConfig
+import dev.vis.cosmos.R
+import dev.vis.cosmos.ui.format.Str
 import dev.vis.cosmos.domain.net.NetworkPolicy
 import dev.vis.cosmos.domain.net.OpenEndpoint
 import kotlinx.coroutines.Dispatchers
@@ -76,7 +78,7 @@ object Updater {
         val conn = open("https://api.github.com/repos/$REPO/releases/latest")
         try {
             if (conn.responseCode == 404) return@withContext null
-            if (conn.responseCode !in 200..299) throw IOException("GitHub answered ${conn.responseCode}")
+            if (conn.responseCode !in 200..299) throw IOException(Str.get(R.string.update_github_status, conn.responseCode))
             val json = JSONObject(conn.inputStream.bufferedReader().use { it.readText() })
             val version = json.optString("tag_name").removePrefix("v").removePrefix("V")
             val assets = json.optJSONArray("assets") ?: return@withContext null
@@ -121,7 +123,7 @@ object Updater {
         val file = File(dir, "cosmos-${release.version}.apk")
         val conn = open(release.apkUrl)
         try {
-            if (conn.responseCode !in 200..299) throw IOException("Download failed (${conn.responseCode})")
+            if (conn.responseCode !in 200..299) throw IOException(Str.get(R.string.update_download_failed, conn.responseCode))
             val total = conn.contentLengthLong.takeIf { it > 0 } ?: release.size
             conn.inputStream.use { input ->
                 file.outputStream().use { out ->

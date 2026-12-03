@@ -13,7 +13,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import dev.vis.cosmos.R
 import dev.vis.cosmos.astro.AstroTime
 import dev.vis.cosmos.astro.Body
 import dev.vis.cosmos.astro.Coordinates
@@ -112,28 +114,30 @@ fun PhotoCard(modifier: Modifier, times: PhotoTimes) {
         if (win.start == null || win.end == null) "—" else "${Fmt.clock(context, win.start)}–${Fmt.clock(context, win.end)}"
     // Half-width tiles show the start large and the end beneath, so a 12-hour range never truncates.
     fun from(win: Window): String = win.start?.let { Fmt.clock(context, it) } ?: "—"
-    fun until(win: Window): String? = win.end?.takeIf { win.start != null }?.let { "until ${Fmt.clock(context, it)}" }
-    TileCard(modifier, title = "Astrophotography", icon = Symbols.PhotoCamera) {
+    val untilFormat = stringResource(R.string.photo_until)
+    fun until(win: Window): String? = win.end?.takeIf { win.start != null }?.let { untilFormat.format(Fmt.clock(context, it)) }
+    TileCard(modifier, title = stringResource(R.string.photo_title), icon = Symbols.PhotoCamera) {
         TileRow {
-            TelemetryTile("Golden hour", from(times.goldenEvening), Modifier.weight(1f), size = TelemetrySize.SMALL, tone = TileTone.TERTIARY, supporting = until(times.goldenEvening))
-            TelemetryTile("Blue hour", from(times.blueEvening), Modifier.weight(1f), size = TelemetrySize.SMALL, tone = TileTone.SECONDARY, supporting = until(times.blueEvening))
+            TelemetryTile(stringResource(R.string.photo_golden_hour), from(times.goldenEvening), Modifier.weight(1f), size = TelemetrySize.SMALL, tone = TileTone.TERTIARY, supporting = until(times.goldenEvening))
+            TelemetryTile(stringResource(R.string.photo_blue_hour), from(times.blueEvening), Modifier.weight(1f), size = TelemetrySize.SMALL, tone = TileTone.SECONDARY, supporting = until(times.blueEvening))
         }
         TileRow {
             TelemetryTile(
-                "Dark, no Moon", w(times.moonlessDark), Modifier.weight(1f), icon = Symbols.DarkMode, size = TelemetrySize.SMALL, tone = TileTone.PRIMARY,
-                supporting = if (times.moonlessDark.start == null) "The Moon is up all night" else "Best for faint galaxies and nebulae",
+                stringResource(R.string.photo_dark_no_moon), w(times.moonlessDark), Modifier.weight(1f), icon = Symbols.DarkMode, size = TelemetrySize.SMALL, tone = TileTone.PRIMARY,
+                supporting = stringResource(if (times.moonlessDark.start == null) R.string.photo_moon_all_night else R.string.photo_best_faint),
             )
         }
         TileRow {
             TelemetryTile(
-                "Milky Way core", w(times.milkyWayCore), Modifier.weight(1f), icon = Symbols.AutoAwesome, size = TelemetrySize.SMALL,
-                supporting = times.coreBestTime?.let { "Highest ${Fmt.clock(context, it)}, ${times.coreBestAltitude.roundToInt()}° in the ${Coordinates.compassPoint(times.coreBestAzimuth)}" }
-                    ?: "Not above 10° in full darkness tonight",
+                stringResource(R.string.photo_milky_way_core), w(times.milkyWayCore), Modifier.weight(1f), icon = Symbols.AutoAwesome, size = TelemetrySize.SMALL,
+                supporting = times.coreBestTime?.let {
+                    stringResource(R.string.photo_core_highest, Fmt.clock(context, it), times.coreBestAltitude.roundToInt(), Coordinates.compassPoint(times.coreBestAzimuth))
+                } ?: stringResource(R.string.photo_core_none),
             )
         }
         TileRow {
-            TelemetryTile("Morning blue hour", from(times.blueMorning), Modifier.weight(1f), size = TelemetrySize.SMALL, supporting = until(times.blueMorning))
-            TelemetryTile("Morning golden", from(times.goldenMorning), Modifier.weight(1f), size = TelemetrySize.SMALL, supporting = until(times.goldenMorning))
+            TelemetryTile(stringResource(R.string.photo_morning_blue), from(times.blueMorning), Modifier.weight(1f), size = TelemetrySize.SMALL, supporting = until(times.blueMorning))
+            TelemetryTile(stringResource(R.string.photo_morning_golden), from(times.goldenMorning), Modifier.weight(1f), size = TelemetrySize.SMALL, supporting = until(times.goldenMorning))
         }
     }
 }
@@ -149,19 +153,31 @@ fun ExposureCard(modifier: Modifier) {
     val pitch = when (sensor) { "APS-C" -> 3.9f; "Micro 4/3" -> 3.3f; "Phone" -> 1.0f; else -> 5.9f }
     val rule500 = 500f / (focal * crop)
     val npf = (35f * aperture + 30f * pitch) / (focal * crop)
-    TileCard(modifier, title = "Exposure without star trails", icon = Symbols.Timer) {
-        ConnectedChoice(listOf("Full frame", "APS-C", "Micro 4/3", "Phone"), sensor, { sensor = it }, label = { it })
-        ControlLabel("Focal length ${focal.roundToInt()} mm${if (crop != 1f) " (${(focal * crop).roundToInt()} mm equivalent)" else ""}")
+    TileCard(modifier, title = stringResource(R.string.photo_exposure_title), icon = Symbols.Timer) {
+        ConnectedChoice(
+            listOf("Full frame", "APS-C", "Micro 4/3", "Phone"), sensor, { sensor = it },
+            label = {
+                when (it) {
+                    "Full frame" -> stringResource(R.string.photo_sensor_full_frame)
+                    "Phone" -> stringResource(R.string.photo_sensor_phone)
+                    else -> it
+                }
+            },
+        )
+        ControlLabel(
+            if (crop != 1f) stringResource(R.string.photo_focal_length_equiv, focal.roundToInt(), (focal * crop).roundToInt())
+            else stringResource(R.string.photo_focal_length, focal.roundToInt())
+        )
         Slider(value = focal, onValueChange = { focal = it }, valueRange = 8f..200f, modifier = Modifier.padding(horizontal = 8.dp))
-        ControlLabel("Aperture f/${Fmt.decimal(aperture.toDouble(), 1)}")
+        ControlLabel(stringResource(R.string.photo_aperture, Fmt.decimal(aperture.toDouble(), 1)))
         Slider(value = aperture, onValueChange = { aperture = (it * 10).roundToInt() / 10f }, valueRange = 1.2f..8f, modifier = Modifier.padding(horizontal = 8.dp))
         TileRow {
-            TelemetryTile("NPF rule", "${Fmt.decimal(npf.toDouble(), 1)} s", Modifier.weight(1f), size = TelemetrySize.MEDIUM, tone = TileTone.PRIMARY, supporting = "Sharp stars at full resolution")
-            TelemetryTile("500 rule", "${Fmt.decimal(rule500.toDouble(), 1)} s", Modifier.weight(1f), size = TelemetrySize.MEDIUM, supporting = "Fine for web-size images")
+            TelemetryTile(stringResource(R.string.photo_npf_rule), stringResource(R.string.photo_seconds, Fmt.decimal(npf.toDouble(), 1)), Modifier.weight(1f), size = TelemetrySize.MEDIUM, tone = TileTone.PRIMARY, supporting = stringResource(R.string.photo_npf_supporting))
+            TelemetryTile(stringResource(R.string.photo_500_rule), stringResource(R.string.photo_seconds, Fmt.decimal(rule500.toDouble(), 1)), Modifier.weight(1f), size = TelemetrySize.MEDIUM, supporting = stringResource(R.string.photo_500_supporting))
         }
         Row(Modifier.padding(8.dp)) {
             Text(
-                "Use a tripod, manual focus on a bright star, ISO 1600–6400. Stars near the celestial pole trail less, those near the equator more.",
+                stringResource(R.string.photo_tips),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

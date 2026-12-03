@@ -10,6 +10,8 @@ import dev.vis.cosmos.astro.Vec3
 import dev.vis.cosmos.data.catalog.SkyCatalog
 import dev.vis.cosmos.data.satellites.Satellite
 import dev.vis.cosmos.domain.model.CelestialAccent
+import dev.vis.cosmos.R
+import dev.vis.cosmos.ui.format.Str
 
 /** Anything the user can select: in the sky, on the globe or in the solar system. */
 sealed interface Target {
@@ -48,10 +50,10 @@ class TargetResolver(val catalog: SkyCatalog, private val satellites: () -> List
 
     fun title(t: Target): String = when (t) {
         is Target.Planet -> t.body.displayName
-        is Target.Star -> catalog.starName(t.index)?.display ?: "HIP ${catalog.starHip[t.index]}"
+        is Target.Star -> catalog.starName(t.index)?.display ?: Str.get(R.string.target_hip, catalog.starHip[t.index])
         is Target.DeepSky -> catalog.deepSky[t.index].let { d -> d.name.ifEmpty { d.id } }
         is Target.Constellation -> catalog.constellations[t.index].name
-        is Target.Sat -> satellite(t.id)?.displayName ?: "Satellite ${t.id}"
+        is Target.Sat -> satellite(t.id)?.displayName ?: Str.get(R.string.target_satellite_fallback, t.id)
     }
 
     fun subtitle(t: Target): String = when (t) {
@@ -59,14 +61,18 @@ class TargetResolver(val catalog: SkyCatalog, private val satellites: () -> List
         is Target.Star -> {
             val n = catalog.starName(t.index)
             val con = n?.constellation?.let { catalog.constellationOf(it)?.name }
-            listOfNotNull("Star", n?.designation?.takeIf { it.isNotEmpty() && n.proper.isNotEmpty() }, con).joinToString(" · ")
+            listOfNotNull(Str.or(R.string.target_kind_star, "Star"), n?.designation?.takeIf { it.isNotEmpty() && n.proper.isNotEmpty() }, con).joinToString(separator())
         }
         is Target.DeepSky -> catalog.deepSky[t.index].let { d ->
-            listOfNotNull(d.type, d.id.takeIf { d.name.isNotEmpty() }, catalog.constellationOf(d.constellation)?.name).joinToString(" · ")
+            listOfNotNull(d.typeLabel, d.id.takeIf { d.name.isNotEmpty() }, catalog.constellationOf(d.constellation)?.name).joinToString(separator())
         }
-        is Target.Constellation -> catalog.constellations[t.index].english.ifEmpty { "Constellation" }.let { "Constellation · $it" }
-        is Target.Sat -> satellite(t.id)?.let { "${it.category.label} · NORAD ${it.id}" } ?: "Satellite"
+        is Target.Constellation -> catalog.constellations[t.index].english.let {
+            if (it.isEmpty()) Str.or(R.string.target_kind_constellation, "Constellation") else Str.get(R.string.target_constellation_subtitle, it)
+        }
+        is Target.Sat -> satellite(t.id)?.let { Str.get(R.string.target_satellite_subtitle, it.category.label, it.id) } ?: Str.or(R.string.target_kind_satellite, "Satellite")
     }
+
+    private fun separator(): String = Str.or(R.string.target_subtitle_separator, " · ")
 
     /** J2000 direction for fixed objects, or null for moving ones. */
     fun j2000(t: Target): Vec3? = when (t) {

@@ -3,6 +3,7 @@ package dev.vis.cosmos.data.catalog
 import android.content.Context
 import dev.vis.cosmos.astro.Vec3
 import org.json.JSONArray
+import org.json.JSONObject
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import kotlin.math.cos
@@ -31,11 +32,14 @@ class DeepSkyObject(
     val id: String,
     val catalogId: String,
     val name: String,
+    /** OpenNGC type in English, used for logic; see [typeLabel] for display. */
     val type: String,
     val direction: Vec3,
     val magnitude: Double,
     val sizeArcmin: Double,
     val constellation: String,
+    /** [type] in the user's language. */
+    val typeLabel: String = type,
 ) {
     val display: String get() = if (name.isNotEmpty()) "$id · $name" else id
     val isMessier: Boolean get() = id.startsWith("M") && id.drop(1).all { it.isDigit() }
@@ -67,6 +71,7 @@ class SkyCatalog(
     companion object {
         fun load(context: Context): SkyCatalog {
             val assets = context.assets
+            val local = localNames(context)
             val bytes = assets.open("catalog/stars.bin").use { it.readBytes() }
             val buf = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN)
             val n = buf.int
@@ -102,7 +107,7 @@ class SkyCatalog(
             assets.open("catalog/star_names.tsv").bufferedReader().useLines { lines ->
                 lines.forEach { line ->
                     val p = line.split('\t')
-                    if (p.size >= 4) names[p[0].toInt()] = StarName(p[1], p[2], p[3])
+                    if (p.size >= 4) names[p[0].toInt()] = StarName(local.stars[p[0]] ?: p[1], p[2], p[3])
                 }
             }
 
@@ -128,7 +133,7 @@ class SkyCatalog(
                     }
                 }
                 constellations += Constellation(
-                    o.getString("abbr"), o.getString("name"), o.optString("english"),
+                    o.getString("abbr"), o.getString("name"), local.constellations[o.getString("abbr")] ?: o.optString("english"),
                     seg.toIntArray(), Vec3(cx, cy, cz).normalized(),
                 )
             }
@@ -137,13 +142,36 @@ class SkyCatalog(
             val dj = JSONArray(assets.open("catalog/dso.json").bufferedReader().readText())
             for (i in 0 until dj.length()) {
                 val o = dj.getJSONObject(i)
+                val id = o.getString("id")
+                val type = o.getString("type")
                 deepSky += DeepSkyObject(
-                    o.getString("id"), o.getString("catalog"), o.optString("name"), o.getString("type"),
+                    id, o.getString("catalog"), local.dso[id] ?: o.optString("name"), type,
                     Vec3.fromSpherical(o.getDouble("ra"), o.getDouble("dec")),
                     o.getDouble("mag"), o.getDouble("size"), o.optString("con"),
+                    local.types[type] ?: type,
                 )
             }
             return SkyCatalog(n, dirs, mags, colors, hips, names, hipToIndex, constellations, deepSky)
+        }
+
+        private class LocalNames(
+            val constellations: Map<String, String> = emptyMap(),
+            val dso: Map<String, String> = emptyMap(),
+            val types: Map<String, String> = emptyMap(),
+            val stars: Map<String, String> = emptyMap(),
+        )
+
+        /** Names in the user's language from catalog/i18n/<language>.json, when there is one. */
+        private fun localNames(context: Context): LocalNames {
+            val lang = context.resources.configuration.locales[0].language
+            val text = runCatching { context.assets.open("catalog/i18n/$lang.json").bufferedReader().readText() }.getOrNull()
+                ?: return LocalNames()
+            val o = JSONObject(text)
+            fun map(key: String): Map<String, String> {
+                val m = o.optJSONObject(key) ?: return emptyMap()
+                return m.keys().asSequence().associateWith { m.getString(it) }
+            }
+            return LocalNames(map("constellations"), map("dso"), map("types"), map("stars"))
         }
 
         /** B−V colour index → sRGB, via the Ballesteros temperature and a blackbody approximation. */

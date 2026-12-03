@@ -10,6 +10,7 @@ import android.location.LocationManager
 import android.os.Build
 import android.os.Looper
 import androidx.core.content.edit
+import dev.vis.cosmos.R
 import dev.vis.cosmos.astro.Observer
 import dev.vis.cosmos.data.net.OpenDataClient
 import dev.vis.cosmos.domain.net.NetworkPolicy
@@ -88,7 +89,7 @@ class LocationRepository(private val context: Context, private val scope: Corout
     private fun loadSaved(): ObserverLocation {
         if (!prefs.contains("lat")) {
             // Greenwich until we know better: a well-known reference point, not a guess about the user.
-            return ObserverLocation(Observer(51.4779, -0.0015, 46.0), "Greenwich, London", LocationSource.DEFAULT)
+            return ObserverLocation(Observer(51.4779, -0.0015, 46.0), context.getString(R.string.loc_default_place), LocationSource.DEFAULT)
         }
         return ObserverLocation(
             Observer(prefs.getFloat("lat", 0f).toDouble(), prefs.getFloat("lon", 0f).toDouble(), prefs.getFloat("alt", 0f).toDouble()),

@@ -58,6 +58,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
@@ -79,6 +81,7 @@ import dev.vis.cosmos.data.catalog.SkyCatalog
 import dev.vis.cosmos.data.sensors.OrientationProvider
 import dev.vis.cosmos.ui.AppViewModel
 import dev.vis.cosmos.ui.common.SearchOverlay
+import dev.vis.cosmos.ui.format.Fmt
 import dev.vis.cosmos.ui.target.Target
 import dev.vis.cosmos.ui.target.TargetResolver
 import dev.vis.cosmos.ui.theme.CosmosTheme
@@ -330,8 +333,16 @@ fun StarSenseScreen(vm: AppViewModel, catalog: SkyCatalog, resolver: TargetResol
                     if (inView && !lockState[0]) { haptics.lock(); lockState[0] = true }
                     if (ang > 1.0) lockState[0] = false
                     val name = resolver?.title(t) ?: ""
-                    val lines = if (inView) listOf(name, "is in your telescope's view")
-                    else listOf(name, "${if (ang < 10) "%.1f".format(ang) else ang.roundToInt().toString()}° to go · ${moveHint(cc)}")
+                    val res = context.resources
+                    val lines = if (inView) listOf(name, res.getString(R.string.starsense_in_view))
+                    else listOf(
+                        name,
+                        res.getString(
+                            R.string.starsense_to_go,
+                            if (ang < 10) Fmt.decimal(ang, 1) else Fmt.integer(ang.roundToInt()),
+                            moveHint(res, cc),
+                        ),
+                    )
                     // Centred under the bullseye, two lines, each shortened to fit the screen.
                     val maxW = size.width - 32 * density
                     lines.forEachIndexed { i, line ->
@@ -351,17 +362,20 @@ fun StarSenseScreen(vm: AppViewModel, catalog: SkyCatalog, resolver: TargetResol
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Surface(onClick = onClose, shape = CircleShape, color = MaterialTheme.colorScheme.surfaceContainerHigh, contentColor = MaterialTheme.colorScheme.onSurface) {
-                    Box(Modifier.padding(12.dp)) { Symbol(Symbols.Close, contentDescription = "Close StarSense") }
+                    Box(Modifier.padding(12.dp)) { Symbol(Symbols.Close, contentDescription = stringResource(R.string.starsense_close)) }
                 }
                 Spacer(Modifier.width(8.dp))
                 Surface(shape = CircleShape, color = MaterialTheme.colorScheme.surfaceContainerHigh, contentColor = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f)) {
                     val now = System.currentTimeMillis()
                     @Suppress("UNUSED_EXPRESSION") tick
                     val status = when {
-                        sense.tooBright -> "Too bright: point at a dark, clear sky"
-                        now - sense.solvedAt < 3000 -> "Locked on ${sense.matched} stars · ±${"%.2f".format(atan(sense.rms / (sense.camera?.focalPx ?: 1000.0)) * RAD)}°"
-                        sense.hasCorrection -> "Holding the last fix · looking for stars"
-                        else -> "Looking for stars (${sense.detected.size} seen)"
+                        sense.tooBright -> stringResource(R.string.starsense_too_bright)
+                        now - sense.solvedAt < 3000 -> pluralStringResource(
+                            R.plurals.starsense_locked, sense.matched, sense.matched,
+                            Fmt.decimal(atan(sense.rms / (sense.camera?.focalPx ?: 1000.0)) * RAD, 2),
+                        )
+                        sense.hasCorrection -> stringResource(R.string.starsense_holding)
+                        else -> pluralStringResource(R.plurals.starsense_looking, sense.detected.size, sense.detected.size)
                     }
                     Text(status, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp), maxLines = 1)
                 }
@@ -369,13 +383,12 @@ fun StarSenseScreen(vm: AppViewModel, catalog: SkyCatalog, resolver: TargetResol
             if (aligning) {
                 Surface(shape = RoundedCornerShape(24.dp), color = MaterialTheme.colorScheme.primaryContainer, contentColor = MaterialTheme.colorScheme.onPrimaryContainer) {
                     Column(Modifier.padding(16.dp)) {
-                        Text("Align with your telescope", style = MaterialTheme.typography.titleMediumEmphasized)
+                        Text(stringResource(R.string.starsense_align_title), style = MaterialTheme.typography.titleMediumEmphasized)
                         Text(
-                            "Centre a bright star in the telescope's eyepiece, then tap that star on this screen. " +
-                                "Cosmos remembers where the telescope points relative to the phone camera.",
+                            stringResource(R.string.starsense_align_text),
                             style = MaterialTheme.typography.bodyMedium,
                         )
-                        TextButton(onClick = { aligning = false }) { Text("Cancel") }
+                        TextButton(onClick = { aligning = false }) { Text(stringResource(R.string.starsense_cancel)) }
                     }
                 }
             }
@@ -391,7 +404,7 @@ fun StarSenseScreen(vm: AppViewModel, catalog: SkyCatalog, resolver: TargetResol
                 Symbol(Symbols.Search, contentDescription = null, size = 20.dp)
                 Spacer(Modifier.width(8.dp))
                 Text(
-                    if (target != null) resolver?.title(target!!) ?: "Target" else "Choose a target",
+                    if (target != null) resolver?.title(target!!) ?: stringResource(R.string.starsense_target) else stringResource(R.string.starsense_choose_target),
                     maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                 )
             }
@@ -401,10 +414,10 @@ fun StarSenseScreen(vm: AppViewModel, catalog: SkyCatalog, resolver: TargetResol
                     containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
                     contentColor = MaterialTheme.colorScheme.onSurface,
                 ),
-            ) { Text("Align", maxLines = 1, softWrap = false) }
+            ) { Text(stringResource(R.string.starsense_align), maxLines = 1, softWrap = false) }
             if (axisX != 0f || axisY != 0f) {
                 IconButton(onClick = { axisX = 0f; axisY = 0f; prefs.edit { putFloat("axis_x", 0f); putFloat("axis_y", 0f) } }) {
-                    Symbol(Symbols.RestartAlt, contentDescription = "Reset alignment", tint = MaterialTheme.colorScheme.onSurface)
+                    Symbol(Symbols.RestartAlt, contentDescription = stringResource(R.string.starsense_reset_alignment), tint = MaterialTheme.colorScheme.onSurface)
                 }
             }
         }
@@ -477,17 +490,29 @@ private fun candidates(catalog: SkyCatalog, rotation: Mat3, cam: CameraModel, o:
 }
 
 /** "move up and left", from the target's direction in camera coordinates. */
-private fun moveHint(c: Vec3): String {
+private fun moveHint(res: android.content.res.Resources, c: Vec3): String {
+    // Horizontal: 1 right, -1 left, 0 centred. Vertical: 1 up, -1 down, 0 centred.
     val h = when {
-        c.x > abs(c.z) * 0.02 -> "right"
-        c.x < -abs(c.z) * 0.02 -> "left"
-        else -> null
+        c.x > abs(c.z) * 0.02 -> 1
+        c.x < -abs(c.z) * 0.02 -> -1
+        else -> 0
     }
     val v = when {
-        c.y > abs(c.z) * 0.02 -> "up"
-        c.y < -abs(c.z) * 0.02 -> "down"
-        else -> null
+        c.y > abs(c.z) * 0.02 -> 1
+        c.y < -abs(c.z) * 0.02 -> -1
+        else -> 0
     }
     @Suppress("UNUSED_VARIABLE") val unused = sqrt(0.0) + tan(0.0)
-    return listOfNotNull(v, h).joinToString(" and ").ifEmpty { "nearly there" }.let { "move $it" }
+    val id = when {
+        v > 0 && h > 0 -> R.string.starsense_move_up_right
+        v > 0 && h < 0 -> R.string.starsense_move_up_left
+        v < 0 && h > 0 -> R.string.starsense_move_down_right
+        v < 0 && h < 0 -> R.string.starsense_move_down_left
+        v > 0 -> R.string.starsense_move_up
+        v < 0 -> R.string.starsense_move_down
+        h > 0 -> R.string.starsense_move_right
+        h < 0 -> R.string.starsense_move_left
+        else -> R.string.starsense_nearly_there
+    }
+    return res.getString(id)
 }

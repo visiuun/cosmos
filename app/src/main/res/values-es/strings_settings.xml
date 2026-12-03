@@ -1,0 +1,133 @@
+<resources>
+    <!-- Settings screen -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_subtitle_version">Cosmos %1$s</string>
+    <string name="settings_back">Atrás</string>
+
+    <!-- Notifications -->
+    <string name="settings_notifications_title">Notificaciones</string>
+    <string name="settings_notifications_intro">Todo se calcula en tu teléfono a partir de órbitas y efemérides. Elige de qué quieres recibir avisos.</string>
+    <string name="settings_notifications_allow">Permitir notificaciones</string>
+    <string name="settings_alert_passes_title">ISS y estaciones espaciales</string>
+    <string name="settings_alert_passes_summary">Cuando la ISS o la Tiangong crucen tu cielo iluminadas por el Sol mientras es de noche donde estás</string>
+    <string name="settings_alert_bright_title">También satélites brillantes</string>
+    <string name="settings_alert_bright_summary">El Hubble y unos 150 satélites más que se ven a simple vista</string>
+    <string name="settings_alert_lead_title">Avisarme antes de un paso</string>
+    <string name="settings_alert_lead_minutes">%1$d min</string>
+    <string name="settings_alert_meteors_title">Lluvias de meteoros</string>
+    <string name="settings_alert_meteors_summary">La noche del máximo de cada lluvia importante, con cuánto molestará la Luna</string>
+    <string name="settings_alert_planets_title">Planetas y la Luna</string>
+    <string name="settings_alert_planets_summary">Acercamientos visibles al anochecer, como la Luna junto a Júpiter</string>
+    <string name="settings_alert_planet_events_title">Oposiciones y elongaciones</string>
+    <string name="settings_alert_planet_events_summary">Cuando un planeta está en su mejor momento del año: Júpiter o Saturno en oposición, Mercurio o Venus en su máxima distancia al Sol</string>
+    <string name="settings_alert_aurora_title">Auroras</string>
+    <string name="settings_alert_aurora_summary">Cuando el índice K planetario indica que las auroras podrían llegar a tu latitud</string>
+    <string name="settings_alert_moon_title">Luna llena y luna nueva</string>
+    <string name="settings_alert_moon_summary">El día de cada luna llena y cada luna nueva</string>
+    <string name="settings_alert_dark_sky_title">Cielo oscuro esta noche</string>
+    <string name="settings_alert_dark_sky_summary">A las 17:00 en noches con al menos 90 minutos de oscuridad total y sin Luna, con el horario del núcleo de la Vía Láctea</string>
+    <string name="settings_alert_clear_sky_title">Cielo despejado esta noche</string>
+    <string name="settings_alert_clear_sky_summary">A las 17:00 si el pronóstico tras el anochecer es mayormente despejado</string>
+    <string name="settings_test_notification">Enviar notificación de prueba</string>
+    <string name="settings_test_notification_title">La ISS pasa dentro de 10 minutos</string>
+    <string name="settings_test_notification_text">Sale por el OSO, alcanza 62° de altura y se pone por el ENE. Esta es una notificación de prueba.</string>
+    <string name="settings_notifications_blocked">Las notificaciones de Cosmos están bloqueadas en los ajustes de Android.</string>
+
+    <!-- Appearance card -->
+    <string name="settings_night_vision_summary">Pantalla solo en rojo que mantiene tus ojos adaptados a la oscuridad. También en la barra de la vista del cielo</string>
+    <string name="settings_colours_label">Colores</string>
+    <string name="settings_color_follow_sky">Seguir el cielo</string>
+    <string name="settings_color_wallpaper">Fondo</string>
+    <string name="settings_color_fixed">Fija</string>
+    <string name="settings_color_follow_sky_summary">La interfaz toma los colores de lo que miras: zafiro para la Tierra, terracota para Marte, oro para Saturno.</string>
+    <string name="settings_color_wallpaper_summary">Colores de Material You a partir de tu fondo de pantalla (Android 12 o posterior).</string>
+    <string name="settings_color_fixed_summary">Una sola paleta en toda la app.</string>
+    <string name="settings_text_label">Texto</string>
+    <string name="settings_motion_label">Movimiento</string>
+    <string name="settings_haptics_summary">Toques en los controles y pulsos mientras buscas un objetivo</string>
+
+    <!-- Language -->
+    <string name="settings_language_title">Idioma</string>
+    <string name="settings_language_system">Predeterminado del sistema</string>
+
+    <!-- About -->
+    <string name="settings_about_title">Acerca de</string>
+    <string name="settings_about_body">Cosmos %1$s, de visiuun. Libre y de código abierto con licencia CC BY-NC 4.0.\n\nEstrellas: base de datos HYG (CC BY-SA 4.0). Constelaciones: Stellarium. Objetos de cielo profundo: OpenNGC (CC BY-SA 4.0). Órbitas: CelesTrak. Texturas de planetas: Solar System Scope (CC BY 4.0). Vía Láctea: ESO/S. Brunier (CC BY 4.0). Meteorología: Open-Meteo (CC BY 4.0). Auroras: NOAA SWPC. Nombres de lugares © colaboradores de OpenStreetMap. Fuentes: Google Sans Flex, Lexend, OpenDyslexic (SIL OFL). Iconos: Material Symbols (Apache 2.0).</string>
+    <string name="settings_about_source">Código en GitHub</string>
+
+    <!-- Privacy and network -->
+    <string name="privacy_x_refresh_on_demand">Solo cuando tú lo decidas</string>
+    <string name="privacy_x_license_celestrak">Datos públicos, condiciones de uso de CelesTrak</string>
+    <string name="privacy_x_license_us_public_domain">Dominio público de EE. UU.</string>
+    <string name="privacy_x_license_osm">ODbL, © colaboradores de OpenStreetMap</string>
+    <string name="privacy_x_license_github">Condiciones de GitHub</string>
+
+    <!-- Material shape library -->
+    <string name="theme_x_shape_circle">Círculo</string>
+    <string name="theme_x_shape_square">Cuadrado</string>
+    <string name="theme_x_shape_slanted">Inclinado</string>
+    <string name="theme_x_shape_arch">Arco</string>
+    <string name="theme_x_shape_fan">Abanico</string>
+    <string name="theme_x_shape_arrow">Flecha</string>
+    <string name="theme_x_shape_semi_circle">Semicírculo</string>
+    <string name="theme_x_shape_oval">Óvalo</string>
+    <string name="theme_x_shape_pill">Píldora</string>
+    <string name="theme_x_shape_triangle">Triángulo</string>
+    <string name="theme_x_shape_diamond">Rombo</string>
+    <string name="theme_x_shape_clam_shell">Concha</string>
+    <string name="theme_x_shape_pentagon">Pentágono</string>
+    <string name="theme_x_shape_gem">Gema</string>
+    <string name="theme_x_shape_sunny">Sol</string>
+    <string name="theme_x_shape_very_sunny">Sol radiante</string>
+    <string name="theme_x_shape_cookie_4">Galleta de 4 lados</string>
+    <string name="theme_x_shape_cookie_6">Galleta de 6 lados</string>
+    <string name="theme_x_shape_cookie_7">Galleta de 7 lados</string>
+    <string name="theme_x_shape_cookie_9">Galleta de 9 lados</string>
+    <string name="theme_x_shape_cookie_12">Galleta de 12 lados</string>
+    <string name="theme_x_shape_ghostish">Fantasmita</string>
+    <string name="theme_x_shape_clover_4">Trébol de 4 hojas</string>
+    <string name="theme_x_shape_clover_8">Trébol de 8 hojas</string>
+    <string name="theme_x_shape_burst">Estallido</string>
+    <string name="theme_x_shape_soft_burst">Estallido suave</string>
+    <string name="theme_x_shape_boom">Explosión</string>
+    <string name="theme_x_shape_soft_boom">Explosión suave</string>
+    <string name="theme_x_shape_flower">Flor</string>
+    <string name="theme_x_shape_puffy">Nube</string>
+    <string name="theme_x_shape_puffy_diamond">Rombo inflado</string>
+    <string name="theme_x_shape_pixel_circle">Círculo pixelado</string>
+    <string name="theme_x_shape_pixel_triangle">Triángulo pixelado</string>
+    <string name="theme_x_shape_bun">Bollo</string>
+    <string name="theme_x_shape_heart">Corazón</string>
+
+    <!-- Material type scale -->
+    <string name="theme_x_type_display_large">Display grande</string>
+    <string name="theme_x_type_display_medium">Display mediano</string>
+    <string name="theme_x_type_display_small">Display pequeño</string>
+    <string name="theme_x_type_headline_large">Titular grande</string>
+    <string name="theme_x_type_headline_medium">Titular mediano</string>
+    <string name="theme_x_type_headline_small">Titular pequeño</string>
+    <string name="theme_x_type_title_large">Título grande</string>
+    <string name="theme_x_type_title_medium">Título mediano</string>
+    <string name="theme_x_type_title_small">Título pequeño</string>
+    <string name="theme_x_type_body_large">Cuerpo grande</string>
+    <string name="theme_x_type_body_medium">Cuerpo mediano</string>
+    <string name="theme_x_type_body_small">Cuerpo pequeño</string>
+    <string name="theme_x_type_label_large">Etiqueta grande</string>
+    <string name="theme_x_type_label_medium">Etiqueta mediana</string>
+    <string name="theme_x_type_label_small">Etiqueta pequeña</string>
+    <string name="theme_x_type_display_large_emphasized">Display grande enfatizado</string>
+    <string name="theme_x_type_display_medium_emphasized">Display mediano enfatizado</string>
+    <string name="theme_x_type_display_small_emphasized">Display pequeño enfatizado</string>
+    <string name="theme_x_type_headline_large_emphasized">Titular grande enfatizado</string>
+    <string name="theme_x_type_headline_medium_emphasized">Titular mediano enfatizado</string>
+    <string name="theme_x_type_headline_small_emphasized">Titular pequeño enfatizado</string>
+    <string name="theme_x_type_title_large_emphasized">Título grande enfatizado</string>
+    <string name="theme_x_type_title_medium_emphasized">Título mediano enfatizado</string>
+    <string name="theme_x_type_title_small_emphasized">Título pequeño enfatizado</string>
+    <string name="theme_x_type_body_large_emphasized">Cuerpo grande enfatizado</string>
+    <string name="theme_x_type_body_medium_emphasized">Cuerpo mediano enfatizado</string>
+    <string name="theme_x_type_body_small_emphasized">Cuerpo pequeño enfatizado</string>
+    <string name="theme_x_type_label_large_emphasized">Etiqueta grande enfatizada</string>
+    <string name="theme_x_type_label_medium_emphasized">Etiqueta mediana enfatizada</string>
+    <string name="theme_x_type_label_small_emphasized">Etiqueta pequeña enfatizada</string>
+</resources>

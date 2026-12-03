@@ -2,22 +2,28 @@ package dev.vis.cosmos.data.satellites
 
 import android.content.Context
 import android.util.Log
+import androidx.annotation.StringRes
+import dev.vis.cosmos.R
 import dev.vis.cosmos.astro.Sgp4
 import dev.vis.cosmos.astro.Tle
 import dev.vis.cosmos.data.net.OpenDataClient
 import dev.vis.cosmos.domain.net.OpenEndpoint
+import dev.vis.cosmos.ui.format.Str
 import java.io.File
 
 /** Broad families of satellites, used for colours and filters. */
-enum class SatCategory(val label: String, val color: Int) {
-    STATION("Space stations", 0xFFFFD54F.toInt()),
-    STARLINK("Starlink", 0xFF8AB4F8.toInt()),
-    ONEWEB("OneWeb", 0xFF80CBC4.toInt()),
-    NAVIGATION("Navigation", 0xFFA5D6A7.toInt()),
-    WEATHER("Weather", 0xFF81D4FA.toInt()),
-    SCIENCE("Science", 0xFFCE93D8.toInt()),
-    COMMS("Communications", 0xFFFFAB91.toInt()),
-    OTHER("Other", 0xFFB0BEC5.toInt());
+enum class SatCategory(private val englishLabel: String, @StringRes val labelRes: Int, val color: Int) {
+    STATION("Space stations", R.string.sat_cat_station, 0xFFFFD54F.toInt()),
+    STARLINK("Starlink", R.string.sat_cat_starlink, 0xFF8AB4F8.toInt()),
+    ONEWEB("OneWeb", R.string.sat_cat_oneweb, 0xFF80CBC4.toInt()),
+    NAVIGATION("Navigation", R.string.sat_cat_navigation, 0xFFA5D6A7.toInt()),
+    WEATHER("Weather", R.string.sat_cat_weather, 0xFF81D4FA.toInt()),
+    SCIENCE("Science", R.string.sat_cat_science, 0xFFCE93D8.toInt()),
+    COMMS("Communications", R.string.sat_cat_comms, 0xFFFFAB91.toInt()),
+    OTHER("Other", R.string.sat_cat_other, 0xFFB0BEC5.toInt());
+
+    /** Localised label; English when resources are unavailable (plain JVM tests). */
+    val label: String get() = Str.or(labelRes, englishLabel)
 
     companion object {
         private val stationWords = listOf("ISS", "TIANHE", "WENTIAN", "MENGTIAN", "CSS ", "SHENZHOU", "TIANZHOU", "SOYUZ-MS", "PROGRESS-MS", "CREW DRAGON", "DRAGON", "CYGNUS", "STARLINER", "AXIOM")
@@ -55,13 +61,16 @@ class Satellite(
     val id: Int get() = tle.catalogNumber
 
     /** Readable name: "ISS (ZARYA)" stays, "STARLINK-1234" becomes "Starlink-1234". */
-    val displayName: String = prettify(tle.name, tle.catalogNumber)
+    val displayName: String get() = when (tle.catalogNumber) {
+        25544 -> Str.or(R.string.sat_name_iss, "International Space Station")
+        20580 -> Str.or(R.string.sat_name_hubble, "Hubble Space Telescope")
+        else -> prettyName
+    }
+    private val prettyName: String = prettify(tle.name, tle.catalogNumber)
 
     companion object {
         private fun prettify(raw: String, id: Int): String {
-            if (id == 25544) return "International Space Station"
             if (id == 48274) return "Tiangong (CSS)"
-            if (id == 20580) return "Hubble Space Telescope"
             val keepUpper = setOf("ISS", "CSS", "GPS", "NOAA", "GOES", "HST", "TESS", "USA", "SES", "NAVSTAR", "TDRS", "DMSP", "ICESAT", "SMAP", "OCO", "IRIS", "SDO", "XMM", "WGS", "AEHF", "MUOS", "JCSAT", "O3B", "QZS", "IRNSS", "GSAT", "CZ", "SL", "R/B", "DEB", "II", "III", "IV", "NROL")
             return raw.split(' ').joinToString(" ") { w ->
                 val core = w.trim('(', ')', ',')

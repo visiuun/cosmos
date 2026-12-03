@@ -1,0 +1,133 @@
+<resources>
+    <!-- Settings screen -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_subtitle_version">Cosmos %1$s</string>
+    <string name="settings_back">Back</string>
+
+    <!-- Notifications -->
+    <string name="settings_notifications_title">Notifications</string>
+    <string name="settings_notifications_intro">Everything is worked out on your phone from orbits and ephemerides. Pick what you want to hear about.</string>
+    <string name="settings_notifications_allow">Allow notifications</string>
+    <string name="settings_alert_passes_title">ISS and space stations</string>
+    <string name="settings_alert_passes_summary">When the ISS or Tiangong will cross your sky in sunlight while it is dark where you are</string>
+    <string name="settings_alert_bright_title">Bright satellites too</string>
+    <string name="settings_alert_bright_summary">Hubble and about 150 other satellites you can see with the naked eye</string>
+    <string name="settings_alert_lead_title">Warn me before a pass</string>
+    <string name="settings_alert_lead_minutes">%1$d min</string>
+    <string name="settings_alert_meteors_title">Meteor showers</string>
+    <string name="settings_alert_meteors_summary">The evening of each major shower\'s peak, with how much the Moon will interfere</string>
+    <string name="settings_alert_planets_title">Planets and the Moon</string>
+    <string name="settings_alert_planets_summary">Close approaches you can see after dark, like the Moon next to Jupiter</string>
+    <string name="settings_alert_planet_events_title">Oppositions and elongations</string>
+    <string name="settings_alert_planet_events_summary">When a planet is at its best of the year: Jupiter or Saturn at opposition, Mercury or Venus furthest from the Sun</string>
+    <string name="settings_alert_aurora_title">Aurora</string>
+    <string name="settings_alert_aurora_summary">When the planetary K index means auroras may reach your latitude</string>
+    <string name="settings_alert_moon_title">Full and new moon</string>
+    <string name="settings_alert_moon_summary">On the day of each full moon and new moon</string>
+    <string name="settings_alert_dark_sky_title">Dark sky tonight</string>
+    <string name="settings_alert_dark_sky_summary">At 17:00 on nights with at least 90 minutes of full darkness and no Moon, with the Milky Way core\'s hours</string>
+    <string name="settings_alert_clear_sky_title">Clear skies tonight</string>
+    <string name="settings_alert_clear_sky_summary">At 17:00 when the forecast after dark is mostly clear</string>
+    <string name="settings_test_notification">Send a test notification</string>
+    <string name="settings_test_notification_title">The ISS passes over in 10 minutes</string>
+    <string name="settings_test_notification_text">Rises in the WSW, 62° high at best, sets in the ENE. This is a test notification.</string>
+    <string name="settings_notifications_blocked">Notifications are blocked for Cosmos in Android settings.</string>
+
+    <!-- Appearance card -->
+    <string name="settings_night_vision_summary">Red-only screen that keeps your eyes adapted to the dark. Also in the sky view\'s toolbar</string>
+    <string name="settings_colours_label">Colours</string>
+    <string name="settings_color_follow_sky">Follow the sky</string>
+    <string name="settings_color_wallpaper">Wallpaper</string>
+    <string name="settings_color_fixed">Fixed</string>
+    <string name="settings_color_follow_sky_summary">The interface takes the colours of what you look at: sapphire for Earth, terracotta for Mars, gold for Saturn.</string>
+    <string name="settings_color_wallpaper_summary">Material You colours from your wallpaper (Android 12 and newer).</string>
+    <string name="settings_color_fixed_summary">One palette everywhere.</string>
+    <string name="settings_text_label">Text</string>
+    <string name="settings_motion_label">Motion</string>
+    <string name="settings_haptics_summary">Ticks on controls and pulses while you find a target</string>
+
+    <!-- Language -->
+    <string name="settings_language_title">Language</string>
+    <string name="settings_language_system">System default</string>
+
+    <!-- About -->
+    <string name="settings_about_title">About</string>
+    <string name="settings_about_body">Cosmos %1$s by visiuun. Free and open source under CC BY-NC 4.0.\n\nStars: HYG database (CC BY-SA 4.0). Constellations: Stellarium. Deep-sky objects: OpenNGC (CC BY-SA 4.0). Orbits: CelesTrak. Planet textures: Solar System Scope (CC BY 4.0). Milky Way: ESO/S. Brunier (CC BY 4.0). Weather: Open-Meteo (CC BY 4.0). Aurora: NOAA SWPC. Place names © OpenStreetMap contributors. Fonts: Google Sans Flex, Lexend, OpenDyslexic (SIL OFL). Icons: Material Symbols (Apache 2.0).</string>
+    <string name="settings_about_source">Source on GitHub</string>
+
+    <!-- Privacy and network -->
+    <string name="privacy_x_refresh_on_demand">Only when you choose to</string>
+    <string name="privacy_x_license_celestrak">Public data, CelesTrak terms of use</string>
+    <string name="privacy_x_license_us_public_domain">US public domain</string>
+    <string name="privacy_x_license_osm">ODbL, © OpenStreetMap contributors</string>
+    <string name="privacy_x_license_github">GitHub terms</string>
+
+    <!-- Material shape library -->
+    <string name="theme_x_shape_circle">Circle</string>
+    <string name="theme_x_shape_square">Square</string>
+    <string name="theme_x_shape_slanted">Slanted</string>
+    <string name="theme_x_shape_arch">Arch</string>
+    <string name="theme_x_shape_fan">Fan</string>
+    <string name="theme_x_shape_arrow">Arrow</string>
+    <string name="theme_x_shape_semi_circle">Semicircle</string>
+    <string name="theme_x_shape_oval">Oval</string>
+    <string name="theme_x_shape_pill">Pill</string>
+    <string name="theme_x_shape_triangle">Triangle</string>
+    <string name="theme_x_shape_diamond">Diamond</string>
+    <string name="theme_x_shape_clam_shell">Clamshell</string>
+    <string name="theme_x_shape_pentagon">Pentagon</string>
+    <string name="theme_x_shape_gem">Gem</string>
+    <string name="theme_x_shape_sunny">Sunny</string>
+    <string name="theme_x_shape_very_sunny">Very sunny</string>
+    <string name="theme_x_shape_cookie_4">4-sided cookie</string>
+    <string name="theme_x_shape_cookie_6">6-sided cookie</string>
+    <string name="theme_x_shape_cookie_7">7-sided cookie</string>
+    <string name="theme_x_shape_cookie_9">9-sided cookie</string>
+    <string name="theme_x_shape_cookie_12">12-sided cookie</string>
+    <string name="theme_x_shape_ghostish">Ghost-ish</string>
+    <string name="theme_x_shape_clover_4">4-leaf clover</string>
+    <string name="theme_x_shape_clover_8">8-leaf clover</string>
+    <string name="theme_x_shape_burst">Burst</string>
+    <string name="theme_x_shape_soft_burst">Soft burst</string>
+    <string name="theme_x_shape_boom">Boom</string>
+    <string name="theme_x_shape_soft_boom">Soft boom</string>
+    <string name="theme_x_shape_flower">Flower</string>
+    <string name="theme_x_shape_puffy">Puffy</string>
+    <string name="theme_x_shape_puffy_diamond">Puffy diamond</string>
+    <string name="theme_x_shape_pixel_circle">Pixel circle</string>
+    <string name="theme_x_shape_pixel_triangle">Pixel triangle</string>
+    <string name="theme_x_shape_bun">Bun</string>
+    <string name="theme_x_shape_heart">Heart</string>
+
+    <!-- Material type scale -->
+    <string name="theme_x_type_display_large">Display large</string>
+    <string name="theme_x_type_display_medium">Display medium</string>
+    <string name="theme_x_type_display_small">Display small</string>
+    <string name="theme_x_type_headline_large">Headline large</string>
+    <string name="theme_x_type_headline_medium">Headline medium</string>
+    <string name="theme_x_type_headline_small">Headline small</string>
+    <string name="theme_x_type_title_large">Title large</string>
+    <string name="theme_x_type_title_medium">Title medium</string>
+    <string name="theme_x_type_title_small">Title small</string>
+    <string name="theme_x_type_body_large">Body large</string>
+    <string name="theme_x_type_body_medium">Body medium</string>
+    <string name="theme_x_type_body_small">Body small</string>
+    <string name="theme_x_type_label_large">Label large</string>
+    <string name="theme_x_type_label_medium">Label medium</string>
+    <string name="theme_x_type_label_small">Label small</string>
+    <string name="theme_x_type_display_large_emphasized">Display large emphasized</string>
+    <string name="theme_x_type_display_medium_emphasized">Display medium emphasized</string>
+    <string name="theme_x_type_display_small_emphasized">Display small emphasized</string>
+    <string name="theme_x_type_headline_large_emphasized">Headline large emphasized</string>
+    <string name="theme_x_type_headline_medium_emphasized">Headline medium emphasized</string>
+    <string name="theme_x_type_headline_small_emphasized">Headline small emphasized</string>
+    <string name="theme_x_type_title_large_emphasized">Title large emphasized</string>
+    <string name="theme_x_type_title_medium_emphasized">Title medium emphasized</string>
+    <string name="theme_x_type_title_small_emphasized">Title small emphasized</string>
+    <string name="theme_x_type_body_large_emphasized">Body large emphasized</string>
+    <string name="theme_x_type_body_medium_emphasized">Body medium emphasized</string>
+    <string name="theme_x_type_body_small_emphasized">Body small emphasized</string>
+    <string name="theme_x_type_label_large_emphasized">Label large emphasized</string>
+    <string name="theme_x_type_label_medium_emphasized">Label medium emphasized</string>
+    <string name="theme_x_type_label_small_emphasized">Label small emphasized</string>
+</resources>

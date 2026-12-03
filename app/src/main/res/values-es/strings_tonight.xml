@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tonight screen (ui/tonight/TonightScreen.kt) -->
+    <string name="tonight_title">Esta noche</string>
+    <string name="tonight_refresh_conditions">Actualizar condiciones</string>
+    <string name="tonight_settings">Ajustes</string>
+    <string name="tonight_location_title">¿Dónde estás?</string>
+    <string name="tonight_location_body">Se muestra el cielo de Greenwich, Londres. Comparte tu ubicación para ver tu propio cielo. No sale de este teléfono; las consultas del tiempo la usan redondeada a 1 km aprox.</string>
+    <string name="tonight_location_action">Usar mi ubicación</string>
+    <string name="tonight_loading">Calculando el cielo de esta noche</string>
+    <string name="tonight_planets_title">Planetas esta noche</string>
+    <string name="tonight_planets_none">Esta noche no hay planetas bien situados.</string>
+    <string name="tonight_planet_best">Mejor: %1$s · a %2$d° hacia el %3$s</string>
+    <string name="tonight_planet_best_binoculars">Mejor: %1$s · a %2$d° hacia el %3$s · prismáticos</string>
+    <string name="tonight_mag">mag %s</string>
+    <string name="tonight_percent">%1$d %%</string>
+    <string name="tonight_passes_title">Satélites para ver</string>
+    <string name="tonight_passes_loading">Calculando pasos</string>
+    <string name="tonight_passes_none">No hay pasos brillantes en las próximas 24 horas.</string>
+    <string name="tonight_dso_title">Lo mejor del cielo profundo</string>
+    <string name="tonight_dso_supporting">%1$s · mejor: %2$s, a %3$d° hacia el %4$s</string>
+    <string name="tonight_credits">Tiempo de Open-Meteo (CC BY 4.0). Índice de auroras de NOAA SWPC. Órbitas de CelesTrak. Nombres de lugares © colaboradores de OpenStreetMap.</string>
+    <string name="tonight_darkness">Oscuridad</string>
+    <string name="tonight_sunset">Puesta de sol</string>
+    <string name="tonight_sunrise">Salida del sol</string>
+    <string name="tonight_truly_dark">Noche cerrada</string>
+    <string name="tonight_no_full_dark">Sin oscuridad total</string>
+    <string name="tonight_astro_night">%s de noche astronómica</string>
+    <string name="tonight_sun_within_18">El Sol no baja más de 18° bajo el horizonte</string>
+    <string name="tonight_civil_dusk">Crepúsculo civil</string>
+    <string name="tonight_nautical_dusk">Crepúsculo náutico</string>
+    <string name="tonight_moon">Luna</string>
+    <string name="tonight_moon_spoken">%1$s, iluminada al %2$d por ciento</string>
+    <string name="tonight_moon_lit">%1$d %% iluminada</string>
+    <string name="tonight_moonrise">Salida de la Luna</string>
+    <string name="tonight_moonset">Puesta de la Luna</string>
+
+    <!-- Observing conditions card -->
+    <string name="cond_title">Condiciones de observación</string>
+    <string name="cond_offline">El tiempo se obtiene de Open-Meteo cuando tienes conexión.</string>
+    <string name="cond_clear">Despejado: una noche excelente</string>
+    <string name="cond_mostly_clear">Mayormente despejado</string>
+    <string name="cond_partly_cloudy">Parcialmente nublado: con claros</string>
+    <string name="cond_mostly_cloudy">Mayormente nublado</string>
+    <string name="cond_overcast">Cubierto</string>
+    <string name="cond_cloud_by_hour">Nubosidad por horas</string>
+    <string name="cond_clouds">Nubes</string>
+    <string name="cond_humidity">Humedad</string>
+    <string name="cond_dew">Probable rocío en la óptica</string>
+    <string name="cond_wind">Viento</string>
+    <string name="cond_wind_value">%1$d km/h</string>
+    <string name="cond_low">Mínima</string>
+    <string name="cond_temp_value">%1$d °C</string>
+    <string name="cond_aurora_kp">Aurora Kp</string>
+    <string name="cond_aurora_likely">Probable sobre ti si está oscuro y despejado</string>
+    <string name="cond_aurora_possible">Posible, baja en el horizonte hacia el polo</string>
+    <string name="cond_aurora_unlikely">Improbable en tu latitud</string>
+
+    <!-- Astrophotography (ui/tonight/PhotoPlanner.kt) -->
+    <string name="photo_title">Astrofotografía</string>
+    <string name="photo_until">hasta %s</string>
+    <string name="photo_golden_hour">Hora dorada</string>
+    <string name="photo_blue_hour">Hora azul</string>
+    <string name="photo_dark_no_moon">Oscuro, sin Luna</string>
+    <string name="photo_moon_all_night">La Luna está sobre el horizonte toda la noche</string>
+    <string name="photo_best_faint">Ideal para galaxias y nebulosas débiles</string>
+    <string name="photo_milky_way_core">Núcleo de la Vía Láctea</string>
+    <string name="photo_core_highest">Más alto: %1$s, a %2$d° hacia el %3$s</string>
+    <string name="photo_core_none">No supera los 10° en plena oscuridad esta noche</string>
+    <string name="photo_morning_blue">Hora azul matinal</string>
+    <string name="photo_morning_golden">Hora dorada matinal</string>
+    <string name="photo_exposure_title">Exposición sin trazos de estrellas</string>
+    <string name="photo_sensor_full_frame">Formato completo</string>
+    <string name="photo_sensor_phone">Móvil</string>
+    <string name="photo_focal_length">Distancia focal %1$d mm</string>
+    <string name="photo_focal_length_equiv">Distancia focal %1$d mm (%2$d mm equivalentes)</string>
+    <string name="photo_aperture">Apertura f/%s</string>
+    <string name="photo_npf_rule">Regla NPF</string>
+    <string name="photo_500_rule">Regla del 500</string>
+    <string name="photo_seconds">%s s</string>
+    <string name="photo_npf_supporting">Nítidas al 100 %</string>
+    <string name="photo_500_supporting">Suficiente para imágenes web</string>
+    <string name="photo_tips">Usa trípode, enfoca en manual sobre una estrella brillante, ISO 1600–6400. Las estrellas cerca del polo celeste dejan menos trazo; las del ecuador, más.</string>
+
+    <!-- Sky event notifications (data/alerts/SkyEvents.kt) -->
+    <string name="event_iss_name">La ISS</string>
+    <plurals name="event_pass_title">
+        <item quantity="one">%1$s pasará sobre ti en %2$d minuto</item>
+        <item quantity="many">%1$s pasará sobre ti en %2$d minutos</item>
+        <item quantity="other">%1$s pasará sobre ti en %2$d minutos</item>
+    </plurals>
+    <string name="event_pass_text">Sale por el %1$s, alcanza %2$d° de altura y se pone por el %3$s. Visible durante unos %4$d min.</string>
+    <string name="event_full_moon_title">Luna llena esta noche</string>
+    <string name="event_new_moon_title">Luna nueva esta noche</string>
+    <string name="event_full_moon_text">Luna llena: tan brillante que apaga las estrellas débiles, preciosa con prismáticos.</string>
+    <string name="event_new_moon_text">Luna nueva: el cielo más oscuro del mes para galaxias, nebulosas y la Vía Láctea.</string>
+    <string name="event_meteor_moon_bright">Una Luna brillante (iluminada al %1$d %%) ocultará los meteoros más débiles.</string>
+    <string name="event_meteor_moon_dim">La Luna solo está iluminada al %1$d %%: buenas condiciones.</string>
+    <string name="event_meteor_moon">La Luna está iluminada al %1$d %%.</string>
+    <string name="event_meteor_title">Máximo de las %1$s esta noche</string>
+    <string name="event_meteor_text">Hasta %1$d meteoros por hora con cielo oscuro, con radiante en %2$s (restos del %3$s). Mejor después de medianoche. %4$s</string>
+    <string name="event_parent_comet">cometa %s</string>
+    <string name="event_parent_asteroid">asteroide %s</string>
+    <string name="event_shower_quadrantids">Cuadrántidas</string>
+    <string name="event_shower_lyrids">Líridas</string>
+    <string name="event_shower_eta_aquariids">Eta Acuáridas</string>
+    <string name="event_shower_southern_delta_aquariids">Delta Acuáridas del Sur</string>
+    <string name="event_shower_perseids">Perseidas</string>
+    <string name="event_shower_draconids">Dracónidas</string>
+    <string name="event_shower_orionids">Oriónidas</string>
+    <string name="event_shower_leonids">Leónidas</string>
+    <string name="event_shower_geminids">Gemínidas</string>
+    <string name="event_shower_ursids">Úrsidas</string>
+    <string name="event_radiant_bootes">Boyero</string>
+    <string name="event_radiant_lyra">Lira</string>
+    <string name="event_radiant_aquarius">Acuario</string>
+    <string name="event_radiant_perseus">Perseo</string>
+    <string name="event_radiant_draco">Dragón</string>
+    <string name="event_radiant_orion">Orión</string>
+    <string name="event_radiant_leo">Leo</string>
+    <string name="event_radiant_gemini">Géminis</string>
+    <string name="event_radiant_ursa_minor">Osa Menor</string>
+    <string name="event_conj_title">Conjunción: %1$s y %2$s</string>
+    <string name="event_conj_text">Solo a %1$s° de distancia, a %2$d° de altura hacia el %3$s. Caben en un mismo campo de prismáticos.</string>
+    <string name="event_clear_title">Cielo despejado esta noche</string>
+    <string name="event_clear_text_dark">Alrededor de un %1$d %% de nubes tras el anochecer. Una noche oscura: buena para la Vía Láctea.</string>
+    <string name="event_clear_text_moon">Alrededor de un %1$d %% de nubes tras el anochecer. La Luna está iluminada al %2$d %%.</string>
+    <string name="event_elong_title">%1$s en máxima elongación</string>
+    <string name="event_elong_text_evening">%1$s está a %2$d° del Sol, su máxima separación: el mejor momento para verlo, bajo en el oeste tras la puesta de sol.</string>
+    <string name="event_elong_text_morning">%1$s está a %2$d° del Sol, su máxima separación: el mejor momento para verlo, bajo en el este antes del amanecer.</string>
+    <string name="event_opp_title">%1$s en oposición</string>
+    <string name="event_opp_text">%1$s está en oposición al Sol: en su punto más cercano y brillante del año, sale al anochecer y se ve toda la noche.</string>
+
+    <!-- Notification channels and planner alerts (data/alerts/Alerts.kt) -->
+    <string name="alert_channel_passes">Pasos de satélites</string>
+    <string name="alert_channel_passes_desc">La ISS y satélites brillantes cruzando tu cielo</string>
+    <string name="alert_channel_meteors">Lluvias de meteoros</string>
+    <string name="alert_channel_meteors_desc">La noche del máximo de una lluvia de meteoros</string>
+    <string name="alert_channel_moon">Fases de la Luna</string>
+    <string name="alert_channel_moon_desc">Lunas llenas y nuevas</string>
+    <string name="alert_channel_planets">Planetas y la Luna</string>
+    <string name="alert_channel_planets_desc">Acercamientos que puedes ver</string>
+    <string name="alert_channel_aurora">Aurora</string>
+    <string name="alert_channel_aurora_desc">Tormentas geomagnéticas con fuerza suficiente para ver auroras cerca de ti</string>
+    <string name="alert_channel_conditions">Cielo despejado</string>
+    <string name="alert_channel_conditions_desc">Noches con previsión despejada</string>
+    <string name="alert_dark_title">Cielo oscuro esta noche %1$s–%2$s</string>
+    <string name="alert_dark_text">Oscuridad total sin Luna durante %1$s.</string>
+    <string name="alert_dark_text_core">Oscuridad total sin Luna durante %1$s. El núcleo de la Vía Láctea está visible %2$s–%3$s.</string>
+    <string name="alert_aurora_title">Posible aurora esta noche (Kp %1$s)</string>
+    <string name="alert_aurora_storm">Hay una tormenta geomagnética en curso. Mira hacia el polo cuando oscurezca, lejos de las luces de la ciudad.</string>
+    <string name="alert_aurora_low">Actividad intensa: la aurora podría verse baja en el horizonte hacia el polo. Busca un lugar oscuro con buena vista.</string>
+
+    <!-- Home screen widgets (widget/Widgets.kt) -->
+    <string name="widget_moon_rises">Salida: %s</string>
+    <string name="widget_moon_sets">Puesta: %s</string>
+    <string name="widget_your_sky">Tu cielo</string>
+    <string name="widget_next_iss">Próximo paso de la ISS</string>
+    <string name="widget_none_soon">Ninguno pronto</string>
+    <string name="widget_pass_sub">%1$d° de altura · %2$s → %3$s</string>
+    <string name="widget_pass_sub_visible">%1$d° de altura · %2$s → %3$s · visible</string>
+    <string name="widget_planets_up">Planetas visibles</string>
+    <string name="widget_none">Ninguno</string>
+</resources>

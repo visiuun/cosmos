@@ -101,6 +101,8 @@ fun SkyOverlay(
     }
     val satIndex = remember(currentSats) { HashMap<Int, Int>().also { m -> currentSats.forEachIndexed { i, s -> m[s.id] = i } } }
     val guidance = remember { GuidanceState() }
+    // N, NE, E, SE, S, SW, W, NW in the user's language.
+    val cardinalNames = androidx.compose.ui.res.stringArrayResource(R.array.sky_cardinal_points)
 
     Canvas(
         modifier
@@ -160,7 +162,7 @@ fun SkyOverlay(
 
             // Cardinal points on the horizon.
             if (layers.horizon) {
-                val names = arrayOf("N", "NE", "E", "SE", "S", "SW", "W", "NW")
+                val names = cardinalNames
                 for (i in 0 until 8) {
                     val dir = Coordinates.horizontalToEnu(Horizontal(0.0, i * 45.0))
                     label(dir, names[i], if (i % 2 == 0) paints.cardinal else paints.cardinalMinor, center = true)

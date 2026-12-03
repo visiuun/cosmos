@@ -43,6 +43,7 @@ import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.res.ResourcesCompat
@@ -120,7 +121,7 @@ fun PlanetsScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
         ) {
             items(TOUR, key = { it?.name ?: "overview" }) { b ->
                 TargetPill(
-                    label = b?.displayName ?: "Overview",
+                    label = b?.displayName ?: stringResource(R.string.planets_overview),
                     accent = b?.accent ?: CelestialAccent.DEEP_SKY,
                     selected = focus == b,
                     onClick = { go(b) },
@@ -165,7 +166,7 @@ private fun FocusCard(vm: AppViewModel, body: Body, onDetails: () -> Unit) {
                 Column(Modifier.weight(1f)) {
                     Text(body.displayName, style = MaterialTheme.typography.headlineSmallEmphasized)
                     Text(
-                        if (pos != null) "${Fmt.distanceKm(pos.distanceAu * Ephemeris.AU_KM)} from Earth" else "You are here",
+                        if (pos != null) stringResource(R.string.planets_from_earth, Fmt.distanceKm(pos.distanceAu * Ephemeris.AU_KM)) else stringResource(R.string.planets_you_are_here),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.primary,
                     )
@@ -173,7 +174,7 @@ private fun FocusCard(vm: AppViewModel, body: Body, onDetails: () -> Unit) {
                 FilledTonalButton(onClick = onDetails) {
                     Symbol(Symbols.Info, contentDescription = null, size = 18.dp)
                     Spacer(Modifier.width(6.dp))
-                    Text("Details")
+                    Text(stringResource(R.string.planets_details))
                 }
             }
             Text(body.blurb, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp), maxLines = 4, overflow = TextOverflow.Ellipsis)

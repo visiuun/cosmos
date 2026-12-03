@@ -136,7 +136,8 @@ object Coordinates {
 
     /** Compass point name for an azimuth in degrees ("N", "NE", ...). */
     fun compassPoint(azimuth: Double): String {
-        val points = arrayOf("N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW")
+        val points = dev.vis.cosmos.ui.format.Str.array(dev.vis.cosmos.R.array.compass_points)
+            ?: arrayOf("N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW")
         return points[((norm360(azimuth) + 11.25) / 22.5).toInt() % 16]
     }
 }

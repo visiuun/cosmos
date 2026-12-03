@@ -32,8 +32,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import dev.vis.cosmos.R
 import dev.vis.cosmos.astro.AstroTime
 import dev.vis.cosmos.astro.Body
 import dev.vis.cosmos.astro.DEG
@@ -126,15 +129,12 @@ private fun TargetHeader(target: Target, resolver: TargetResolver, time: Long, o
 private fun VisibilityLine(alt: Double, az: Double, rise: Long?, set: Long?, time: Long) {
     val context = LocalContext.current
     val text = if (alt > 0) {
-        buildString {
-            append("Up now, ${alt.roundToInt()}° high in the ${dev.vis.cosmos.astro.Coordinates.compassPoint(az)}")
-            if (set != null && set > time) append(" · sets ${Fmt.clock(context, set)}")
-        }
+        val point = dev.vis.cosmos.astro.Coordinates.compassPoint(az)
+        if (set != null && set > time) stringResource(R.string.target_up_now_sets, alt.roundToInt(), point, Fmt.clock(context, set))
+        else stringResource(R.string.target_up_now, alt.roundToInt(), point)
     } else {
-        buildString {
-            append("Below the horizon")
-            if (rise != null && rise > time) append(" · rises ${Fmt.clock(context, rise)} (${Fmt.relative(rise, time)})")
-        }
+        if (rise != null && rise > time) stringResource(R.string.target_below_horizon_rises, Fmt.clock(context, rise), Fmt.relative(rise, time))
+        else stringResource(R.string.target_below_horizon)
     }
     Text(text, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
@@ -152,19 +152,19 @@ private fun TargetBody(target: Target, resolver: TargetResolver, observer: Obser
             Text(b.blurb, style = MaterialTheme.typography.bodyMedium)
             TileCard {
                 TileRow {
-                    TelemetryTile("Altitude", Fmt.degrees(pos.horizontal.altitude), Modifier.weight(1f), icon = Symbols.Height, size = TelemetrySize.MEDIUM, tone = TileTone.PRIMARY)
-                    TelemetryTile("Direction", Fmt.azimuth(pos.horizontal.azimuth), Modifier.weight(1f), icon = Symbols.Explore, size = TelemetrySize.SMALL)
+                    TelemetryTile(stringResource(R.string.target_altitude), Fmt.degrees(pos.horizontal.altitude), Modifier.weight(1f), icon = Symbols.Height, size = TelemetrySize.MEDIUM, tone = TileTone.PRIMARY)
+                    TelemetryTile(stringResource(R.string.target_direction), Fmt.azimuth(pos.horizontal.azimuth), Modifier.weight(1f), icon = Symbols.Explore, size = TelemetrySize.SMALL)
                 }
                 TileRow {
                     val km = pos.distanceAu * Ephemeris.AU_KM
-                    TelemetryTile("From you", Fmt.distanceKm(km), Modifier.weight(1.3f), icon = Symbols.Straighten, size = TelemetrySize.SMALL, supporting = "Light takes ${Fmt.lightTime(km)}")
-                    TelemetryTile("Magnitude", Fmt.signed(pos.magnitude), Modifier.weight(1f), icon = Symbols.Flare, size = TelemetrySize.SMALL, tone = TileTone.TERTIARY,
-                        supporting = if (pos.magnitude < 0) "Brighter than any star but Sirius" else null)
+                    TelemetryTile(stringResource(R.string.target_from_you), Fmt.distanceKm(km), Modifier.weight(1.3f), icon = Symbols.Straighten, size = TelemetrySize.SMALL, supporting = stringResource(R.string.target_light_takes, Fmt.lightTime(km)))
+                    TelemetryTile(stringResource(R.string.target_magnitude), Fmt.signed(pos.magnitude), Modifier.weight(1f), icon = Symbols.Flare, size = TelemetrySize.SMALL, tone = TileTone.TERTIARY,
+                        supporting = if (pos.magnitude < 0) stringResource(R.string.target_brighter_than_stars) else null)
                 }
                 if (b != Body.SUN) {
                     TileRow {
-                        TelemetryTile("Lit", "${(pos.illumination * 100).roundToInt()}%", Modifier.weight(1f), icon = Symbols.Contrast, size = TelemetrySize.SMALL)
-                        TelemetryTile("Apparent size", if (pos.angularDiameter > 0.1) Fmt.degrees(pos.angularDiameter) else "${Fmt.decimal(pos.angularDiameter * 3600, 1)}″", Modifier.weight(1f), icon = Symbols.ZoomIn, size = TelemetrySize.SMALL)
+                        TelemetryTile(stringResource(R.string.target_lit), stringResource(R.string.target_percent, (pos.illumination * 100).roundToInt()), Modifier.weight(1f), icon = Symbols.Contrast, size = TelemetrySize.SMALL)
+                        TelemetryTile(stringResource(R.string.target_apparent_size), if (pos.angularDiameter > 0.1) Fmt.degrees(pos.angularDiameter) else "${Fmt.decimal(pos.angularDiameter * 3600, 1)}″", Modifier.weight(1f), icon = Symbols.ZoomIn, size = TelemetrySize.SMALL)
                     }
                 }
             }
@@ -173,27 +173,27 @@ private fun TargetBody(target: Target, resolver: TargetResolver, observer: Obser
                     val nextFull = remember(minuteKey / 60) { Ephemeris.nextMoonPhase(time, 0.5) }
                     val nextNew = remember(minuteKey / 60) { Ephemeris.nextMoonPhase(time, 0.0) }
                     TileRow {
-                        TelemetryTile("Full moon", Fmt.date(nextFull), Modifier.weight(1f), size = TelemetrySize.SMALL, supporting = Fmt.relative(nextFull, time))
-                        TelemetryTile("New moon", Fmt.date(nextNew), Modifier.weight(1f), size = TelemetrySize.SMALL, supporting = Fmt.relative(nextNew, time))
+                        TelemetryTile(stringResource(R.string.target_full_moon), Fmt.date(nextFull), Modifier.weight(1f), size = TelemetrySize.SMALL, supporting = Fmt.relative(nextFull, time))
+                        TelemetryTile(stringResource(R.string.target_new_moon), Fmt.date(nextNew), Modifier.weight(1f), size = TelemetrySize.SMALL, supporting = Fmt.relative(nextNew, time))
                     }
                 }
             }
-            TileCard(title = "Facts", icon = Symbols.MenuBook) {
+            TileCard(title = stringResource(R.string.target_facts), icon = Symbols.MenuBook) {
                 TileRow {
-                    TelemetryTile("Diameter", "${Fmt.integer((b.radiusKm * 2).roundToInt())} km", Modifier.weight(1f), size = TelemetrySize.SMALL)
-                    TelemetryTile("Gravity", "${Fmt.decimal(b.gravity, 1)} m/s²", Modifier.weight(1f), size = TelemetrySize.SMALL)
+                    TelemetryTile(stringResource(R.string.target_diameter), stringResource(R.string.fmt_km, Fmt.integer((b.radiusKm * 2).roundToInt())), Modifier.weight(1f), size = TelemetrySize.SMALL)
+                    TelemetryTile(stringResource(R.string.target_gravity), "${Fmt.decimal(b.gravity, 1)} m/s²", Modifier.weight(1f), size = TelemetrySize.SMALL)
                 }
                 TileRow {
-                    TelemetryTile("Day", Fmt.hours(b.rotationHours), Modifier.weight(1f), size = TelemetrySize.SMALL, supporting = if (b.rotationHours < 0) "Spins backwards" else null)
+                    TelemetryTile(stringResource(R.string.target_day), Fmt.hours(b.rotationHours), Modifier.weight(1f), size = TelemetrySize.SMALL, supporting = if (b.rotationHours < 0) stringResource(R.string.target_spins_backwards) else null)
                     if (b.orbitDays > 0) {
-                        TelemetryTile(if (b == Body.MOON) "Orbit" else "Year", if (b.orbitDays > 700) "${Fmt.decimal(b.orbitDays / 365.25, 1)} years" else "${Fmt.decimal(b.orbitDays, 1)} days", Modifier.weight(1f), size = TelemetrySize.SMALL)
+                        TelemetryTile(stringResource(if (b == Body.MOON) R.string.target_orbit else R.string.target_year), if (b.orbitDays > 700) stringResource(R.string.target_years_value, Fmt.decimal(b.orbitDays / 365.25, 1)) else stringResource(R.string.fmt_days, Fmt.decimal(b.orbitDays, 1)), Modifier.weight(1f), size = TelemetrySize.SMALL)
                     } else {
-                        TelemetryTile("Mass", "${Fmt.integer(b.massEarths.roundToInt())} Earths", Modifier.weight(1f), size = TelemetrySize.SMALL)
+                        TelemetryTile(stringResource(R.string.target_mass), stringResource(R.string.target_earths_value, Fmt.integer(b.massEarths.roundToInt())), Modifier.weight(1f), size = TelemetrySize.SMALL)
                     }
                 }
                 TileRow {
-                    TelemetryTile("Moons", Fmt.integer(b.moons), Modifier.weight(1f), size = TelemetrySize.SMALL)
-                    TelemetryTile(if (b == Body.SUN) "Surface" else "Mean temp", "${Fmt.integer(b.meanTempC)} °C", Modifier.weight(1f), size = TelemetrySize.SMALL)
+                    TelemetryTile(stringResource(R.string.target_moons), Fmt.integer(b.moons), Modifier.weight(1f), size = TelemetrySize.SMALL)
+                    TelemetryTile(stringResource(if (b == Body.SUN) R.string.target_surface else R.string.target_mean_temp), "${Fmt.integer(b.meanTempC)} °C", Modifier.weight(1f), size = TelemetrySize.SMALL)
                 }
             }
         }
@@ -209,36 +209,36 @@ private fun TargetBody(target: Target, resolver: TargetResolver, observer: Obser
                 VisibilityLine(look.horizontal.altitude, look.horizontal.azimuth, null, null, time)
                 TileCard {
                     TileRow {
-                        TelemetryTile("Altitude", "${Fmt.integer(look.altitudeKm.roundToInt())} km", Modifier.weight(1.2f), icon = Symbols.Height, size = TelemetrySize.MEDIUM, tone = TileTone.PRIMARY)
-                        TelemetryTile("Speed", "${Fmt.decimal(look.speedKmS, 2)} km/s", Modifier.weight(1f), icon = Symbols.Speed, size = TelemetrySize.SMALL,
+                        TelemetryTile(stringResource(R.string.target_altitude), stringResource(R.string.fmt_km, Fmt.integer(look.altitudeKm.roundToInt())), Modifier.weight(1.2f), icon = Symbols.Height, size = TelemetrySize.MEDIUM, tone = TileTone.PRIMARY)
+                        TelemetryTile(stringResource(R.string.target_speed), "${Fmt.decimal(look.speedKmS, 2)} km/s", Modifier.weight(1f), icon = Symbols.Speed, size = TelemetrySize.SMALL,
                             supporting = "${Fmt.integer((look.speedKmS * 3600).roundToInt())} km/h")
                     }
                     TileRow {
-                        TelemetryTile("Over", "${Fmt.decimal(abs(look.latitude), 1)}°${if (look.latitude >= 0) "N" else "S"} ${Fmt.decimal(abs(look.longitude), 1)}°${if (look.longitude >= 0) "E" else "W"}", Modifier.weight(1.3f), icon = Symbols.Public, size = TelemetrySize.SMALL)
-                        TelemetryTile("Range", "${Fmt.integer(look.rangeKm.roundToInt())} km", Modifier.weight(1f), icon = Symbols.Straighten, size = TelemetrySize.SMALL)
+                        TelemetryTile(stringResource(R.string.target_over), stringResource(if (look.latitude >= 0) R.string.target_lat_north else R.string.target_lat_south, Fmt.decimal(abs(look.latitude), 1)) + " " + stringResource(if (look.longitude >= 0) R.string.target_lon_east else R.string.target_lon_west, Fmt.decimal(abs(look.longitude), 1)), Modifier.weight(1.3f), icon = Symbols.Public, size = TelemetrySize.SMALL)
+                        TelemetryTile(stringResource(R.string.target_range), stringResource(R.string.fmt_km, Fmt.integer(look.rangeKm.roundToInt())), Modifier.weight(1f), icon = Symbols.Straighten, size = TelemetrySize.SMALL)
                     }
                     TileRow {
-                        TelemetryTile("In sunlight", if (look.sunlit) "Yes" else "No", Modifier.weight(1f), icon = Symbols.Sunny, size = TelemetrySize.SMALL, tone = if (look.sunlit) TileTone.TERTIARY else TileTone.NEUTRAL)
-                        TelemetryTile("Elevation", Fmt.degrees(look.horizontal.altitude), Modifier.weight(1f), icon = Symbols.NorthEast, size = TelemetrySize.SMALL)
+                        TelemetryTile(stringResource(R.string.target_in_sunlight), stringResource(if (look.sunlit) R.string.target_yes else R.string.target_no), Modifier.weight(1f), icon = Symbols.Sunny, size = TelemetrySize.SMALL, tone = if (look.sunlit) TileTone.TERTIARY else TileTone.NEUTRAL)
+                        TelemetryTile(stringResource(R.string.target_elevation), Fmt.degrees(look.horizontal.altitude), Modifier.weight(1f), icon = Symbols.NorthEast, size = TelemetrySize.SMALL)
                     }
                 }
             }
-            TileCard(title = "Orbit", icon = Symbols.Orbit) {
+            TileCard(title = stringResource(R.string.target_orbit), icon = Symbols.Orbit) {
                 TileRow {
-                    TelemetryTile("Period", "${Fmt.decimal(sat.tle.periodMinutes, 1)} min", Modifier.weight(1f), size = TelemetrySize.SMALL, supporting = "${Fmt.decimal(1440 / sat.tle.periodMinutes, 1)} orbits a day")
-                    TelemetryTile("Inclination", Fmt.degrees(sat.tle.inclination / DEG), Modifier.weight(1f), size = TelemetrySize.SMALL)
+                    TelemetryTile(stringResource(R.string.target_period), "${Fmt.decimal(sat.tle.periodMinutes, 1)} min", Modifier.weight(1f), size = TelemetrySize.SMALL, supporting = stringResource(R.string.target_orbits_a_day, Fmt.decimal(1440 / sat.tle.periodMinutes, 1)))
+                    TelemetryTile(stringResource(R.string.target_inclination), Fmt.degrees(sat.tle.inclination / DEG), Modifier.weight(1f), size = TelemetrySize.SMALL)
                 }
                 TileRow {
-                    TelemetryTile("Launch ID", sat.tle.intlDesignator.ifEmpty { "—" }, Modifier.weight(1f), size = TelemetrySize.SMALL)
-                    TelemetryTile("Elements", Fmt.relative(sat.tle.epochMillis, System.currentTimeMillis()), Modifier.weight(1f), size = TelemetrySize.SMALL, supporting = "CelesTrak TLE")
+                    TelemetryTile(stringResource(R.string.target_launch_id), sat.tle.intlDesignator.ifEmpty { "—" }, Modifier.weight(1f), size = TelemetrySize.SMALL)
+                    TelemetryTile(stringResource(R.string.target_elements), Fmt.relative(sat.tle.epochMillis, System.currentTimeMillis()), Modifier.weight(1f), size = TelemetrySize.SMALL, supporting = "CelesTrak TLE")
                 }
             }
-            TileCard(title = "Next passes over you", icon = Symbols.Schedule) {
+            TileCard(title = stringResource(R.string.target_next_passes), icon = Symbols.Schedule) {
                 val list = passes
                 if (list == null) {
-                    CosmicLoading("Predicting passes")
+                    CosmicLoading(stringResource(R.string.target_predicting_passes))
                 } else if (list.isEmpty()) {
-                    Text("No passes above 10° in the next two days.", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(8.dp))
+                    Text(stringResource(R.string.target_no_passes), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(8.dp))
                 } else {
                     list.forEach { p ->
                         PassRow(p, time)
@@ -251,33 +251,33 @@ private fun TargetBody(target: Target, resolver: TargetResolver, observer: Obser
             val j = resolver.j2000(target)!!
             val rs = remember(target, minuteKey / 30, observer) { RiseSet.search(time, threshold = RiseSet.STAR_ALTITUDE, altitudeAt = RiseSet.fixedAltitude(j, observer)) }
             if (h != null) VisibilityLine(h.altitude, h.azimuth, rs.rise, rs.set, time)
-            if (rs.alwaysUp) Text("Never sets from here: it circles the pole.", style = MaterialTheme.typography.bodyMedium)
-            if (rs.alwaysDown) Text("Never rises from your latitude.", style = MaterialTheme.typography.bodyMedium)
+            if (rs.alwaysUp) Text(stringResource(R.string.target_always_up), style = MaterialTheme.typography.bodyMedium)
+            if (rs.alwaysDown) Text(stringResource(R.string.target_always_down), style = MaterialTheme.typography.bodyMedium)
             TileCard {
                 TileRow {
-                    TelemetryTile("Altitude", h?.let { Fmt.degrees(it.altitude) } ?: "—", Modifier.weight(1f), icon = Symbols.Height, size = TelemetrySize.MEDIUM, tone = TileTone.PRIMARY)
-                    TelemetryTile("Direction", h?.let { Fmt.azimuth(it.azimuth) } ?: "—", Modifier.weight(1f), icon = Symbols.Explore, size = TelemetrySize.SMALL)
+                    TelemetryTile(stringResource(R.string.target_altitude), h?.let { Fmt.degrees(it.altitude) } ?: "—", Modifier.weight(1f), icon = Symbols.Height, size = TelemetrySize.MEDIUM, tone = TileTone.PRIMARY)
+                    TelemetryTile(stringResource(R.string.target_direction), h?.let { Fmt.azimuth(it.azimuth) } ?: "—", Modifier.weight(1f), icon = Symbols.Explore, size = TelemetrySize.SMALL)
                 }
                 when (target) {
                     is Target.Star -> TileRow {
                         val mag = resolver.catalog.starMags[target.index].toDouble()
-                        TelemetryTile("Magnitude", Fmt.signed(mag, 2), Modifier.weight(1f), icon = Symbols.Flare, size = TelemetrySize.SMALL, tone = TileTone.TERTIARY)
-                        TelemetryTile("Highest", rs.transit?.let { Fmt.clock(context, it) } ?: "—", Modifier.weight(1f), icon = Symbols.Schedule, size = TelemetrySize.SMALL,
-                            supporting = "${rs.transitAltitude.roundToInt()}° high")
+                        TelemetryTile(stringResource(R.string.target_magnitude), Fmt.signed(mag, 2), Modifier.weight(1f), icon = Symbols.Flare, size = TelemetrySize.SMALL, tone = TileTone.TERTIARY)
+                        TelemetryTile(stringResource(R.string.target_highest), rs.transit?.let { Fmt.clock(context, it) } ?: "—", Modifier.weight(1f), icon = Symbols.Schedule, size = TelemetrySize.SMALL,
+                            supporting = stringResource(R.string.target_degrees_high, rs.transitAltitude.roundToInt()))
                     }
                     is Target.DeepSky -> {
                         val d = resolver.catalog.deepSky[target.index]
                         TileRow {
-                            TelemetryTile("Magnitude", Fmt.signed(d.magnitude, 1), Modifier.weight(1f), icon = Symbols.Flare, size = TelemetrySize.SMALL, tone = TileTone.TERTIARY,
-                                supporting = if (d.magnitude < 6) "Naked eye in a dark sky" else if (d.magnitude < 9) "Binoculars" else "Telescope")
-                            TelemetryTile("Size", if (d.sizeArcmin >= 60) Fmt.degrees(d.sizeArcmin / 60) else "${Fmt.decimal(d.sizeArcmin, 1)}′", Modifier.weight(1f), icon = Symbols.ZoomOutMap, size = TelemetrySize.SMALL,
-                                supporting = "Full Moon is 31′")
+                            TelemetryTile(stringResource(R.string.target_magnitude), Fmt.signed(d.magnitude, 1), Modifier.weight(1f), icon = Symbols.Flare, size = TelemetrySize.SMALL, tone = TileTone.TERTIARY,
+                                supporting = stringResource(if (d.magnitude < 6) R.string.target_naked_eye else if (d.magnitude < 9) R.string.target_binoculars else R.string.target_telescope))
+                            TelemetryTile(stringResource(R.string.target_size), if (d.sizeArcmin >= 60) Fmt.degrees(d.sizeArcmin / 60) else "${Fmt.decimal(d.sizeArcmin, 1)}′", Modifier.weight(1f), icon = Symbols.ZoomOutMap, size = TelemetrySize.SMALL,
+                                supporting = stringResource(R.string.target_full_moon_size))
                         }
                     }
                     else -> TileRow {
                         val c = resolver.catalog.constellations[(target as Target.Constellation).index]
-                        TelemetryTile("Figure", "${c.segments.size / 2} lines", Modifier.weight(1f), size = TelemetrySize.SMALL)
-                        TelemetryTile("Highest", rs.transit?.let { Fmt.clock(context, it) } ?: "—", Modifier.weight(1f), icon = Symbols.Schedule, size = TelemetrySize.SMALL)
+                        TelemetryTile(stringResource(R.string.target_figure), pluralStringResource(R.plurals.target_lines, c.segments.size / 2, c.segments.size / 2), Modifier.weight(1f), size = TelemetrySize.SMALL)
+                        TelemetryTile(stringResource(R.string.target_highest), rs.transit?.let { Fmt.clock(context, it) } ?: "—", Modifier.weight(1f), icon = Symbols.Schedule, size = TelemetrySize.SMALL)
                     }
                 }
             }
@@ -306,7 +306,7 @@ private fun PassRow(p: SatellitePass, now: Long) {
         Column(horizontalAlignment = Alignment.End) {
             Text("${p.maxElevation.roundToInt()}°", style = CosmosTheme.telemetry.small)
             Text(
-                if (p.visible) "Visible" else "Not lit",
+                stringResource(if (p.visible) R.string.target_pass_visible else R.string.target_pass_not_lit),
                 style = MaterialTheme.typography.labelSmall,
                 color = if (p.visible) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -332,7 +332,7 @@ private fun ActionRow(target: Target, actions: TargetActions, onDismiss: () -> U
                 Button(onClick = { onDismiss(); f(target) }) {
                     Symbol(Symbols.ViewInAr, contentDescription = null, size = 20.dp)
                     Spacer(Modifier.width(8.dp))
-                    Text("Find in sky")
+                    Text(stringResource(R.string.target_find_in_sky))
                 }
             }
         }
@@ -340,14 +340,14 @@ private fun ActionRow(target: Target, actions: TargetActions, onDismiss: () -> U
             FilledTonalButton(onClick = { onDismiss(); f(target.id) }) {
                 Symbol(Symbols.Public, contentDescription = null, size = 20.dp)
                 Spacer(Modifier.width(8.dp))
-                Text("Show on globe")
+                Text(stringResource(R.string.target_show_on_globe))
             }
         }
         if (target is Target.Planet) actions.flyTo?.let { f ->
             FilledTonalButton(onClick = { onDismiss(); f(target.body) }) {
                 Symbol(Symbols.RocketLaunch, contentDescription = null, size = 20.dp)
                 Spacer(Modifier.width(8.dp))
-                Text("Fly there")
+                Text(stringResource(R.string.target_fly_there))
             }
         }
     }

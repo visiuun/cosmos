@@ -1,0 +1,167 @@
+<resources>
+    <string name="app_name">Cosmos</string>
+
+    <!-- Appearance screen -->
+    <string name="appearance_title">Apariencia</string>
+    <string name="appearance_subtitle">Color, texto, forma y movimiento</string>
+    <string name="action_reset">Restablecer</string>
+    <string name="action_toggle_dark">Tema oscuro</string>
+    <string name="action_toggle_oled">Negro puro</string>
+    <string name="action_toggle_night_vision">Visión nocturna</string>
+
+    <!-- Specimen -->
+    <string name="specimen_sample">Valores de ejemplo</string>
+    <string name="specimen_summary">Alta hacia el sureste tras la puesta de sol. Se pone hacia las 4 de la madrugada.</string>
+    <string name="specimen_summary_generic">Bien situado esta noche. Mira hacia el sureste una hora después de la puesta de sol.</string>
+    <string name="specimen_phase">Fase</string>
+    <plurals name="specimen_phase_spoken">
+        <item quantity="one">%1$s, %2$d por ciento iluminada</item>
+        <item quantity="many">%1$s, %2$d por ciento iluminada</item>
+        <item quantity="other">%1$s, %2$d por ciento iluminada</item>
+    </plurals>
+    <string name="phase_new">Luna nueva</string>
+    <string name="phase_waxing_crescent">Creciente</string>
+    <string name="phase_first_quarter">Cuarto creciente</string>
+    <string name="phase_waxing_gibbous">Gibosa creciente</string>
+    <string name="phase_full">Luna llena</string>
+    <string name="phase_waning_gibbous">Gibosa menguante</string>
+    <string name="phase_last_quarter">Cuarto menguante</string>
+    <string name="phase_waning_crescent">Menguante</string>
+    <string name="tile_illumination">Iluminación</string>
+    <string name="tile_altitude">Altitud</string>
+    <string name="tile_distance">Distancia</string>
+    <string name="tile_magnitude">Magnitud</string>
+    <string name="tile_sets">Se pone</string>
+    <string name="tile_altitude_supporting">Sobre el horizonte</string>
+    <string name="unit_percent">%</string>
+    <string name="unit_degrees">°</string>
+    <string name="unit_km">km</string>
+    <string name="spoken_magnitude">Magnitud menos 12,6</string>
+    <string name="loading_title">Estados de carga</string>
+    <string name="loading_ephemeris">Calculando posiciones</string>
+    <string name="loading_orbits">Sincronizando órbitas de satélites</string>
+    <string name="loading_catalog">Abriendo el catálogo estelar</string>
+
+    <!-- Target accent -->
+    <string name="accent_title">Observando</string>
+    <string name="accent_supporting">Los colores siguen al objeto que selecciones.</string>
+    <string name="accent_deep_sky">Cielo profundo</string>
+    <string name="accent_sun">Sol</string>
+    <string name="accent_mercury">Mercurio</string>
+    <string name="accent_venus">Venus</string>
+    <string name="accent_earth">Tierra</string>
+    <string name="accent_moon">Luna</string>
+    <string name="accent_mars">Marte</string>
+    <string name="accent_jupiter">Júpiter</string>
+    <string name="accent_saturn">Saturno</string>
+    <string name="accent_uranus">Urano</string>
+    <string name="accent_neptune">Neptuno</string>
+    <string name="accent_pluto">Plutón</string>
+    <string name="accent_satellite">Satélites</string>
+    <string name="accent_aurora">Aurora</string>
+
+    <!-- Theme -->
+    <string name="theme_title">Tema</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="oled_title">Negro puro</string>
+    <string name="oled_supporting">Fondos negros puros en el tema oscuro.</string>
+    <string name="night_vision_title">Visión nocturna</string>
+    <string name="night_vision_supporting">Pantalla solo en rojo que mantiene tus ojos adaptados a la oscuridad.</string>
+
+    <!-- Colour -->
+    <string name="color_title">Color</string>
+    <string name="color_source_celestial">Cielo</string>
+    <string name="color_source_material_you">Fondo</string>
+    <string name="color_source_palette">Paleta</string>
+    <string name="color_source_custom">Propio</string>
+    <string name="color_source_material_you_unavailable">Los colores del fondo de pantalla requieren Android 12 o posterior. Se usan los colores del cielo.</string>
+    <string name="color_night_vision_note">La visión nocturna está activada, así que todos los colores se muestran en rojo.</string>
+    <string name="palette_deep_field">Campo profundo</string>
+    <string name="palette_nebula">Nebulosa</string>
+    <string name="palette_aurora">Aurora</string>
+    <string name="palette_solar_flare">Llamarada solar</string>
+    <string name="palette_red_dwarf">Enana roja</string>
+    <string name="palette_ice_giant">Gigante de hielo</string>
+    <string name="palette_pale_blue_dot">Punto azul pálido</string>
+    <string name="palette_event_horizon">Horizonte de sucesos</string>
+    <string name="custom_hue">Tono</string>
+    <string name="palette_style_title">Estilo de paleta</string>
+    <string name="palette_style_balanced">Equilibrado</string>
+    <string name="palette_style_vibrant">Vibrante</string>
+    <string name="palette_style_expressive">Expresivo</string>
+    <string name="contrast_title">Contraste</string>
+    <string name="contrast_standard">Estándar</string>
+    <string name="contrast_medium">Medio</string>
+    <string name="contrast_high">Alto</string>
+    <string name="role_primary">Primario</string>
+    <string name="role_secondary">Secundario</string>
+    <string name="role_tertiary">Terciario</string>
+
+    <!-- Typography -->
+    <string name="type_title">Tipografía</string>
+    <string name="font_style_title">Forma de letra</string>
+    <string name="font_style_default">Normal</string>
+    <string name="font_style_chunky">Robusta</string>
+    <string name="font_style_tall">Alta</string>
+    <string name="font_edges_title">Esquinas</string>
+    <string name="font_edges_sharp">Rectas</string>
+    <string name="font_edges_rounded">Redondeadas</string>
+    <string name="reading_font_title">Fuente de lectura</string>
+    <string name="reading_font_none">Sans Flex</string>
+    <string name="reading_font_lexend">Lexend</string>
+    <string name="reading_font_open_dyslexic">OpenDyslexic</string>
+    <string name="type_scale_show">Ver los 30 estilos de texto</string>
+    <string name="type_scale_hide">Ocultar estilos de texto</string>
+    <string name="type_scale_sample">Saturno sale a las 21:47</string>
+
+    <!-- Shape -->
+    <string name="shape_title">Forma</string>
+    <string name="shape_supporting">Las 35 formas de Material. Toca una para transformarla.</string>
+    <string name="shape_corners">Escala de radio de esquinas</string>
+
+    <!-- Motion and feel -->
+    <string name="motion_title">Movimiento y tacto</string>
+    <string name="motion_system">Sistema</string>
+    <string name="motion_full">Expresivo</string>
+    <string name="motion_reduced">Reducido</string>
+    <string name="motion_system_reduced_note">La opción «Quitar animaciones» de Android está activada, así que el movimiento se reduce.</string>
+    <string name="motion_lock_demo">Fijar objetivo</string>
+    <string name="motion_lock_demo_action">Fijar</string>
+    <string name="motion_lock_demo_supporting">El anillo se ajusta con un rebote y un doble clic cuando el teléfono se alinea con un objeto.</string>
+    <string name="haptics_title">Vibración</string>
+    <string name="haptics_supporting">Toques suaves en los controles y pulsos mientras buscas un objetivo.</string>
+    <string name="symbols_title">Símbolos</string>
+    <string name="symbols_supporting">Los iconos se rellenan y engrosan al activarse. Toca para probar.</string>
+    <string name="symbol_planet">Planetas</string>
+    <string name="symbol_satellite">Satélites</string>
+    <string name="symbol_explore">Mapa del cielo</string>
+    <string name="symbol_layers">Capas</string>
+    <string name="symbol_star">Favoritos</string>
+    <string name="symbol_schedule">Máquina del tiempo</string>
+
+    <!-- Privacy and network -->
+    <string name="privacy_title">Privacidad y red</string>
+    <string name="privacy_supporting">Sin anuncios, sin analíticas, sin cuenta y sin Google Play Services. Estos servicios abiertos y las versiones de la app en GitHub son los únicos servidores a los que puede conectarse, y todos son opcionales.</string>
+    <string name="endpoint_celestrak">Órbitas de satélites (conjuntos TLE). Las posiciones se calculan en tu dispositivo.</string>
+    <string name="endpoint_open_meteo">Nubosidad y estabilidad atmosférica para el pronóstico de esta noche.</string>
+    <string name="endpoint_noaa_swpc">Actividad auroral: índice Kp planetario y óvalo auroral.</string>
+    <string name="endpoint_github">Busca actualizaciones de esta app. Se puede desactivar.</string>
+    <string name="endpoint_nominatim">El nombre del lugar desde el que observas.</string>
+    <string name="endpoint_sends_nothing">No envía nada sobre ti</string>
+    <string name="endpoint_sends_coarse_location">Envía tu ubicación redondeada a aprox. 1 km</string>
+    <string name="endpoint_refresh_minutes">Como máximo cada %1$d min</string>
+    <string name="endpoint_refresh_hours">Como máximo cada %1$d h</string>
+    <plurals name="endpoint_refresh_days">
+        <item quantity="one">Una vez por lugar y se guarda %1$d día</item>
+        <item quantity="many">Una vez por lugar y se guarda %1$d días</item>
+        <item quantity="other">Una vez por lugar y se guarda %1$d días</item>
+    </plurals>
+
+    <!-- Widgets -->
+    <string name="widget_moon_label">Fase lunar</string>
+    <string name="widget_moon_desc">La Luna esta noche: fase, cuánto está iluminada y cuándo sale o se pone.</string>
+    <string name="widget_tonight_label">Esta noche</string>
+    <string name="widget_tonight_desc">El próximo paso de la ISS, los planetas sobre el horizonte y las nubes de esta noche.</string>
+</resources>

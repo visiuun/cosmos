@@ -143,7 +143,7 @@ internal val CelestialAccent.label: Int
     }
 
 @get:StringRes
-private val CosmicPalette.label: Int
+internal val CosmicPalette.label: Int
     get() = when (this) {
         CosmicPalette.DEEP_FIELD -> R.string.palette_deep_field
         CosmicPalette.NEBULA -> R.string.palette_nebula
@@ -682,7 +682,7 @@ internal fun TypeSection(
             ) {
                 MaterialTheme.typography.namedStyles().forEach { (name, style) ->
                     Column {
-                        Text(name, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(stringResource(name), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Text(sample, style = style, color = MaterialTheme.colorScheme.onSurface, maxLines = 1, softWrap = false, overflow = TextOverflow.Clip)
                     }
                 }
@@ -717,7 +717,7 @@ internal fun ShapeSection(modifier: Modifier = Modifier) {
             )
             Spacer(Modifier.width(Spacing.Large))
             Column {
-                Text(to.label, style = MaterialTheme.typography.titleLargeEmphasized, color = scheme.onSurface)
+                Text(stringResource(to.label), style = MaterialTheme.typography.titleLargeEmphasized, color = scheme.onSurface)
                 Text(stringResource(R.string.shape_supporting), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
             }
         }
@@ -728,6 +728,7 @@ internal fun ShapeSection(modifier: Modifier = Modifier) {
         ) {
             CosmosShape.entries.forEach { shape ->
                 val selected = shape == to
+                val shapeName = stringResource(shape.label)
                 Box(
                     Modifier
                         .size(48.dp)
@@ -749,7 +750,7 @@ internal fun ShapeSection(modifier: Modifier = Modifier) {
                                 }
                             },
                         )
-                        .semantics { contentDescription = shape.label }
+                        .semantics { contentDescription = shapeName }
                         .background(if (selected) scheme.primary else scheme.primary.copy(alpha = 0.24f), shape.polygon.toShape())
                 )
             }
@@ -978,13 +979,13 @@ internal fun PrivacySection(modifier: Modifier = Modifier) {
                     EndpointFact(
                         Symbols.Update,
                         when {
-                            minutes == 0 -> "Only when you choose to"
+                            minutes == 0 -> stringResource(R.string.privacy_x_refresh_on_demand)
                             minutes >= 24 * 60 -> (minutes / (24 * 60)).let { pluralStringResource(R.plurals.endpoint_refresh_days, it, it) }
                             minutes >= 60 -> stringResource(R.string.endpoint_refresh_hours, minutes / 60)
                             else -> stringResource(R.string.endpoint_refresh_minutes, minutes)
                         },
                     )
-                    EndpointFact(Symbols.Policy, endpoint.license)
+                    EndpointFact(Symbols.Policy, endpoint.licenseLabel())
                 }
             }
         }
@@ -998,4 +999,15 @@ private fun EndpointFact(icon: SymbolGlyph, text: String) {
         Spacer(Modifier.width(Spacing.Small))
         Text(text, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurface)
     }
+}
+
+/** The endpoint's licence or terms in the UI language; plain licence names (CC BY 4.0) stay as they are. */
+@Composable
+private fun OpenEndpoint.licenseLabel(): String = when (this) {
+    OpenEndpoint.CELESTRAK -> stringResource(R.string.privacy_x_license_celestrak)
+    OpenEndpoint.NOAA_SWPC -> stringResource(R.string.privacy_x_license_us_public_domain)
+    OpenEndpoint.NOMINATIM -> stringResource(R.string.privacy_x_license_osm)
+    OpenEndpoint.GITHUB_API, OpenEndpoint.GITHUB_DOWNLOAD, OpenEndpoint.GITHUB_ASSETS, OpenEndpoint.GITHUB_ASSETS_LEGACY ->
+        stringResource(R.string.privacy_x_license_github)
+    OpenEndpoint.OPEN_METEO -> license
 }

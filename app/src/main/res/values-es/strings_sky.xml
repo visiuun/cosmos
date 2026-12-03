@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navegación inferior -->
+    <string name="nav_sky">Cielo</string>
+    <string name="nav_earth">Tierra</string>
+    <string name="nav_planets">Planetas</string>
+    <string name="nav_tonight">Esta noche</string>
+
+    <!-- Vista del cielo -->
+    <string name="sky_loading_catalog">Abriendo el catálogo de estrellas</string>
+    <string name="sky_search_hint">Buscar en el cielo</string>
+    <string name="sky_details">Detalles</string>
+    <string name="sky_clear_selection">Quitar selección</string>
+    <string name="sky_compass_needs_calibrating">Hay que calibrar la brújula</string>
+    <string name="sky_follow_phone">Seguir el teléfono</string>
+    <string name="sky_camera_ar">Cámara (RA)</string>
+    <string name="sky_starsense_desc">StarSense: descubre hacia dónde apuntas gracias a las estrellas</string>
+    <string name="sky_follow_phone_movement">Seguir el movimiento del teléfono</string>
+    <string name="sky_layers">Capas</string>
+    <string name="sky_night_vision">Visión nocturna</string>
+    <string name="sky_ok">Aceptar</string>
+    <string name="sky_done">Listo</string>
+    <string name="sky_camera_denied_title">Cámara no permitida</string>
+    <string name="sky_camera_denied_text">El cielo sigue a tu teléfono aunque no uses la cámara. Para ver las estrellas sobre la imagen en directo, permite el acceso a la cámara en Ajustes.</string>
+    <string name="sky_heading_readout">%1$s %2$d°  ·  %3$s %4$d°  ·  campo de %5$d°</string>
+    <string name="sky_calibrate_title">Calibrar brújula</string>
+    <string name="sky_calibrate_text">Mueve el teléfono trazando un 8 varias veces, inclinándolo a la vez. Aléjate de metales e imanes.</string>
+    <string-array name="sky_cardinal_points">
+        <item>N</item><item>NE</item><item>E</item><item>SE</item>
+        <item>S</item><item>SO</item><item>O</item><item>NO</item>
+    </string-array>
+
+    <!-- Capas -->
+    <string name="sky_group_stars">Estrellas y constelaciones</string>
+    <string name="sky_constellation_lines">Líneas de constelaciones</string>
+    <string name="sky_constellation_lines_desc">Las figuras de las 88 constelaciones</string>
+    <string name="sky_constellation_names">Nombres de constelaciones</string>
+    <string name="sky_constellation_names_desc">Nombres en el centro de cada figura</string>
+    <string name="sky_star_names">Nombres de estrellas</string>
+    <string name="sky_star_names_desc">Aparecen más al acercar el zoom</string>
+    <string name="sky_faintest_stars">Estrellas más débiles: magnitud %1$s</string>
+    <string name="sky_group_solar">Sistema solar y cielo profundo</string>
+    <string name="sky_planets">Sol, Luna y planetas</string>
+    <string name="sky_planets_desc">Con sus fases y brillo reales</string>
+    <string name="sky_deep_sky">Galaxias, nebulosas, cúmulos</string>
+    <string name="sky_deep_sky_desc">Los 110 objetos Messier y los NGC más brillantes</string>
+    <string name="sky_milky_way">Vía Láctea</string>
+    <string name="sky_milky_way_desc">Panorámica de nuestra galaxia del ESO</string>
+    <string name="sky_group_satellites">Satélites</string>
+    <string name="sky_show_satellites">Mostrar satélites</string>
+    <string name="sky_show_satellites_desc">Todos los satélites activos con seguimiento, en directo</string>
+    <string name="sky_bright_only">Solo los brillantes</string>
+    <string name="sky_bright_only_desc">Los ~150 que se ven a simple vista</string>
+    <string name="sky_satellite_names">Nombres de satélites</string>
+    <string name="sky_satellite_names_desc">Estaciones espaciales y satélites brillantes</string>
+    <string name="sky_group_guides">Guías</string>
+    <string name="sky_horizon">Horizonte y suelo</string>
+    <string name="sky_horizon_desc">Oscurece el cielo bajo el horizonte, como el suelo real</string>
+    <string name="sky_see_below">Ver bajo el horizonte</string>
+    <string name="sky_see_below_desc">Muestra estrellas, planetas y satélites a través del suelo, atenuados</string>
+    <string name="sky_realistic">Cielo realista</string>
+    <string name="sky_realistic_desc">La luz del día y el crepúsculo apagan las estrellas</string>
+    <string name="sky_altaz_grid">Cuadrícula acimutal</string>
+    <string name="sky_altaz_grid_desc">Líneas cada 15° desde el horizonte</string>
+    <string name="sky_equatorial_grid">Cuadrícula ecuatorial</string>
+    <string name="sky_equatorial_grid_desc">Ascensión recta y declinación</string>
+    <string name="sky_ecliptic">Eclíptica</string>
+    <string name="sky_ecliptic_desc">El recorrido anual del Sol, por donde vagan los planetas</string>
+
+    <!-- StarSense -->
+    <string name="starsense_too_bright">Demasiada luz: apunta a un cielo oscuro y despejado</string>
+    <plurals name="starsense_locked">
+        <item quantity="one">Fijado en %1$d estrella · ±%2$s°</item>
+        <item quantity="many">Fijado en %1$d estrellas · ±%2$s°</item>
+        <item quantity="other">Fijado en %1$d estrellas · ±%2$s°</item>
+    </plurals>
+    <string name="starsense_holding">Manteniendo la última posición · buscando estrellas</string>
+    <plurals name="starsense_looking">
+        <item quantity="one">Buscando estrellas (%1$d vista)</item>
+        <item quantity="many">Buscando estrellas (%1$d vistas)</item>
+        <item quantity="other">Buscando estrellas (%1$d vistas)</item>
+    </plurals>
+    <string name="starsense_in_view">En el campo de tu telescopio</string>
+    <string name="starsense_to_go">Faltan %1$s° · %2$s</string>
+    <string name="starsense_move_up">mueve hacia arriba</string>
+    <string name="starsense_move_down">mueve hacia abajo</string>
+    <string name="starsense_move_left">mueve a la izquierda</string>
+    <string name="starsense_move_right">mueve a la derecha</string>
+    <string name="starsense_move_up_left">mueve arriba a la izquierda</string>
+    <string name="starsense_move_up_right">mueve arriba a la derecha</string>
+    <string name="starsense_move_down_left">mueve abajo a la izquierda</string>
+    <string name="starsense_move_down_right">mueve abajo a la derecha</string>
+    <string name="starsense_nearly_there">ya casi</string>
+    <string name="starsense_close">Cerrar StarSense</string>
+    <string name="starsense_align_title">Alinear con tu telescopio</string>
+    <string name="starsense_align_text">Centra una estrella brillante en el ocular del telescopio y luego tócala en esta pantalla. Cosmos recuerda hacia dónde apunta el telescopio respecto a la cámara del teléfono.</string>
+    <string name="starsense_cancel">Cancelar</string>
+    <string name="starsense_target">Objetivo</string>
+    <string name="starsense_choose_target">Elegir objetivo</string>
+    <string name="starsense_align">Alinear</string>
+    <string name="starsense_reset_alignment">Restablecer alineación</string>
+
+    <!-- Ubicación y datos (Ajustes) -->
+    <string name="loc_title">Ubicación y datos</string>
+    <string name="loc_observing_from">Observando desde</string>
+    <string name="loc_source_device">De este dispositivo</string>
+    <string name="loc_source_saved">Última posición conocida</string>
+    <string name="loc_source_default">Predeterminada: permite la ubicación para usar la tuya</string>
+    <string name="loc_provider_network">red</string>
+    <string name="loc_provider_fused">combinada</string>
+    <string name="loc_getting_fix">Obteniendo posición GPS</string>
+    <string name="loc_locate_gps">Ubicarme con GPS</string>
+    <string name="loc_locate">Ubicarme</string>
+    <string name="loc_gps_off">La ubicación está desactivada en los ajustes de Android, así que solo hay una posición aproximada.</string>
+    <string name="perm_use_location">Usar mi ubicación</string>
+    <string name="loc_satellites">Satélites</string>
+    <string name="loc_elements_from">Elementos: %1$s</string>
+    <string name="loc_catalog">Catálogo</string>
+    <string name="loc_catalog_stars">%1$s estrellas</string>
+    <string name="loc_catalog_contents">88 constelaciones, 360 objetos de cielo profundo</string>
+    <string name="loc_downloading_orbits">Descargando órbitas de CelesTrak</string>
+    <string name="loc_orbits_updated">Órbitas actualizadas.</string>
+    <string name="loc_orbits_failed">No se pudo conectar con CelesTrak. Inténtalo más tarde; las órbitas guardadas siguen funcionando.</string>
+    <string name="loc_update_orbits">Actualizar órbitas de satélites</string>
+    <string name="loc_default_place">Greenwich, Londres</string>
+
+    <!-- Actualizaciones -->
+    <string name="update_title">Actualizaciones</string>
+    <string name="update_auto">Buscar actualizaciones</string>
+    <string name="update_auto_desc">Consulta las versiones de esta app en GitHub al iniciarse, como mucho cada 6 horas</string>
+    <string name="update_version">Versión %1$s</string>
+    <string name="update_checking">Consultando GitHub</string>
+    <string name="update_check_now">Comprobar ahora</string>
+    <string name="update_latest">Tienes la última versión (%1$s).</string>
+    <string name="update_check_failed">No se pudieron buscar actualizaciones: %1$s</string>
+    <string name="update_allow_install">Permite que Cosmos instale apps y vuelve a tocar Actualizar.</string>
+    <string name="update_failed">Error al actualizar: %1$s</string>
+    <string name="update_available">Actualización disponible</string>
+    <string name="update_ready">Cosmos %1$s está lista. Tienes la %2$s.</string>
+    <string name="update_downloading">Descargando %1$d %%</string>
+    <string name="update_update">Actualizar</string>
+    <string name="update_later">Más tarde</string>
+    <string name="update_github_status">GitHub respondió %1$d</string>
+    <string name="update_download_failed">Error de descarga (%1$d)</string>
+</resources>

@@ -8,6 +8,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
+import androidx.annotation.StringRes
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.edit
@@ -26,6 +27,7 @@ import dev.vis.cosmos.astro.Observer
 import dev.vis.cosmos.data.conditions.ConditionsRepository
 import dev.vis.cosmos.data.net.OpenDataClient
 import dev.vis.cosmos.domain.net.OpenEndpoint
+import dev.vis.cosmos.ui.format.Fmt
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -35,13 +37,13 @@ import java.util.concurrent.TimeUnit
 import kotlin.math.abs
 
 /** Notification channels, one per kind of event so each can be tuned in Android settings. */
-enum class AlertChannel(val id: String, val label: String, val description: String, val importance: Int) {
-    PASSES("passes", "Satellite passes", "The ISS and bright satellites crossing your sky", NotificationManager.IMPORTANCE_HIGH),
-    METEORS("meteors", "Meteor showers", "The night a meteor shower peaks", NotificationManager.IMPORTANCE_DEFAULT),
-    MOON("moon", "Moon phases", "Full and new moons", NotificationManager.IMPORTANCE_LOW),
-    PLANETS("planets", "Planets and the Moon", "Close approaches you can see", NotificationManager.IMPORTANCE_DEFAULT),
-    AURORA("aurora", "Aurora", "Geomagnetic storms strong enough for auroras near you", NotificationManager.IMPORTANCE_HIGH),
-    CONDITIONS("conditions", "Clear skies", "Evenings with a clear forecast", NotificationManager.IMPORTANCE_LOW),
+enum class AlertChannel(val id: String, @StringRes val labelRes: Int, @StringRes val descriptionRes: Int, val importance: Int) {
+    PASSES("passes", R.string.alert_channel_passes, R.string.alert_channel_passes_desc, NotificationManager.IMPORTANCE_HIGH),
+    METEORS("meteors", R.string.alert_channel_meteors, R.string.alert_channel_meteors_desc, NotificationManager.IMPORTANCE_DEFAULT),
+    MOON("moon", R.string.alert_channel_moon, R.string.alert_channel_moon_desc, NotificationManager.IMPORTANCE_LOW),
+    PLANETS("planets", R.string.alert_channel_planets, R.string.alert_channel_planets_desc, NotificationManager.IMPORTANCE_DEFAULT),
+    AURORA("aurora", R.string.alert_channel_aurora, R.string.alert_channel_aurora_desc, NotificationManager.IMPORTANCE_HIGH),
+    CONDITIONS("conditions", R.string.alert_channel_conditions, R.string.alert_channel_conditions_desc, NotificationManager.IMPORTANCE_LOW),
 }
 
 data class AlertSettings(
@@ -97,7 +99,9 @@ object Alerts {
     fun createChannels(context: Context) {
         val nm = context.getSystemService(NotificationManager::class.java)
         for (c in AlertChannel.entries) {
-            nm.createNotificationChannel(NotificationChannel(c.id, c.label, c.importance).apply { description = c.description })
+            nm.createNotificationChannel(
+                NotificationChannel(c.id, context.getString(c.labelRes), c.importance).apply { description = context.getString(c.descriptionRes) },
+            )
         }
     }
 
@@ -204,14 +208,16 @@ class PlannerWorker(context: Context, params: WorkerParameters) : CoroutineWorke
         val p = dev.vis.cosmos.ui.tonight.PhotoPlanner.compute(noon, observer)
         val dark = p.moonlessDark
         if (dark.start == null || dark.end == null || dark.end - dark.start < 90 * 60_000L) return null
-        val fmt = java.time.format.DateTimeFormatter.ofPattern(if (android.text.format.DateFormat.is24HourFormat(applicationContext)) "HH:mm" else "h:mm a")
-        fun c(t: Long) = fmt.format(java.time.Instant.ofEpochMilli(t).atZone(zone))
+        val ctx = applicationContext
+        fun c(t: Long) = Fmt.clock(ctx, t)
         val core = p.milkyWayCore
-        val coreText = if (core.start != null && core.end != null) " The Milky Way core is up ${c(core.start)}–${c(core.end)}." else ""
+        val length = Fmt.duration(dark.end - dark.start)
+        val text = if (core.start != null && core.end != null) ctx.getString(R.string.alert_dark_text_core, length, c(core.start), c(core.end))
+        else ctx.getString(R.string.alert_dark_text, length)
         return SkyEvent(
             "dark-$day", at, AlertChannel.CONDITIONS,
-            "Dark sky tonight ${c(dark.start)}–${c(dark.end)}",
-            "Full darkness with no Moon for ${(dark.end - dark.start) / 3600_000}h ${((dark.end - dark.start) / 60_000) % 60}m.$coreText",
+            ctx.getString(R.string.alert_dark_title, c(dark.start), c(dark.end)),
+            text,
         )
     }
 
@@ -229,9 +235,8 @@ class PlannerWorker(context: Context, params: WorkerParameters) : CoroutineWorke
             id = "aurora-$slot",
             notifyAt = now,
             channel = AlertChannel.AURORA,
-            title = "Aurora possible tonight (Kp ${"%.1f".format(kp)})",
-            text = if (abs(observer.latitude) >= edge + 2) "A geomagnetic storm is under way. Look toward the pole once it is dark, away from city lights."
-            else "Strong activity: the aurora may show low on the poleward horizon. Find a dark spot with a clear view.",
+            title = ctx.getString(R.string.alert_aurora_title, Fmt.decimal(kp, 1)),
+            text = ctx.getString(if (abs(observer.latitude) >= edge + 2) R.string.alert_aurora_storm else R.string.alert_aurora_low),
         )
     }
 

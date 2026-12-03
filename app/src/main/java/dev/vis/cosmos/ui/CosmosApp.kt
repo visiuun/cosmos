@@ -34,7 +34,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.res.stringResource
+import dev.vis.cosmos.R
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -58,13 +61,13 @@ import dev.vis.cosmos.ui.theme.nightVisionFilter
 import dev.vis.cosmos.ui.tonight.TonightScreen
 import kotlinx.coroutines.launch
 
-private data class NavItem(val dest: Destination, val label: String, val icon: dev.vis.cosmos.ui.theme.SymbolGlyph)
+private data class NavItem(val dest: Destination, @androidx.annotation.StringRes val label: Int, val icon: dev.vis.cosmos.ui.theme.SymbolGlyph)
 
 private val NAV = listOf(
-    NavItem(Destination.SKY, "Sky", Symbols.ViewInAr),
-    NavItem(Destination.EARTH, "Earth", Symbols.Public),
-    NavItem(Destination.PLANETS, "Planets", Symbols.Planet),
-    NavItem(Destination.TONIGHT, "Tonight", Symbols.MoonStars),
+    NavItem(Destination.SKY, R.string.nav_sky, Symbols.ViewInAr),
+    NavItem(Destination.EARTH, R.string.nav_earth, Symbols.Public),
+    NavItem(Destination.PLANETS, R.string.nav_planets, Symbols.Planet),
+    NavItem(Destination.TONIGHT, R.string.nav_tonight, Symbols.MoonStars),
 )
 
 /** Root of the UI: theme, adaptive navigation (bar on phones, rail on tablets) and the four destinations. */
@@ -124,7 +127,7 @@ fun CosmosApp(vm: AppViewModel = viewModel(factory = AppViewModel.Factory)) {
                         }
                     }
                     PillNav(
-                        NAV.map { item -> PillNavItem(item.label, item.icon, destination == item.dest) { vm.navigate(item.dest) } },
+                        NAV.map { item -> PillNavItem(stringResource(item.label), item.icon, destination == item.dest) { vm.navigate(item.dest) } },
                         Modifier.align(Alignment.BottomCenter).padding(bottom = navBottom + 12.dp),
                     )
                 }
@@ -143,15 +146,15 @@ internal fun DataSection(vm: AppViewModel, modifier: Modifier) {
     var message by remember { mutableStateOf<String?>(null) }
     val context = LocalContext.current
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { vm.container.location.start() }
-    TileCard(modifier, title = "Location and data", icon = Symbols.Dns) {
+    TileCard(modifier, title = stringResource(R.string.loc_title), icon = Symbols.Dns) {
         TileRow {
             TelemetryTile(
-                "Observing from", loc.placeName ?: "${Fmt.decimal(loc.observer.latitude, 2)}°, ${Fmt.decimal(loc.observer.longitude, 2)}°",
+                stringResource(R.string.loc_observing_from), loc.placeName ?: "${Fmt.decimal(loc.observer.latitude, 2)}°, ${Fmt.decimal(loc.observer.longitude, 2)}°",
                 Modifier.weight(1f), icon = Symbols.LocationOn, size = TelemetrySize.SMALL,
                 supporting = when (loc.source) {
-                    LocationSource.DEVICE -> "From this device"
-                    LocationSource.SAVED -> "Last known position"
-                    LocationSource.DEFAULT -> "Default: allow location to use yours"
+                    LocationSource.DEVICE -> stringResource(R.string.loc_source_device)
+                    LocationSource.SAVED -> stringResource(R.string.loc_source_saved)
+                    LocationSource.DEFAULT -> stringResource(R.string.loc_source_default)
                 },
             )
         }
@@ -164,8 +167,8 @@ internal fun DataSection(vm: AppViewModel, modifier: Modifier) {
                     acc?.let { "±${Fmt.integer(it.toInt())} m" },
                     when (loc.provider) {
                         "gps" -> "GPS"
-                        "network" -> "network"
-                        "fused" -> "fused"
+                        "network" -> stringResource(R.string.loc_provider_network)
+                        "fused" -> stringResource(R.string.loc_provider_fused)
                         else -> loc.provider
                     },
                 ).joinToString(" · "),
@@ -175,42 +178,43 @@ internal fun DataSection(vm: AppViewModel, modifier: Modifier) {
         }
         if (vm.container.location.hasPermission()) {
             if (fixing) {
-                CosmicLoading("Getting a GPS fix")
+                CosmicLoading(stringResource(R.string.loc_getting_fix))
             } else {
                 FilledTonalButton(onClick = { vm.container.location.requestFix() }, modifier = Modifier.padding(8.dp)) {
-                    Text(if (vm.container.location.gpsEnabled()) "Locate me with GPS" else "Locate me")
+                    Text(stringResource(if (vm.container.location.gpsEnabled()) R.string.loc_locate_gps else R.string.loc_locate))
                 }
             }
             if (vm.container.location.hasGps() && !vm.container.location.gpsEnabled()) {
-                Text("Location is off in Android settings, so only a rough position is available.", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(horizontal = 8.dp))
+                Text(stringResource(R.string.loc_gps_off), style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(horizontal = 8.dp))
             }
         }
         if (!vm.container.location.hasPermission()) {
             Button(
                 onClick = { permission.launch(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION)) },
                 modifier = Modifier.padding(8.dp),
-            ) { Text("Use my location") }
+            ) { Text(stringResource(R.string.perm_use_location)) }
         }
         val newest = sats.maxOfOrNull { it.tle.epochMillis }
+        val resources = LocalResources.current
         TileRow {
-            TelemetryTile("Satellites", Fmt.integer(sats.size), Modifier.weight(1f), icon = Symbols.SatelliteAlt, size = TelemetrySize.SMALL,
-                supporting = newest?.let { "Elements from ${Fmt.relative(it, System.currentTimeMillis())}" })
-            TelemetryTile("Catalog", "9,982 stars", Modifier.weight(1f), icon = Symbols.Star, size = TelemetrySize.SMALL, supporting = "88 constellations, 360 deep-sky objects")
+            TelemetryTile(stringResource(R.string.loc_satellites), Fmt.integer(sats.size), Modifier.weight(1f), icon = Symbols.SatelliteAlt, size = TelemetrySize.SMALL,
+                supporting = newest?.let { stringResource(R.string.loc_elements_from, Fmt.relative(it, System.currentTimeMillis())) })
+            TelemetryTile(stringResource(R.string.loc_catalog), stringResource(R.string.loc_catalog_stars, Fmt.integer(9982)), Modifier.weight(1f), icon = Symbols.Star, size = TelemetrySize.SMALL, supporting = stringResource(R.string.loc_catalog_contents))
         }
         if (refreshing) {
-            CosmicLoading("Downloading orbits from CelesTrak")
+            CosmicLoading(stringResource(R.string.loc_downloading_orbits))
         } else {
             FilledTonalButton(
                 onClick = {
                     refreshing = true
                     scope.launch {
                         val ok = vm.refreshSatellites()
-                        message = if (ok) "Orbits updated." else "Could not reach CelesTrak. Try again later; the saved orbits still work."
+                        message = resources.getString(if (ok) R.string.loc_orbits_updated else R.string.loc_orbits_failed)
                         refreshing = false
                     }
                 },
                 modifier = Modifier.padding(8.dp),
-            ) { Text("Update satellite orbits") }
+            ) { Text(stringResource(R.string.loc_update_orbits)) }
         }
         message?.let { Text(it, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(horizontal = 8.dp)) }
     }
@@ -221,16 +225,16 @@ internal fun UpdatesCard(vm: AppViewModel, modifier: Modifier) {
     val context = LocalContext.current
     val state by vm.updates.state.collectAsStateWithLifecycle()
     var auto by remember { mutableStateOf(dev.vis.cosmos.data.update.Updater.autoCheck(context)) }
-    TileCard(modifier, title = "Updates", icon = Symbols.Update) {
+    TileCard(modifier, title = stringResource(R.string.update_title), icon = Symbols.Update) {
         SwitchTile(
-            "Check for updates", "Looks at this app's GitHub releases when it starts, at most every 6 hours",
+            stringResource(R.string.update_auto), stringResource(R.string.update_auto_desc),
             auto, { auto = it; dev.vis.cosmos.data.update.Updater.setAutoCheck(context, it) }, icon = Symbols.Update,
         )
-        Text("Version ${dev.vis.cosmos.data.update.Updater.currentVersion}", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp))
+        Text(stringResource(R.string.update_version, dev.vis.cosmos.data.update.Updater.currentVersion), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp))
         if (state.checking) {
-            CosmicLoading("Checking GitHub")
+            CosmicLoading(stringResource(R.string.update_checking))
         } else {
-            FilledTonalButton(onClick = { vm.updates.check(manual = true) }, modifier = Modifier.padding(8.dp)) { Text("Check now") }
+            FilledTonalButton(onClick = { vm.updates.check(manual = true) }, modifier = Modifier.padding(8.dp)) { Text(stringResource(R.string.update_check_now)) }
         }
         state.message?.let { Text(it, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(horizontal = 8.dp)) }
         @Suppress("UNUSED_VARIABLE") val c = context

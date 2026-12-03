@@ -1,5 +1,6 @@
 package dev.vis.cosmos.ui.theme
 
+import androidx.annotation.StringRes
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.toPath
 import androidx.compose.runtime.Composable
@@ -17,18 +18,46 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.graphics.shapes.Morph
 import androidx.graphics.shapes.RoundedPolygon
+import dev.vis.cosmos.R
 import dev.vis.cosmos.domain.model.CelestialAccent
 
 /** The 35 shapes of the Material 3 Expressive shape library, by name. */
-enum class CosmosShape(val label: String) {
-    CIRCLE("Circle"), SQUARE("Square"), SLANTED("Slanted"), ARCH("Arch"), FAN("Fan"), ARROW("Arrow"),
-    SEMI_CIRCLE("Semicircle"), OVAL("Oval"), PILL("Pill"), TRIANGLE("Triangle"), DIAMOND("Diamond"),
-    CLAM_SHELL("Clamshell"), PENTAGON("Pentagon"), GEM("Gem"), SUNNY("Sunny"), VERY_SUNNY("Very sunny"),
-    COOKIE_4("4-sided cookie"), COOKIE_6("6-sided cookie"), COOKIE_7("7-sided cookie"), COOKIE_9("9-sided cookie"),
-    COOKIE_12("12-sided cookie"), GHOSTISH("Ghost-ish"), CLOVER_4("4-leaf clover"), CLOVER_8("8-leaf clover"),
-    BURST("Burst"), SOFT_BURST("Soft burst"), BOOM("Boom"), SOFT_BOOM("Soft boom"), FLOWER("Flower"),
-    PUFFY("Puffy"), PUFFY_DIAMOND("Puffy diamond"), PIXEL_CIRCLE("Pixel circle"), PIXEL_TRIANGLE("Pixel triangle"),
-    BUN("Bun"), HEART("Heart");
+enum class CosmosShape(@StringRes val label: Int) {
+    CIRCLE(R.string.theme_x_shape_circle),
+    SQUARE(R.string.theme_x_shape_square),
+    SLANTED(R.string.theme_x_shape_slanted),
+    ARCH(R.string.theme_x_shape_arch),
+    FAN(R.string.theme_x_shape_fan),
+    ARROW(R.string.theme_x_shape_arrow),
+    SEMI_CIRCLE(R.string.theme_x_shape_semi_circle),
+    OVAL(R.string.theme_x_shape_oval),
+    PILL(R.string.theme_x_shape_pill),
+    TRIANGLE(R.string.theme_x_shape_triangle),
+    DIAMOND(R.string.theme_x_shape_diamond),
+    CLAM_SHELL(R.string.theme_x_shape_clam_shell),
+    PENTAGON(R.string.theme_x_shape_pentagon),
+    GEM(R.string.theme_x_shape_gem),
+    SUNNY(R.string.theme_x_shape_sunny),
+    VERY_SUNNY(R.string.theme_x_shape_very_sunny),
+    COOKIE_4(R.string.theme_x_shape_cookie_4),
+    COOKIE_6(R.string.theme_x_shape_cookie_6),
+    COOKIE_7(R.string.theme_x_shape_cookie_7),
+    COOKIE_9(R.string.theme_x_shape_cookie_9),
+    COOKIE_12(R.string.theme_x_shape_cookie_12),
+    GHOSTISH(R.string.theme_x_shape_ghostish),
+    CLOVER_4(R.string.theme_x_shape_clover_4),
+    CLOVER_8(R.string.theme_x_shape_clover_8),
+    BURST(R.string.theme_x_shape_burst),
+    SOFT_BURST(R.string.theme_x_shape_soft_burst),
+    BOOM(R.string.theme_x_shape_boom),
+    SOFT_BOOM(R.string.theme_x_shape_soft_boom),
+    FLOWER(R.string.theme_x_shape_flower),
+    PUFFY(R.string.theme_x_shape_puffy),
+    PUFFY_DIAMOND(R.string.theme_x_shape_puffy_diamond),
+    PIXEL_CIRCLE(R.string.theme_x_shape_pixel_circle),
+    PIXEL_TRIANGLE(R.string.theme_x_shape_pixel_triangle),
+    BUN(R.string.theme_x_shape_bun),
+    HEART(R.string.theme_x_shape_heart);
 
     /** The polygon, normalized to the unit square. Created once by the Material library and shared. */
     val polygon: RoundedPolygon

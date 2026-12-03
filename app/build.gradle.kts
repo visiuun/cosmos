@@ -25,8 +25,8 @@ android {
         // 26: variable-font axes (Google Sans Flex, Material Symbols) and OpenGL ES 3.x on every device.
         minSdk = 26
         targetSdk = 36
-        versionCode = 11
-        versionName = "1.0.1"
+        versionCode = 12
+        versionName = "1.1.0"
     }
 
     signingConfigs {
@@ -55,6 +55,13 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    // Follow the system language, and list the translations in Android 13+'s per-app language setting.
+    // Library translations for other languages are left out so the app never shows half-translated screens.
+    androidResources {
+        generateLocaleConfig = true
+        localeFilters += listOf("en", "es")
     }
 
     buildFeatures {

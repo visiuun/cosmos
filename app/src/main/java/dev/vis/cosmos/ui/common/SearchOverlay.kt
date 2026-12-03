@@ -41,9 +41,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import dev.vis.cosmos.R
 import dev.vis.cosmos.astro.Body
 import dev.vis.cosmos.ui.target.Target
 import dev.vis.cosmos.ui.target.TargetResolver
@@ -65,8 +68,6 @@ fun Target.icon(): SymbolGlyph = when (this) {
     is Target.Sat -> Symbols.SatelliteAlt
 }
 
-private val SUGGESTIONS = listOf("Moon", "Jupiter", "Saturn", "Mars", "Venus", "ISS", "Orion", "Sirius", "Andromeda", "Pleiades", "Polaris", "Hubble")
-
 /** Full-screen search over everything in the app's catalogs. */
 @Composable
 fun SearchOverlay(resolver: TargetResolver?, onSelect: (Target) -> Unit, onDismiss: () -> Unit) {
@@ -82,17 +83,17 @@ fun SearchOverlay(resolver: TargetResolver?, onSelect: (Target) -> Unit, onDismi
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp),
             ) {
-                IconButton(onClick = onDismiss) { Symbol(Symbols.ArrowBack, contentDescription = "Close search") }
+                IconButton(onClick = onDismiss) { Symbol(Symbols.ArrowBack, contentDescription = stringResource(R.string.search_close)) }
                 TextField(
                     value = query,
                     onValueChange = { query = it },
                     modifier = Modifier.weight(1f).focusRequester(focus),
-                    placeholder = { Text("Stars, planets, satellites…") },
+                    placeholder = { Text(stringResource(R.string.search_placeholder)) },
                     singleLine = true,
                     shape = CircleShape,
                     leadingIcon = { Symbol(Symbols.Search, contentDescription = null) },
                     trailingIcon = if (query.isNotEmpty()) {
-                        { IconButton(onClick = { query = "" }) { Symbol(Symbols.Close, contentDescription = "Clear") } }
+                        { IconButton(onClick = { query = "" }) { Symbol(Symbols.Close, contentDescription = stringResource(R.string.search_clear)) } }
                     } else null,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                     colors = TextFieldDefaults.colors(
@@ -105,7 +106,7 @@ fun SearchOverlay(resolver: TargetResolver?, onSelect: (Target) -> Unit, onDismi
             }
             if (query.isBlank()) {
                 Text(
-                    "Try",
+                    stringResource(R.string.search_try),
                     style = MaterialTheme.typography.labelLargeEmphasized,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(start = 24.dp, top = 8.dp, bottom = 8.dp),
@@ -115,7 +116,7 @@ fun SearchOverlay(resolver: TargetResolver?, onSelect: (Target) -> Unit, onDismi
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    SUGGESTIONS.forEach { s ->
+                    stringArrayResource(R.array.search_suggestions).forEach { s ->
                         Surface(
                             onClick = { query = s },
                             shape = CircleShape,
@@ -127,7 +128,7 @@ fun SearchOverlay(resolver: TargetResolver?, onSelect: (Target) -> Unit, onDismi
             } else if (results.isEmpty()) {
                 Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) {
                     Text(
-                        if (resolver == null) "Loading catalogs…" else "Nothing matches “$query”",
+                        if (resolver == null) stringResource(R.string.search_loading) else stringResource(R.string.search_no_results, query),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

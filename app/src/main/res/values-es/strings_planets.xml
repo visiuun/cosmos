@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Cuerpos (astro/SolarSystem.kt) -->
+    <string name="body_sun">Sol</string>
+    <string name="body_mercury">Mercurio</string>
+    <string name="body_venus">Venus</string>
+    <string name="body_earth">Tierra</string>
+    <string name="body_moon">Luna</string>
+    <string name="body_mars">Marte</string>
+    <string name="body_jupiter">Júpiter</string>
+    <string name="body_saturn">Saturno</string>
+    <string name="body_uranus">Urano</string>
+    <string name="body_neptune">Neptuno</string>
+    <string name="body_pluto">Plutón</string>
+
+    <string name="body_kind_star">Estrella</string>
+    <string name="body_kind_planet">Planeta</string>
+    <string name="body_kind_moon">Luna</string>
+    <string name="body_kind_dwarf_planet">Planeta enano</string>
+
+    <string name="body_blurb_sun" formatted="false">Una estrella de secuencia principal de tipo G que concentra el 99,86 % de la masa del sistema solar. Su luz tarda 8 minutos y 20 segundos en llegar a la Tierra.</string>
+    <string name="body_blurb_mercury">El planeta más pequeño y el más cercano al Sol. Tres de sus días duran lo mismo que dos de sus años.</string>
+    <string name="body_blurb_venus">El planeta más caliente, envuelto en nubes de ácido sulfúrico. Gira al revés, así que allí el Sol sale por el oeste.</string>
+    <string name="body_blurb_earth">Nuestro hogar. El único mundo conocido con agua líquida en la superficie y con vida.</string>
+    <string name="body_blurb_moon">El único satélite natural de la Tierra. Siempre nos muestra la misma cara y se aleja 3,8 cm cada año.</string>
+    <string name="body_blurb_mars">El planeta rojo, hogar del Olympus Mons, el volcán más alto del sistema solar, con unos 22 km.</string>
+    <string name="body_blurb_jupiter">El planeta más grande. Su Gran Mancha Roja es una tormenta más ancha que la Tierra que dura desde hace siglos.</string>
+    <string name="body_blurb_saturn">Sus anillos son sobre todo hielo de agua: cientos de miles de kilómetros de ancho, pero a menudo solo decenas de metros de grosor.</string>
+    <string name="body_blurb_uranus">Un gigante de hielo que gira alrededor del Sol tumbado de lado, con una inclinación de casi 98 grados.</string>
+    <string name="body_blurb_neptune">El mundo más ventoso: sus tormentas alcanzan los 2000 km/h. Se descubrió con las matemáticas antes de que nadie lo viera.</string>
+    <string name="body_blurb_pluto">Un planeta enano del cinturón de Kuiper con un glaciar de nitrógeno en forma de corazón, Tombaugh Regio.</string>
+
+    <string name="body_phase_new">Luna nueva</string>
+    <string name="body_phase_waxing_crescent">Creciente</string>
+    <string name="body_phase_first_quarter">Cuarto creciente</string>
+    <string name="body_phase_waxing_gibbous">Gibosa creciente</string>
+    <string name="body_phase_full">Luna llena</string>
+    <string name="body_phase_waning_gibbous">Gibosa menguante</string>
+    <string name="body_phase_last_quarter">Cuarto menguante</string>
+    <string name="body_phase_waning_crescent">Menguante</string>
+
+    <string name="body_io">Ío</string>
+    <string name="body_europa">Europa</string>
+    <string name="body_ganymede">Ganímedes</string>
+    <string name="body_callisto">Calisto</string>
+
+    <!-- Satélites (data/satellites/Satellites.kt) -->
+    <string name="sat_cat_station">Estaciones espaciales</string>
+    <string name="sat_cat_starlink">Starlink</string>
+    <string name="sat_cat_oneweb">OneWeb</string>
+    <string name="sat_cat_navigation">Navegación</string>
+    <string name="sat_cat_weather">Meteorología</string>
+    <string name="sat_cat_science">Ciencia</string>
+    <string name="sat_cat_comms">Comunicaciones</string>
+    <string name="sat_cat_other">Otros</string>
+    <string name="sat_name_iss">Estación Espacial Internacional</string>
+    <string name="sat_name_hubble">Telescopio espacial Hubble</string>
+
+    <!-- Pantalla de planetas -->
+    <string name="planets_overview">Vista general</string>
+    <string name="planets_from_earth">A %s de la Tierra</string>
+    <string name="planets_you_are_here">Estás aquí</string>
+    <string name="planets_details">Detalles</string>
+
+    <!-- Pantalla de la Tierra -->
+    <string name="earth_search">Buscar</string>
+    <string name="earth_tracked">%s en seguimiento</string>
+    <string name="earth_all">Todos</string>
+    <string name="earth_category_count">%1$s · %2$s</string>
+    <string name="earth_center_on_me">Centrar en mi ubicación</string>
+    <string name="earth_sat_line">%1$s km de altura · %2$s km/h · %3$s %4$s</string>
+    <string name="earth_lat_n">%s°N</string>
+    <string name="earth_lat_s">%s°S</string>
+    <string name="earth_lon_e">%s°E</string>
+    <string name="earth_lon_w">%s°O</string>
+    <string name="earth_stop_following">Dejar de seguir</string>
+    <string name="earth_follow">Seguir</string>
+    <string name="earth_find_in_sky">Buscar en el cielo</string>
+    <string name="earth_you">Tú</string>
+
+    <!-- Componentes compartidos -->
+    <string name="comp_settings">Ajustes</string>
+</resources>

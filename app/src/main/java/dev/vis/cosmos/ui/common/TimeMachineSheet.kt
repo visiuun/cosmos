@@ -37,7 +37,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import dev.vis.cosmos.R
 import dev.vis.cosmos.astro.Body
 import dev.vis.cosmos.astro.Ephemeris
 import dev.vis.cosmos.astro.Observer
@@ -92,20 +94,22 @@ fun TimeMachineSheet(clock: SimClock, observer: Observer, onDismiss: () -> Unit)
             Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).navigationBarsPadding().padding(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text("Time machine", style = MaterialTheme.typography.headlineSmallEmphasized)
+            Text(stringResource(R.string.time_machine), style = MaterialTheme.typography.headlineSmallEmphasized)
             Text(
-                Fmt.date(now) + ", " + Fmt.clock(context, now),
+                stringResource(R.string.fmt_day_time, Fmt.date(now), Fmt.clock(context, now)),
                 style = CosmosTheme.telemetry.small,
                 color = MaterialTheme.colorScheme.primary,
             )
             val diff = now - System.currentTimeMillis()
             Text(
-                if (abs(diff) < 60_000) "Now" else if (diff > 0) "${Fmt.duration(diff)} in the future" else "${Fmt.duration(-diff)} in the past",
+                if (abs(diff) < 60_000) stringResource(R.string.time_now)
+                else if (diff > 0) stringResource(R.string.time_in_future, Fmt.duration(diff))
+                else stringResource(R.string.time_in_past, Fmt.duration(-diff)),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
-            ControlLabel("Drag to travel up to two days")
+            ControlLabel(stringResource(R.string.time_drag_hint))
             Slider(
                 value = scrub,
                 onValueChange = { v ->
@@ -117,43 +121,54 @@ fun TimeMachineSheet(clock: SimClock, observer: Observer, onDismiss: () -> Unit)
                 valueRange = -48f..48f,
             )
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text("−2 days", style = MaterialTheme.typography.labelSmall)
-                Text("${if (scrub >= 0) "+" else "−"}${Fmt.decimal(abs(scrub).toDouble(), 1)} h", style = MaterialTheme.typography.labelSmall)
-                Text("+2 days", style = MaterialTheme.typography.labelSmall)
+                Text(stringResource(R.string.time_minus_two_days), style = MaterialTheme.typography.labelSmall)
+                Text((if (scrub >= 0) "+" else "−") + stringResource(R.string.fmt_hours_short, Fmt.decimal(abs(scrub).toDouble(), 1)), style = MaterialTheme.typography.labelSmall)
+                Text(stringResource(R.string.time_plus_two_days), style = MaterialTheme.typography.labelSmall)
             }
 
-            ControlLabel("Jump to")
+            ControlLabel(stringResource(R.string.time_jump_to))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 val today = Instant.ofEpochMilli(now).atZone(zone).toLocalDate()
-                Chip("Now") { clock.resetToNow(); base = System.currentTimeMillis(); scrub = 0f }
-                Chip("Tonight 22:00") { jump(today.atTime(22, 0).atZone(zone).toInstant().toEpochMilli()) }
-                Chip("Sunset") {
+                val tonight = today.atTime(22, 0).atZone(zone).toInstant().toEpochMilli()
+                Chip(stringResource(R.string.time_now)) { clock.resetToNow(); base = System.currentTimeMillis(); scrub = 0f }
+                Chip(stringResource(R.string.time_tonight, Fmt.clock(context, tonight))) { jump(tonight) }
+                Chip(stringResource(R.string.time_sunset)) {
                     RiseSet.forBody(Body.SUN, now - 2 * HOUR, observer).set?.let(::jump)
                 }
-                Chip("Sunrise") {
+                Chip(stringResource(R.string.time_sunrise)) {
                     RiseSet.forBody(Body.SUN, now, observer).rise?.let(::jump)
                 }
-                Chip("Full moon") { jump(Ephemeris.nextMoonPhase(now, 0.5)) }
-                Chip("New moon") { jump(Ephemeris.nextMoonPhase(now, 0.0)) }
-                Chip("−1 h") { jump(now - HOUR) }
-                Chip("+1 h") { jump(now + HOUR) }
-                Chip("−1 day") { jump(now - DAY) }
-                Chip("+1 day") { jump(now + DAY) }
-                Chip("−1 year") { jump(now - 365 * DAY - DAY / 4) }
-                Chip("+1 year") { jump(now + 365 * DAY + DAY / 4) }
+                Chip(stringResource(R.string.time_full_moon)) { jump(Ephemeris.nextMoonPhase(now, 0.5)) }
+                Chip(stringResource(R.string.time_new_moon)) { jump(Ephemeris.nextMoonPhase(now, 0.0)) }
+                Chip(stringResource(R.string.time_minus_hour)) { jump(now - HOUR) }
+                Chip(stringResource(R.string.time_plus_hour)) { jump(now + HOUR) }
+                Chip(stringResource(R.string.time_minus_day)) { jump(now - DAY) }
+                Chip(stringResource(R.string.time_plus_day)) { jump(now + DAY) }
+                Chip(stringResource(R.string.time_minus_year)) { jump(now - 365 * DAY - DAY / 4) }
+                Chip(stringResource(R.string.time_plus_year)) { jump(now + 365 * DAY + DAY / 4) }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilledTonalButton(onClick = { showDate = true }) { Text("Pick a date") }
-                FilledTonalButton(onClick = { showTime = true }) { Text("Pick a time") }
+                FilledTonalButton(onClick = { showDate = true }) { Text(stringResource(R.string.time_pick_date)) }
+                FilledTonalButton(onClick = { showTime = true }) { Text(stringResource(R.string.time_pick_time)) }
             }
 
-            ControlLabel("Speed")
+            ControlLabel(stringResource(R.string.time_speed))
             val speeds = listOf(0.0, 1.0, 60.0, 3600.0, 86_400.0)
             ConnectedChoice(
                 options = speeds,
                 selected = speeds.minByOrNull { abs(it - state.rate) } ?: 1.0,
                 onSelect = { r -> clock.setRate(r) },
-                label = { when (it) { 0.0 -> "Pause"; 1.0 -> "Real"; 60.0 -> "1 min/s"; 3600.0 -> "1 h/s"; else -> "1 day/s" } },
+                label = {
+                    stringResource(
+                        when (it) {
+                            0.0 -> R.string.time_speed_pause
+                            1.0 -> R.string.time_speed_real
+                            60.0 -> R.string.time_speed_minute
+                            3600.0 -> R.string.time_speed_hour
+                            else -> R.string.time_speed_day
+                        },
+                    )
+                },
             )
             Spacer(Modifier.width(1.dp))
         }
@@ -171,9 +186,9 @@ fun TimeMachineSheet(clock: SimClock, observer: Observer, onDismiss: () -> Unit)
                         jump(date.atTime(current.toLocalTime()).atZone(zone).toInstant().toEpochMilli())
                     }
                     showDate = false
-                }) { Text("Go") }
+                }) { Text(stringResource(R.string.time_go)) }
             },
-            dismissButton = { TextButton(onClick = { showDate = false }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { showDate = false }) { Text(stringResource(R.string.time_cancel)) } },
         ) { DatePicker(picker) }
     }
     if (showTime) {
@@ -181,16 +196,16 @@ fun TimeMachineSheet(clock: SimClock, observer: Observer, onDismiss: () -> Unit)
         val picker = rememberTimePickerState(current.hour, current.minute, android.text.format.DateFormat.is24HourFormat(context))
         AlertDialog(
             onDismissRequest = { showTime = false },
-            title = { Text("Pick a time") },
+            title = { Text(stringResource(R.string.time_pick_time)) },
             text = { TimeInput(picker) },
             confirmButton = {
                 TextButton(onClick = {
                     val d: LocalDate = current.toLocalDate()
                     jump(d.atTime(picker.hour, picker.minute).atZone(zone).toInstant().toEpochMilli())
                     showTime = false
-                }) { Text("Go") }
+                }) { Text(stringResource(R.string.time_go)) }
             },
-            dismissButton = { TextButton(onClick = { showTime = false }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { showTime = false }) { Text(stringResource(R.string.time_cancel)) } },
         )
     }
 }

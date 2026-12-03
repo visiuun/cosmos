@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tonight screen (ui/tonight/TonightScreen.kt) -->
+    <string name="tonight_title">Tonight</string>
+    <string name="tonight_refresh_conditions">Refresh conditions</string>
+    <string name="tonight_settings">Settings</string>
+    <string name="tonight_location_title">Where are you?</string>
+    <string name="tonight_location_body">Showing the sky over Greenwich, London. Share your location to see your own sky. It stays on this phone; weather lookups use it rounded to about 1 km.</string>
+    <string name="tonight_location_action">Use my location</string>
+    <string name="tonight_loading">Working out tonight\'s sky</string>
+    <string name="tonight_planets_title">Planets tonight</string>
+    <string name="tonight_planets_none">No planets are well placed tonight.</string>
+    <!-- %1$s clock time, %2$d altitude in degrees, %3$s compass point -->
+    <string name="tonight_planet_best">Best %1$s · %2$d° high in the %3$s</string>
+    <string name="tonight_planet_best_binoculars">Best %1$s · %2$d° high in the %3$s · binoculars</string>
+    <!-- Magnitude, %s is a formatted number -->
+    <string name="tonight_mag">mag %s</string>
+    <string name="tonight_percent">%1$d%%</string>
+    <string name="tonight_passes_title">Satellites to spot</string>
+    <string name="tonight_passes_loading">Predicting passes</string>
+    <string name="tonight_passes_none">No bright passes in the next 24 hours.</string>
+    <string name="tonight_dso_title">Deep-sky highlights</string>
+    <!-- %1$s object type, %2$s clock time, %3$d altitude, %4$s compass point -->
+    <string name="tonight_dso_supporting">%1$s · best %2$s, %3$d° in the %4$s</string>
+    <string name="tonight_credits">Weather by Open-Meteo (CC BY 4.0). Aurora index by NOAA SWPC. Orbits from CelesTrak. Place names © OpenStreetMap contributors.</string>
+    <string name="tonight_darkness">Darkness</string>
+    <string name="tonight_sunset">Sunset</string>
+    <string name="tonight_sunrise">Sunrise</string>
+    <string name="tonight_truly_dark">Truly dark</string>
+    <string name="tonight_no_full_dark">No full darkness</string>
+    <!-- %s is a duration such as "6h 12m" -->
+    <string name="tonight_astro_night">%s of astronomical night</string>
+    <string name="tonight_sun_within_18">The Sun stays within 18° of the horizon</string>
+    <string name="tonight_civil_dusk">Civil dusk</string>
+    <string name="tonight_nautical_dusk">Nautical dusk</string>
+    <string name="tonight_moon">Moon</string>
+    <!-- Spoken: %1$s phase name, %2$d percent -->
+    <string name="tonight_moon_spoken">%1$s, %2$d percent lit</string>
+    <string name="tonight_moon_lit">%1$d%% lit</string>
+    <string name="tonight_moonrise">Moonrise</string>
+    <string name="tonight_moonset">Moonset</string>
+
+    <!-- Observing conditions card -->
+    <string name="cond_title">Observing conditions</string>
+    <string name="cond_offline">Weather is fetched from Open-Meteo when you are online.</string>
+    <string name="cond_clear">Clear: an excellent night</string>
+    <string name="cond_mostly_clear">Mostly clear</string>
+    <string name="cond_partly_cloudy">Partly cloudy: gaps to look through</string>
+    <string name="cond_mostly_cloudy">Mostly cloudy</string>
+    <string name="cond_overcast">Overcast</string>
+    <string name="cond_cloud_by_hour">Cloud cover by hour</string>
+    <string name="cond_clouds">Clouds</string>
+    <string name="cond_humidity">Humidity</string>
+    <string name="cond_dew">Dew likely on optics</string>
+    <string name="cond_wind">Wind</string>
+    <string name="cond_wind_value">%1$d km/h</string>
+    <string name="cond_low">Low</string>
+    <string name="cond_temp_value">%1$d°C</string>
+    <string name="cond_aurora_kp">Aurora Kp</string>
+    <string name="cond_aurora_likely">Likely overhead if dark and clear</string>
+    <string name="cond_aurora_possible">Possible low on the poleward horizon</string>
+    <string name="cond_aurora_unlikely">Unlikely at your latitude</string>
+
+    <!-- Astrophotography (ui/tonight/PhotoPlanner.kt) -->
+    <string name="photo_title">Astrophotography</string>
+    <!-- %s is a clock time -->
+    <string name="photo_until">until %s</string>
+    <string name="photo_golden_hour">Golden hour</string>
+    <string name="photo_blue_hour">Blue hour</string>
+    <string name="photo_dark_no_moon">Dark, no Moon</string>
+    <string name="photo_moon_all_night">The Moon is up all night</string>
+    <string name="photo_best_faint">Best for faint galaxies and nebulae</string>
+    <string name="photo_milky_way_core">Milky Way core</string>
+    <!-- %1$s clock time, %2$d altitude, %3$s compass point -->
+    <string name="photo_core_highest">Highest %1$s, %2$d° in the %3$s</string>
+    <string name="photo_core_none">Not above 10° in full darkness tonight</string>
+    <string name="photo_morning_blue">Morning blue hour</string>
+    <string name="photo_morning_golden">Morning golden</string>
+    <string name="photo_exposure_title">Exposure without star trails</string>
+    <string name="photo_sensor_full_frame">Full frame</string>
+    <string name="photo_sensor_phone">Phone</string>
+    <string name="photo_focal_length">Focal length %1$d mm</string>
+    <string name="photo_focal_length_equiv">Focal length %1$d mm (%2$d mm equivalent)</string>
+    <string name="photo_aperture">Aperture f/%s</string>
+    <string name="photo_npf_rule">NPF rule</string>
+    <string name="photo_500_rule">500 rule</string>
+    <string name="photo_seconds">%s s</string>
+    <string name="photo_npf_supporting">Sharp stars at full resolution</string>
+    <string name="photo_500_supporting">Fine for web-size images</string>
+    <string name="photo_tips">Use a tripod, manual focus on a bright star, ISO 1600–6400. Stars near the celestial pole trail less, those near the equator more.</string>
+
+    <!-- Sky event notifications (data/alerts/SkyEvents.kt) -->
+    <string name="event_iss_name">The ISS</string>
+    <!-- %1$s satellite name, %2$d minutes -->
+    <plurals name="event_pass_title">
+        <item quantity="one">%1$s passes over in %2$d minute</item>
+        <item quantity="other">%1$s passes over in %2$d minutes</item>
+    </plurals>
+    <!-- %1$s compass point, %2$d max altitude, %3$s compass point, %4$d minutes -->
+    <string name="event_pass_text">Rises in the %1$s, %2$d° high at best, sets in the %3$s. Visible for about %4$d min.</string>
+    <string name="event_full_moon_title">Full moon tonight</string>
+    <string name="event_new_moon_title">New moon tonight</string>
+    <string name="event_full_moon_text">The Moon is full: bright enough to wash out faint stars, beautiful through binoculars.</string>
+    <string name="event_new_moon_text">New moon: the darkest skies of the month for galaxies, nebulae and the Milky Way.</string>
+    <string name="event_meteor_moon_bright">A bright Moon (%1$d%% lit) will hide the fainter meteors.</string>
+    <string name="event_meteor_moon_dim">The Moon is only %1$d%% lit: good conditions.</string>
+    <string name="event_meteor_moon">The Moon is %1$d%% lit.</string>
+    <!-- %1$s shower name -->
+    <string name="event_meteor_title">%1$s peak tonight</string>
+    <!-- %1$d meteors per hour, %2$s radiant constellation, %3$s parent body, %4$s Moon note -->
+    <string name="event_meteor_text">Up to %1$d meteors an hour under dark skies, radiating from %2$s (debris of %3$s). Best after midnight. %4$s</string>
+    <string name="event_parent_comet">comet %s</string>
+    <string name="event_parent_asteroid">asteroid %s</string>
+    <string name="event_shower_quadrantids">Quadrantids</string>
+    <string name="event_shower_lyrids">Lyrids</string>
+    <string name="event_shower_eta_aquariids">Eta Aquariids</string>
+    <string name="event_shower_southern_delta_aquariids">Southern Delta Aquariids</string>
+    <string name="event_shower_perseids">Perseids</string>
+    <string name="event_shower_draconids">Draconids</string>
+    <string name="event_shower_orionids">Orionids</string>
+    <string name="event_shower_leonids">Leonids</string>
+    <string name="event_shower_geminids">Geminids</string>
+    <string name="event_shower_ursids">Ursids</string>
+    <string name="event_radiant_bootes">Boötes</string>
+    <string name="event_radiant_lyra">Lyra</string>
+    <string name="event_radiant_aquarius">Aquarius</string>
+    <string name="event_radiant_perseus">Perseus</string>
+    <string name="event_radiant_draco">Draco</string>
+    <string name="event_radiant_orion">Orion</string>
+    <string name="event_radiant_leo">Leo</string>
+    <string name="event_radiant_gemini">Gemini</string>
+    <string name="event_radiant_ursa_minor">Ursa Minor</string>
+    <!-- %1$s and %2$s are bodies -->
+    <string name="event_conj_title">%1$s and %2$s meet</string>
+    <!-- %1$s separation in degrees (formatted), %2$d altitude, %3$s compass point -->
+    <string name="event_conj_text">Only %1$s° apart, %2$d° high in the %3$s. They fit in one binocular view.</string>
+    <string name="event_clear_title">Clear skies tonight</string>
+    <string name="event_clear_text_dark">About %1$d%% cloud after dark. A dark night: good for the Milky Way.</string>
+    <string name="event_clear_text_moon">About %1$d%% cloud after dark. The Moon is %2$d%% lit.</string>
+    <string name="event_elong_title">%1$s at greatest elongation</string>
+    <!-- %1$s planet, %2$d degrees -->
+    <string name="event_elong_text_evening">%1$s is %2$d° from the Sun, as far as it gets: the best time to see it low in the west after sunset.</string>
+    <string name="event_elong_text_morning">%1$s is %2$d° from the Sun, as far as it gets: the best time to see it low in the east before sunrise.</string>
+    <string name="event_opp_title">%1$s at opposition</string>
+    <string name="event_opp_text">%1$s is opposite the Sun: closest and brightest of the year, rising at sunset and up all night.</string>
+
+    <!-- Notification channels and planner alerts (data/alerts/Alerts.kt) -->
+    <string name="alert_channel_passes">Satellite passes</string>
+    <string name="alert_channel_passes_desc">The ISS and bright satellites crossing your sky</string>
+    <string name="alert_channel_meteors">Meteor showers</string>
+    <string name="alert_channel_meteors_desc">The night a meteor shower peaks</string>
+    <string name="alert_channel_moon">Moon phases</string>
+    <string name="alert_channel_moon_desc">Full and new moons</string>
+    <string name="alert_channel_planets">Planets and the Moon</string>
+    <string name="alert_channel_planets_desc">Close approaches you can see</string>
+    <string name="alert_channel_aurora">Aurora</string>
+    <string name="alert_channel_aurora_desc">Geomagnetic storms strong enough for auroras near you</string>
+    <string name="alert_channel_conditions">Clear skies</string>
+    <string name="alert_channel_conditions_desc">Evenings with a clear forecast</string>
+    <!-- %1$s and %2$s are clock times -->
+    <string name="alert_dark_title">Dark sky tonight %1$s–%2$s</string>
+    <!-- %1$s duration -->
+    <string name="alert_dark_text">Full darkness with no Moon for %1$s.</string>
+    <!-- %1$s duration, %2$s and %3$s clock times -->
+    <string name="alert_dark_text_core">Full darkness with no Moon for %1$s. The Milky Way core is up %2$s–%3$s.</string>
+    <!-- %1$s formatted Kp index -->
+    <string name="alert_aurora_title">Aurora possible tonight (Kp %1$s)</string>
+    <string name="alert_aurora_storm">A geomagnetic storm is under way. Look toward the pole once it is dark, away from city lights.</string>
+    <string name="alert_aurora_low">Strong activity: the aurora may show low on the poleward horizon. Find a dark spot with a clear view.</string>
+
+    <!-- Home screen widgets (widget/Widgets.kt) -->
+    <string name="widget_moon_rises">Rises %s</string>
+    <string name="widget_moon_sets">Sets %s</string>
+    <string name="widget_your_sky">Your sky</string>
+    <string name="widget_next_iss">Next ISS pass</string>
+    <string name="widget_none_soon">None soon</string>
+    <!-- %1$d max altitude, %2$s and %3$s compass points -->
+    <string name="widget_pass_sub">%1$d° high · %2$s → %3$s</string>
+    <string name="widget_pass_sub_visible">%1$d° high · %2$s → %3$s · visible</string>
+    <string name="widget_planets_up">Planets up</string>
+    <string name="widget_none">None</string>
+</resources>

@@ -59,10 +59,13 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import dev.vis.cosmos.R
 import dev.vis.cosmos.astro.Coordinates
 import dev.vis.cosmos.astro.RAD
 import dev.vis.cosmos.data.satellites.SatCategory
@@ -177,7 +180,7 @@ fun SkyScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
         val cat = catalog
         if (cat == null) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                dev.vis.cosmos.ui.common.CosmicLoading("Opening the star catalog")
+                dev.vis.cosmos.ui.common.CosmicLoading(stringResource(R.string.sky_loading_catalog))
             }
             return@Box
         }
@@ -235,7 +238,7 @@ fun SkyScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
                     Symbol(Symbols.Search, contentDescription = null)
                     Spacer(Modifier.width(12.dp))
                     Text(
-                        target?.let { resolver?.title(it) } ?: "Search the sky",
+                        target?.let { resolver?.title(it) } ?: stringResource(R.string.sky_search_hint),
                         style = MaterialTheme.typography.bodyLarge,
                         color = if (target != null) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.weight(1f),
@@ -243,8 +246,8 @@ fun SkyScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
                         overflow = TextOverflow.Ellipsis,
                     )
                     if (target != null) {
-                        IconButton(onClick = { showSheet = true }) { Symbol(Symbols.Info, contentDescription = "Details") }
-                        IconButton(onClick = { vm.select(null) }) { Symbol(Symbols.Close, contentDescription = "Clear selection") }
+                        IconButton(onClick = { showSheet = true }) { Symbol(Symbols.Info, contentDescription = stringResource(R.string.sky_details)) }
+                        IconButton(onClick = { vm.select(null) }) { Symbol(Symbols.Close, contentDescription = stringResource(R.string.sky_clear_selection)) }
                     }
                 }
             }
@@ -267,7 +270,7 @@ fun SkyScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)) {
                         Symbol(Symbols.CompassCalibration, contentDescription = null, size = 18.dp)
                         Spacer(Modifier.width(8.dp))
-                        Text("Compass needs calibrating", style = MaterialTheme.typography.labelLarge)
+                        Text(stringResource(R.string.sky_compass_needs_calibrating), style = MaterialTheme.typography.labelLarge)
                     }
                 }
             }
@@ -290,7 +293,7 @@ fun SkyScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 18.dp, vertical = 12.dp)) {
                         Symbol(Symbols.ScreenRotation, contentDescription = null, size = 20.dp)
                         Spacer(Modifier.width(8.dp))
-                        Text("Follow phone", style = MaterialTheme.typography.labelLargeEmphasized)
+                        Text(stringResource(R.string.sky_follow_phone), style = MaterialTheme.typography.labelLargeEmphasized)
                     }
                 }
             }
@@ -314,7 +317,7 @@ fun SkyScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
                 ),
             ) {
                 FilledIconToggleButton(checked = ar, onCheckedChange = { haptics.toggle(it); toggleAr() }, colors = toggleColors, shapes = IconButtonDefaults.toggleableShapes()) {
-                    StatefulSymbol(Symbols.PhotoCamera, active = ar, contentDescription = "Camera (AR)")
+                    StatefulSymbol(Symbols.PhotoCamera, active = ar, contentDescription = stringResource(R.string.sky_camera_ar))
                 }
                 FilledIconToggleButton(
                     checked = starSense,
@@ -325,7 +328,7 @@ fun SkyScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
                     },
                     colors = toggleColors,
                     shapes = IconButtonDefaults.toggleableShapes(),
-                ) { StatefulSymbol(Symbols.CenterFocusStrong, active = starSense, contentDescription = "StarSense: find where you are pointing from the stars") }
+                ) { StatefulSymbol(Symbols.CenterFocusStrong, active = starSense, contentDescription = stringResource(R.string.sky_starsense_desc)) }
                 FilledIconToggleButton(
                     checked = mode == SkyViewMode.SENSOR,
                     enabled = orientation.available && !ar,
@@ -342,16 +345,16 @@ fun SkyScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
                     },
                     colors = toggleColors,
                     shapes = IconButtonDefaults.toggleableShapes(),
-                ) { StatefulSymbol(Symbols.ScreenRotation, active = mode == SkyViewMode.SENSOR, contentDescription = "Follow phone movement") }
+                ) { StatefulSymbol(Symbols.ScreenRotation, active = mode == SkyViewMode.SENSOR, contentDescription = stringResource(R.string.sky_follow_phone_movement)) }
                 FilledIconToggleButton(checked = showLayers, onCheckedChange = { haptics.tick(); showLayers = true }, colors = toggleColors, shapes = IconButtonDefaults.toggleableShapes()) {
-                    StatefulSymbol(Symbols.Layers, active = showLayers, contentDescription = "Layers")
+                    StatefulSymbol(Symbols.Layers, active = showLayers, contentDescription = stringResource(R.string.sky_layers))
                 }
                 FilledIconToggleButton(
                     checked = appearance.nightVision,
                     onCheckedChange = { on -> haptics.toggle(on); vm.updateAppearance { it.copy(nightVision = on) } },
                     colors = toggleColors,
                     shapes = IconButtonDefaults.toggleableShapes(),
-                ) { StatefulSymbol(Symbols.NightSightAuto, active = appearance.nightVision, contentDescription = "Night vision") }
+                ) { StatefulSymbol(Symbols.NightSightAuto, active = appearance.nightVision, contentDescription = stringResource(R.string.sky_night_vision)) }
             }
         }
 
@@ -386,10 +389,10 @@ fun SkyScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
     if (cameraDenied) {
         AlertDialog(
             onDismissRequest = { cameraDenied = false },
-            confirmButton = { TextButton(onClick = { cameraDenied = false }) { Text("OK") } },
+            confirmButton = { TextButton(onClick = { cameraDenied = false }) { Text(stringResource(R.string.sky_ok)) } },
             icon = { Symbol(Symbols.NoPhotography, contentDescription = null) },
-            title = { Text("Camera not allowed") },
-            text = { Text("The sky still follows your phone without the camera. To see the stars over the live view, allow camera access in Settings.") },
+            title = { Text(stringResource(R.string.sky_camera_denied_title)) },
+            text = { Text(stringResource(R.string.sky_camera_denied_text)) },
         )
     }
 }
@@ -398,6 +401,7 @@ fun SkyScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
 @Composable
 private fun HeadingChip(vm: AppViewModel) {
     var text by remember { mutableStateOf("") }
+    val res = LocalResources.current
     LaunchedEffect(Unit) {
         while (true) {
             withFrameNanos { }
@@ -406,7 +410,11 @@ private fun HeadingChip(vm: AppViewModel) {
                 val f = s.viewDirection
                 val az = (atan2(f.x, f.y) * RAD + 360) % 360
                 val alt = asin(f.z.coerceIn(-1.0, 1.0)) * RAD
-                text = "${Coordinates.compassPoint(az)} ${az.roundToInt()}°  ·  ${if (alt >= 0) "↑" else "↓"} ${kotlin.math.abs(alt).roundToInt()}°  ·  ${s.frame.fovY.roundToInt()}° view"
+                text = res.getString(
+                    R.string.sky_heading_readout,
+                    Coordinates.compassPoint(az), az.roundToInt() % 360, if (alt >= 0) "↑" else "↓",
+                    kotlin.math.abs(alt).roundToInt(), s.frame.fovY.roundToInt(),
+                )
             }
             delay(120)
         }
@@ -430,12 +438,12 @@ private fun LayersSheet(layers: SkyLayers, onChange: (SkyLayers) -> Unit, onDism
             Modifier.verticalScroll(rememberScrollState()).padding(horizontal = TileTokens.SheetPadding).navigationBarsPadding().padding(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text("Layers", style = MaterialTheme.typography.headlineSmallEmphasized, modifier = Modifier.padding(start = 8.dp))
-            TileCard(title = "Stars and constellations", icon = Symbols.Star) {
-                SwitchTile("Constellation lines", "Stick figures of the 88 constellations", layers.constellationLines, { onChange(layers.copy(constellationLines = it)) }, icon = Symbols.Hub)
-                SwitchTile("Constellation names", "Names at the centre of each figure", layers.constellationNames, { onChange(layers.copy(constellationNames = it)) }, icon = Symbols.Label)
-                SwitchTile("Star names", "More appear as you zoom in", layers.starNames, { onChange(layers.copy(starNames = it)) }, icon = Symbols.TextFields)
-                Text("Faintest stars: magnitude ${dev.vis.cosmos.ui.format.Fmt.decimal(layers.magnitudeLimit.toDouble(), 1)}", style = MaterialTheme.typography.labelLargeEmphasized, modifier = Modifier.padding(start = 8.dp, top = 8.dp))
+            Text(stringResource(R.string.sky_layers), style = MaterialTheme.typography.headlineSmallEmphasized, modifier = Modifier.padding(start = 8.dp))
+            TileCard(title = stringResource(R.string.sky_group_stars), icon = Symbols.Star) {
+                SwitchTile(stringResource(R.string.sky_constellation_lines), stringResource(R.string.sky_constellation_lines_desc), layers.constellationLines, { onChange(layers.copy(constellationLines = it)) }, icon = Symbols.Hub)
+                SwitchTile(stringResource(R.string.sky_constellation_names), stringResource(R.string.sky_constellation_names_desc), layers.constellationNames, { onChange(layers.copy(constellationNames = it)) }, icon = Symbols.Label)
+                SwitchTile(stringResource(R.string.sky_star_names), stringResource(R.string.sky_star_names_desc), layers.starNames, { onChange(layers.copy(starNames = it)) }, icon = Symbols.TextFields)
+                Text(stringResource(R.string.sky_faintest_stars, dev.vis.cosmos.ui.format.Fmt.decimal(layers.magnitudeLimit.toDouble(), 1)), style = MaterialTheme.typography.labelLargeEmphasized, modifier = Modifier.padding(start = 8.dp, top = 8.dp))
                 Slider(
                     value = layers.magnitudeLimit,
                     onValueChange = {
@@ -446,15 +454,15 @@ private fun LayersSheet(layers: SkyLayers, onChange: (SkyLayers) -> Unit, onDism
                     modifier = Modifier.padding(horizontal = 8.dp),
                 )
             }
-            TileCard(title = "Solar System and deep sky", icon = Symbols.Planet) {
-                SwitchTile("Sun, Moon and planets", "With true phases and brightness", layers.planets, { onChange(layers.copy(planets = it)) }, icon = Symbols.Planet)
-                SwitchTile("Galaxies, nebulae, clusters", "All 110 Messier objects and the brightest NGC", layers.deepSky, { onChange(layers.copy(deepSky = it)) }, icon = Symbols.BlurOn)
-                SwitchTile("Milky Way", "ESO panorama of our galaxy", layers.milkyWay, { onChange(layers.copy(milkyWay = it)) }, icon = Symbols.AutoAwesome)
+            TileCard(title = stringResource(R.string.sky_group_solar), icon = Symbols.Planet) {
+                SwitchTile(stringResource(R.string.sky_planets), stringResource(R.string.sky_planets_desc), layers.planets, { onChange(layers.copy(planets = it)) }, icon = Symbols.Planet)
+                SwitchTile(stringResource(R.string.sky_deep_sky), stringResource(R.string.sky_deep_sky_desc), layers.deepSky, { onChange(layers.copy(deepSky = it)) }, icon = Symbols.BlurOn)
+                SwitchTile(stringResource(R.string.sky_milky_way), stringResource(R.string.sky_milky_way_desc), layers.milkyWay, { onChange(layers.copy(milkyWay = it)) }, icon = Symbols.AutoAwesome)
             }
-            TileCard(title = "Satellites", icon = Symbols.SatelliteAlt) {
-                SwitchTile("Show satellites", "Every tracked active satellite, live", layers.satellites, { onChange(layers.copy(satellites = it)) }, icon = Symbols.SatelliteAlt)
-                SwitchTile("Bright ones only", "The ~150 you can see with the naked eye", layers.brightSatellitesOnly, { onChange(layers.copy(brightSatellitesOnly = it)) }, icon = Symbols.Flare)
-                SwitchTile("Satellite names", "Space stations and bright satellites", layers.satelliteLabels, { onChange(layers.copy(satelliteLabels = it)) }, icon = Symbols.Label)
+            TileCard(title = stringResource(R.string.sky_group_satellites), icon = Symbols.SatelliteAlt) {
+                SwitchTile(stringResource(R.string.sky_show_satellites), stringResource(R.string.sky_show_satellites_desc), layers.satellites, { onChange(layers.copy(satellites = it)) }, icon = Symbols.SatelliteAlt)
+                SwitchTile(stringResource(R.string.sky_bright_only), stringResource(R.string.sky_bright_only_desc), layers.brightSatellitesOnly, { onChange(layers.copy(brightSatellitesOnly = it)) }, icon = Symbols.Flare)
+                SwitchTile(stringResource(R.string.sky_satellite_names), stringResource(R.string.sky_satellite_names_desc), layers.satelliteLabels, { onChange(layers.copy(satelliteLabels = it)) }, icon = Symbols.Label)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.padding(8.dp)) {
                     SatCategory.entries.forEach { c ->
                         val on = (layers.satelliteMask shr c.ordinal) and 1 == 1
@@ -472,15 +480,15 @@ private fun LayersSheet(layers: SkyLayers, onChange: (SkyLayers) -> Unit, onDism
                     }
                 }
             }
-            TileCard(title = "Guides", icon = Symbols.GridOn) {
-                SwitchTile("Horizon and ground", "Shades the sky below the horizon, like real ground", layers.horizon, { onChange(layers.copy(horizon = it)) }, icon = Symbols.Waves)
+            TileCard(title = stringResource(R.string.sky_group_guides), icon = Symbols.GridOn) {
+                SwitchTile(stringResource(R.string.sky_horizon), stringResource(R.string.sky_horizon_desc), layers.horizon, { onChange(layers.copy(horizon = it)) }, icon = Symbols.Waves)
                 if (layers.horizon) {
-                    SwitchTile("See below the horizon", "Shows stars, planets and satellites through the ground, dimmed", layers.seeBelow, { onChange(layers.copy(seeBelow = it)) }, icon = Symbols.Visibility)
+                    SwitchTile(stringResource(R.string.sky_see_below), stringResource(R.string.sky_see_below_desc), layers.seeBelow, { onChange(layers.copy(seeBelow = it)) }, icon = Symbols.Visibility)
                 }
-                SwitchTile("Realistic sky", "Daylight and twilight wash out the stars", layers.realisticSky, { onChange(layers.copy(realisticSky = it)) }, icon = Symbols.WbTwilight)
-                SwitchTile("Altitude–azimuth grid", "Lines every 15° from the horizon", layers.altAzGrid, { onChange(layers.copy(altAzGrid = it)) }, icon = Symbols.GridOn)
-                SwitchTile("Equatorial grid", "Right ascension and declination", layers.equatorialGrid, { onChange(layers.copy(equatorialGrid = it)) }, icon = Symbols.Public)
-                SwitchTile("Ecliptic", "The Sun's yearly path, where planets wander", layers.ecliptic, { onChange(layers.copy(ecliptic = it)) }, icon = Symbols.Orbit)
+                SwitchTile(stringResource(R.string.sky_realistic), stringResource(R.string.sky_realistic_desc), layers.realisticSky, { onChange(layers.copy(realisticSky = it)) }, icon = Symbols.WbTwilight)
+                SwitchTile(stringResource(R.string.sky_altaz_grid), stringResource(R.string.sky_altaz_grid_desc), layers.altAzGrid, { onChange(layers.copy(altAzGrid = it)) }, icon = Symbols.GridOn)
+                SwitchTile(stringResource(R.string.sky_equatorial_grid), stringResource(R.string.sky_equatorial_grid_desc), layers.equatorialGrid, { onChange(layers.copy(equatorialGrid = it)) }, icon = Symbols.Public)
+                SwitchTile(stringResource(R.string.sky_ecliptic), stringResource(R.string.sky_ecliptic_desc), layers.ecliptic, { onChange(layers.copy(ecliptic = it)) }, icon = Symbols.Orbit)
             }
         }
     }
@@ -498,9 +506,9 @@ private fun CalibrationDialog(onDismiss: () -> Unit) {
     val track = MaterialTheme.colorScheme.outlineVariant
     AlertDialog(
         onDismissRequest = onDismiss,
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Done") } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.sky_done)) } },
         icon = { Symbol(Symbols.CompassCalibration, contentDescription = null) },
-        title = { Text("Calibrate the compass") },
+        title = { Text(stringResource(R.string.sky_calibrate_title)) },
         text = {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Canvas(Modifier.size(width = 220.dp, height = 120.dp)) {
@@ -522,7 +530,7 @@ private fun CalibrationDialog(onDismiss: () -> Unit) {
                     drawCircle(color, radius = 16f, center = lemniscate(phase * 2 * Math.PI.toFloat()))
                 }
                 Spacer(Modifier.height(12.dp))
-                Text("Move your phone in a figure-8 a few times, tilting it as you go. Keep away from metal and magnets.", style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.sky_calibrate_text), style = MaterialTheme.typography.bodyMedium)
             }
         },
     )

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Number and time formatting (ui/format/Formats.kt). %s is an already-formatted number. -->
+    <string name="fmt_km">%s km</string>
+    <string name="fmt_million_km">%s million km</string>
+    <string name="fmt_au">%s AU</string>
+    <string name="fmt_days">%s days</string>
+    <string name="fmt_hours_minutes">%1$sh %2$sm</string>
+    <string name="fmt_minutes_short">%sm</string>
+    <string name="fmt_hours_short">%s h</string>
+    <string name="fmt_in">in %s</string>
+    <string name="fmt_ago">%s ago</string>
+    <string name="fmt_paused">Paused</string>
+    <string name="fmt_rate_min">%s min/s</string>
+    <string name="fmt_rate_h">%s h/s</string>
+    <string name="fmt_rate_d">%s d/s</string>
+    <string name="fmt_rate_mo">%s mo/s</string>
+    <!-- "Thu 4 Dec, 21:30" -->
+    <string name="fmt_day_time">%1$s, %2$s</string>
+    <string-array name="compass_points">
+        <item>N</item><item>NNE</item><item>NE</item><item>ENE</item>
+        <item>E</item><item>ESE</item><item>SE</item><item>SSE</item>
+        <item>S</item><item>SSW</item><item>SW</item><item>WSW</item>
+        <item>W</item><item>WNW</item><item>NW</item><item>NNW</item>
+    </string-array>
+</resources>
